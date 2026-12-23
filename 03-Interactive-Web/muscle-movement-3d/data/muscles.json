@@ -614,5 +614,80 @@
       "gastrocnemius",
       "soleus"
     ]
+  },
+  "pectoralis_major_clavicular": {
+    "id": "pectoralis_major_clavicular",
+    "name_vi": "Cơ Ngực lớn (phần đòn)",
+    "name_latin": "M. pectoralis major, pars clavicularis",
+    "origin_vi": "Nửa trong mặt trước xương đòn",
+    "insertion_vi": "Mép ngoài rãnh gian củ xương cánh tay",
+    "action_vi": "Gập vai: hỗ trợ đưa cánh tay ra trước và lên trên",
+    "innervation_vi": "Thần kinh ngực ngoài (C5 - C7)",
+    "blood_supply_vi": "Nhánh ngực của động mạch cùng vai ngực",
+    "depth": "superficial",
+    "acupoints": [],
+    "mesh_names": [
+      "pectoralis_major_clavicular"
+    ]
+  },
+  "pectoralis_major_sternocostal": {
+    "id": "pectoralis_major_sternocostal",
+    "name_vi": "Cơ Ngực lớn (phần ức sườn)",
+    "name_latin": "M. pectoralis major, pars sternocostalis",
+    "origin_vi": "Xương ức, các sụn sườn trên và bao cơ thẳng bụng",
+    "insertion_vi": "Mép ngoài rãnh gian củ xương cánh tay",
+    "action_vi": "Khép, xoay trong và kéo cánh tay đang giơ cao hạ xuống",
+    "innervation_vi": "Thần kinh ngực trong và ngoài (C6 - T1)",
+    "blood_supply_vi": "Nhánh ngực của động mạch cùng vai ngực, động mạch ngực trong",
+    "depth": "superficial",
+    "acupoints": [],
+    "mesh_names": [
+      "pectoralis_major_sternocostal"
+    ]
+  },
+  "quadratus_lumborum": {
+    "id": "quadratus_lumborum",
+    "name_vi": "Cơ Vuông thắt lưng",
+    "name_latin": "M. quadratus lumborum",
+    "origin_vi": "Mào chậu và dây chằng chậu thắt lưng",
+    "insertion_vi": "Xương sườn 12 và mỏm ngang các đốt sống thắt lưng trên",
+    "action_vi": "Nghiêng cột sống thắt lưng, cố định xương sườn 12, giữ vững thắt lưng",
+    "innervation_vi": "Thần kinh dưới sườn và các nhánh trước T12 - L4",
+    "blood_supply_vi": "Các động mạch thắt lưng, động mạch chậu thắt lưng",
+    "depth": "deep",
+    "acupoints": [],
+    "mesh_names": [
+      "quadratus_lumborum"
+    ]
+  },
+  "transversus_abdominis": {
+    "id": "transversus_abdominis",
+    "name_vi": "Cơ Ngang bụng",
+    "name_latin": "M. transversus abdominis",
+    "origin_vi": "Sụn sườn 7 - 12, mạc ngực thắt lưng, mào chậu",
+    "insertion_vi": "Đường trắng và mào mu",
+    "action_vi": "Siết thành bụng, tăng áp lực ổ bụng, giữ vững thắt lưng",
+    "innervation_vi": "Các thần kinh gian sườn dưới (T7 - T12) và nhánh L1",
+    "blood_supply_vi": "Động mạch thượng vị dưới, các động mạch gian sườn dưới",
+    "depth": "deep",
+    "acupoints": [],
+    "mesh_names": [
+      "transversus_abdominis"
+    ]
+  },
+  "forearm_extensors": {
+    "id": "forearm_extensors",
+    "name_vi": "Nhóm cơ Duỗi cổ tay và ngón tay",
+    "name_latin": "Mm. extensores antebrachii",
+    "origin_vi": "Mỏm trên lồi cầu ngoài xương cánh tay, mặt sau xương trụ",
+    "insertion_vi": "Nền các xương đốt bàn tay và mu các ngón tay",
+    "action_vi": "Duỗi cổ tay và mở rộng các ngón tay",
+    "innervation_vi": "Thần kinh quay (C6 - C8)",
+    "blood_supply_vi": "Động mạch gian cốt sau, động mạch quay",
+    "depth": "superficial",
+    "acupoints": [],
+    "mesh_names": [
+      "forearm_extensors"
+    ]
   }
 }

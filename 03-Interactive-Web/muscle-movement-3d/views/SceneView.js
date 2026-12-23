@@ -4,6 +4,17 @@ import { FBXLoader } from 'three/addons/loaders/FBXLoader.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MuscleDeformer } from './MuscleDeformer.js?v=12.0';
 
+// Màu tô cơ theo vai trò
+const ROLE_HEX = {
+  agonist: 0xef4444,          // Đỏ rực - Chủ vận
+  antagonist: 0x0ea5e9,       // Cyan - Đối vận
+  synergist: 0xf59e0b,        // Cam Amber - Hiệp đồng
+  stabilizer: 0x10b981,       // Xanh lá - Ổn định
+  pain: 0xdc2626,             // Đỏ Crimson - Vùng đau / Trigger Point
+  chain: 0xf59e0b,            // Vàng hổ phách - Chuỗi cơ liên đới
+  antagonist_tight: 0x0284c7  // Xanh dương - Cơ co rút đối ứng
+};
+
 /**
  * SceneView.js
  * Quản lý toàn bộ 3D Canvas bằng Three.js:
@@ -214,7 +225,22 @@ export class SceneView {
     leftShinPivot.position.set(0.00, -3.70, -0.05);
     leftThighPivot.add(leftShinPivot);
 
-    // Map 14 pivot khớp động học hoàn chỉnh
+    // 15 - 18. Khớp cổ chân (xương sên) và khớp đốt bàn - ngón chân, dùng cho dáng đi, kiễng gót, ngồi xổm
+    const footPivots = {};
+    for (const [side, sign, shinPivot] of [['right', -1, rightShinPivot], ['left', 1, leftShinPivot]]) {
+      const footPivot = new THREE.Group();
+      footPivot.name = `${side}FootPivot`;
+      footPivot.position.set(sign * -0.05, -3.80, -0.25); // world Y ~ 1.20, Z ~ -0.40
+      shinPivot.add(footPivot);
+      const toesPivot = new THREE.Group();
+      toesPivot.name = `${side}ToesPivot`;
+      toesPivot.position.set(sign * 0.10, -0.60, 1.05); // world Y ~ 0.60, Z ~ 0.65
+      footPivot.add(toesPivot);
+      footPivots[`${side}Foot`] = footPivot;
+      footPivots[`${side}Toes`] = toesPivot;
+    }
+
+    // Map 18 pivot khớp động học hoàn chỉnh
     this.rigPivots = {
       pelvis: pelvisPivot,
       torso: torsoPivot,
@@ -229,7 +255,8 @@ export class SceneView {
       rightThigh: rightThighPivot,
       rightShin: rightShinPivot,
       leftThigh: leftThighPivot,
-      leftShin: leftShinPivot
+      leftShin: leftShinPivot,
+      ...footPivots
     };
 
     this.activeJointKeys = Object.keys(this.rigPivots);
@@ -902,6 +929,7 @@ export class SceneView {
               this.skeletonBones[boneKey] = child;
             } else if (child.isSkinnedMesh) {
               child.material = neutralMuscleMat.clone();
+              child.frustumCulled = false; // Khối bao tính ở tư thế đứng, không còn đúng khi cơ thể cử động
               child.userData.type = 'muscle';
               child.userData.meshName = child.name;
 
@@ -917,12 +945,19 @@ export class SceneView {
                 }
                 this.muscleMeshMap.get(mappedId).push(child);
               }
+
+              const subId = this._mapSubMuscleId(child.name);
+              if (subId) {
+                if (!this.muscleMeshMap.has(subId)) this.muscleMeshMap.set(subId, []);
+                this.muscleMeshMap.get(subId).push(child);
+              }
             }
           });
 
+          this._addFootBones();
           this.scene.add(gltf.scene);
           this._hideLoadingOverlay();
-          console.info(`[GLTF Skinned] Đã nạp thành công ${this.allMuscleMeshes.length} SkinnedMesh hệ cơ với 14 khớp GPU Skinning!`);
+          console.info(`[GLTF Skinned] Đã nạp thành công ${this.allMuscleMeshes.length} SkinnedMesh hệ cơ với ${Object.keys(this.skeletonBones).length} khớp GPU Skinning!`);
           resolve();
         },
         (xhr) => {
@@ -937,6 +972,63 @@ export class SceneView {
         }
       );
     });
+  }
+
+  /**
+   * File GLB chỉ có 14 xương, bàn chân dính cứng vào cẳng chân.
+   * Thêm xương cổ chân và ngón chân lúc nạp, rồi chia lại trọng số các đỉnh vùng bàn chân từ xương cẳng chân.
+   */
+  _addFootBones() {
+    const skeleton = this.allMuscleMeshes[0]?.skeleton;
+    if (!skeleton || this.skeletonBones.rightFoot) return;
+    this.skinnedScene.updateMatrixWorld(true);
+
+    const indexOf = {};
+    for (const side of ['right', 'left']) {
+      for (const [key, parentKey] of [[`${side}Foot`, `${side}Shin`], [`${side}Toes`, `${side}Foot`]]) {
+        const bone = new THREE.Bone();
+        bone.name = `Bone_${key}`;
+        bone.position.copy(this.basePositions[key]);
+        this.skeletonBones[parentKey].add(bone);
+        bone.updateWorldMatrix(true, false);
+        this.skeletonBones[key] = bone;
+        indexOf[key] = skeleton.bones.length;
+        skeleton.bones.push(bone);
+        skeleton.boneInverses.push(bone.matrixWorld.clone().invert());
+      }
+      indexOf[`${side}Shin`] = skeleton.bones.indexOf(this.skeletonBones[`${side}Shin`]);
+    }
+    skeleton.init();
+
+    const { smoothstep } = THREE.MathUtils;
+    for (const mesh of this.allMuscleMeshes) {
+      const { position, skinIndex, skinWeight } = mesh.geometry.attributes;
+      let changed = false;
+      for (let i = 0; i < position.count; i++) {
+        const y = position.getY(i);
+        if (y > 1.5) continue;
+        for (const side of ['right', 'left']) {
+          const slots = [0, 1, 2, 3];
+          const shinSlot = slots.find(k => skinIndex.getComponent(i, k) === indexOf[`${side}Shin`] && skinWeight.getComponent(i, k) > 0);
+          if (shinSlot === undefined) continue;
+          const total = skinWeight.getComponent(i, shinSlot);
+          const foot = 1 - smoothstep(y, 0.95, 1.5);
+          const toes = foot * smoothstep(position.getZ(i), 0.55, 0.8);
+          const parts = [[`${side}Shin`, 1 - foot], [`${side}Foot`, foot - toes], [`${side}Toes`, toes]].filter(part => part[1] > 0);
+          const free = [shinSlot, ...slots.filter(k => k !== shinSlot && skinWeight.getComponent(i, k) === 0)];
+          if (free.length < parts.length) continue;
+          parts.forEach(([key, share], n) => {
+            skinIndex.setComponent(i, free[n], indexOf[key]);
+            skinWeight.setComponent(i, free[n], total * share);
+          });
+          changed = true;
+        }
+      }
+      if (changed) {
+        skinIndex.needsUpdate = true;
+        skinWeight.needsUpdate = true;
+      }
+    }
   }
 
   async _loadMuscularSystemFBX() {
@@ -1057,9 +1149,11 @@ export class SceneView {
     if (n.includes('teres major')) return 'teres_major';
     if (n.includes('subscapularis')) return 'subscapularis';
 
-    if (n.includes('ascending part of trapezius')) return 'trapezius_lower';
+    // Trong file mô hình, tên hai phần này bị đảo: mesh "Ascending" nằm ở cổ (y 14.6 - 16.2), mesh "Descending" ở lưng (y 11.6 - 14.6)
+    if (n.includes('ascending part of trapezius')) return 'trapezius_upper';
     if (n.includes('transverse part of trapezius')) return 'trapezius_middle';
-    if (n.includes('descending part of trapezius')) return 'trapezius_upper';
+    if (n.includes('descending part of trapezius')) return 'trapezius_lower';
+    if (n.includes('bursa of trapezius')) return 'trapezius_lower';
     if (n.includes('trapezius')) return 'trapezius_upper';
 
     if (n.includes('pectoralis major')) return 'pectoralis_major';
@@ -1071,13 +1165,17 @@ export class SceneView {
 
     if (n.includes('biceps brachii')) return 'biceps_brachii';
     if (n.includes('triceps brachii')) return 'triceps_brachii';
-    if (n.includes('brachialis')) return 'brachialis';
+    // Xét cơ quạ cánh tay trước: 'coracobrachialis' cũng chứa chuỗi 'brachialis'
     if (n.includes('coracobrachialis')) return 'coracobrachialis';
+    if (n.includes('brachialis')) return 'brachialis';
     if (n.includes('brachioradialis')) return 'brachioradialis';
 
     if (n.includes('external oblique') || (n.includes('oblique') && n.includes('extern'))) return 'oblique_externus';
     if (n.includes('internal oblique') || (n.includes('oblique') && n.includes('intern'))) return 'oblique_internus';
     if (n.includes('rectus abdominis')) return 'rectus_abdominis';
+    if (n.includes('transversus abdominis')) return 'transversus_abdominis';
+    if (n.includes('quadratus lumborum')) return 'quadratus_lumborum';
+    if (!n.includes('sheath') && (/^extensor digitorum( muscle)?[lr]?$/.test(n) || n.includes('extensor carpi') || n.includes('extensor indicis'))) return 'forearm_extensors';
     if (n.includes('erector spinae') || n.includes('iliocostalis') || n.includes('longissimus') || n.includes('spinalis')) return 'erector_spinae';
 
     if (n.includes('piriformis')) return 'piriformis';
@@ -1091,6 +1189,16 @@ export class SceneView {
     if (n.includes('gastrocnemius') || n.includes('soleus')) return 'gastrocnemius';
 
     return null;
+  }
+
+  /**
+   * Một số cơ có các phần làm việc ngược vai nhau (ngực lớn: phần đòn gập vai, phần ức sườn hạ tay).
+   * Trả về mã phụ để tô màu riêng từng phần, không thay đổi mã chính của mesh.
+   */
+  _mapSubMuscleId(name) {
+    const n = (name || '').toLowerCase().replace(/_/g, ' ');
+    if (!n.includes('pectoralis major')) return null;
+    return n.includes('clavicular head') ? 'pectoralis_major_clavicular' : 'pectoralis_major_sternocostal';
   }
 
   _updateLoadingText(text) {
@@ -1624,7 +1732,7 @@ export class SceneView {
     
     this.sceneVM.on('showMuscleLayer', show => {
       this.showMuscleLayer = Boolean(show);
-      this.allMuscleMeshes.forEach(m => m.visible = Boolean(show));
+      this._refreshMuscleVisibility();
     });
 
     this.sceneVM.on('showNervousLayer', show => {
@@ -1640,6 +1748,7 @@ export class SceneView {
     this.sceneVM.on('nervousOpacity', opacity => this.setNervousOpacity(opacity));
     this.sceneVM.on('displayedAcupoints', acupoints => this.displayAcupoints(acupoints));
     this.sceneVM.on('focusedAcupointCode', code => this.focusAcupoint(code));
+    this.sceneVM.on('cameraView', view => view && this._setCameraView(view.name));
 
     // Lắng nghe lệnh bật/tắt render 3D khi chuyển tab Video / 3D Model
     this.sceneVM.on('isRendering', isRendering => {
@@ -1663,6 +1772,10 @@ export class SceneView {
       this.appVM.movementVM.on('selectedMovementId', movementId => {
         this._applyStatuePose(movementId);
       });
+      this.appVM.movementVM.on('movementProgress', progress => {
+        this._applyKeyframePose(progress);
+        this._applyPhaseHighlight();
+      });
     }
   }
 
@@ -1674,6 +1787,16 @@ export class SceneView {
     for (const k of Object.keys(this.targetRotations)) {
       this.targetRotations[k].set(0, 0, 0);
       this.targetPositions[k].copy(this.basePositions[k]);
+    }
+
+    // Cử động có keyframes trong movements.json: tư thế đi theo tiến trình 0 -> 1 thay vì một thế tĩnh
+    const movement = movementId ? this.appVM?.movementData?.[movementId] : null;
+    this.poseKeyframes = movement?.keyframes || null;
+    this.poseIsLinear = movement?.interpolation === 'linear'; // Keyframe dày đã tính sẵn nhịp, không làm mượt thêm từng đoạn
+    this._showStage(movement);
+    if (this.poseKeyframes) {
+      this._applyKeyframePose(this.appVM.movementVM.state.movementProgress);
+      return;
     }
 
     if (!movementId) return;
@@ -1900,22 +2023,64 @@ export class SceneView {
     }
   }
 
+  /**
+   * Nội suy tư thế giữa các keyframe (slerp quaternion để cánh tay đi đúng cung, không bị khóa trục Euler)
+   * @param {number} progress 0 (thả lỏng) -> 1 (rướn tối đa)
+   */
+  _applyKeyframePose(progress = 0) {
+    if (!this.poseKeyframes) return;
+    const frames = this.poseKeyframes;
+    const t = Math.max(0, Math.min(1, progress));
+    let i = 0;
+    while (i < frames.length - 2 && t > frames[i + 1].t) i++;
+    const a = frames[i];
+    const b = frames[i + 1];
+    const linear = Math.max(0, Math.min(1, (t - a.t) / (b.t - a.t)));
+    const k = this.poseIsLinear ? linear : linear * linear * (3 - 2 * linear);
+
+    const eulerA = new THREE.Euler();
+    const eulerB = new THREE.Euler();
+    const qa = new THREE.Quaternion();
+    const qb = new THREE.Quaternion();
+    this.targetQuaternions = this.targetQuaternions || {};
+
+    for (const key of this.activeJointKeys) {
+      eulerA.set(...(a.rotations?.[key] || [0, 0, 0]));
+      eulerB.set(...(b.rotations?.[key] || [0, 0, 0]));
+      qa.setFromEuler(eulerA);
+      qb.setFromEuler(eulerB);
+      this.targetQuaternions[key] = (this.targetQuaternions[key] || new THREE.Quaternion()).slerpQuaternions(qa, qb, k);
+
+      const offA = a.offsets?.[key] || [0, 0, 0];
+      const offB = b.offsets?.[key] || [0, 0, 0];
+      this.targetPositions[key].copy(this.basePositions[key]);
+      this.targetPositions[key].x += offA[0] + (offB[0] - offA[0]) * k;
+      this.targetPositions[key].y += offA[1] + (offB[1] - offA[1]) * k;
+      this.targetPositions[key].z += offA[2] + (offB[2] - offA[2]) * k;
+    }
+  }
+
   _updatePoseInterpolation() {
     const lerpSpeed = 0.085;
+    const useKeyframes = Boolean(this.poseKeyframes && this.targetQuaternions);
+    // Cử động bàn chân chạm sàn phải bám sát keyframe, nếu trễ thì bàn chân sẽ trượt
+    const followSpeed = this.poseIsLinear ? 0.5 : 0.25;
 
     for (const key of this.activeJointKeys) {
       const pivot = this.rigPivots[key];
       const targetRot = this.targetRotations[key];
       const targetPos = this.targetPositions[key];
 
-      if (targetRot && pivot) {
+      if (useKeyframes && pivot) {
+        pivot.quaternion.slerp(this.targetQuaternions[key], followSpeed);
+      } else if (targetRot && pivot) {
         pivot.rotation.x += (targetRot.x - pivot.rotation.x) * lerpSpeed;
         pivot.rotation.y += (targetRot.y - pivot.rotation.y) * lerpSpeed;
         pivot.rotation.z += (targetRot.z - pivot.rotation.z) * lerpSpeed;
       }
 
       if (targetPos && pivot) {
-        pivot.position.lerp(targetPos, lerpSpeed);
+        pivot.position.lerp(targetPos, useKeyframes ? followSpeed : lerpSpeed);
       }
     }
 
@@ -1937,6 +2102,8 @@ export class SceneView {
   // Khi chọn chuyển động: Cơ nền mờ trong suốt (X-Ray), cơ tham gia sáng rực nổi bật
   // ============================================================
   _updateMuscleHighlights(muscles) {
+    this._refreshMuscleVisibility();
+    this.highlightEntries = [];
     const hasMovement = Boolean(muscles && muscles.length > 0);
     const neutralColor = 0x94a3b8; // Xám Slate y khoa trung tính
 
@@ -1971,21 +2138,16 @@ export class SceneView {
       mesh.renderOrder = 2;
     });
 
-    const roleColorMap = {
-      agonist: 0xef4444,          // Đỏ rực - Chủ vận
-      antagonist: 0x0ea5e9,       // Cyan - Đối vận
-      synergist: 0xf59e0b,        // Cam Amber - Hiệp đồng
-      stabilizer: 0x10b981,       // Xanh lá - Ổn định
-      pain: 0xdc2626,             // Đỏ Crimson - Vùng đau / Trigger Point
-      chain: 0xf59e0b,            // Vàng hổ phách - Chuỗi cơ liên đới
-      antagonist_tight: 0x0284c7  // Xanh dương - Cơ co rút đối ứng
-    };
-
     muscles.forEach(m => {
       const mId = m.id || m.muscleId;
-      const meshList = this.muscleMeshMap.get(mId);
+      let meshList = this.muscleMeshMap.get(mId);
+      // Cử động một bên: chỉ tô cơ bên đang vận động (tên mesh Z-Anatomy kết thúc bằng 'l' / 'r')
+      if (meshList && m.side) {
+        const suffix = m.side === 'right' ? 'r' : 'l';
+        meshList = meshList.filter(mesh => mesh.name.endsWith(suffix));
+      }
       if (meshList && Array.isArray(meshList)) {
-        const hex = roleColorMap[m.role] || 0xef4444;
+        const hex = ROLE_HEX[m.role] || 0xef4444;
         meshList.forEach(mesh => {
           mesh.material.color.setHex(hex);
           mesh.material.emissive.setHex(hex);
@@ -1995,8 +2157,39 @@ export class SceneView {
           mesh.material.depthWrite = true;
           mesh.material.needsUpdate = true;
           mesh.renderOrder = 10; // Render sau các mesh mờ để luôn nổi lên trên
+          this.highlightEntries.push({ mesh, id: mId, role: m.role, side: mesh.name.endsWith('l') ? 'left' : 'right' });
         });
       }
+    });
+
+    this.phaseKey = null;
+    this._applyPhaseHighlight();
+  }
+
+  /**
+   * Theo từng pha của cử động: cơ đang làm việc sáng rõ, các cơ còn lại giữ màu vai trò nhưng mờ đi.
+   * Pha có thể đổi vai cơ (phase.roles), vì trong dáng đi một cơ là đối vận ở pha lăng nhưng là chủ vận ở pha trụ.
+   */
+  _applyPhaseHighlight() {
+    const movementVM = this.appVM?.movementVM;
+    if (!this.poseKeyframes || !this.highlightEntries?.length || movementVM?.state.filterRole !== 'all') return;
+    const phases = { right: movementVM.getCurrentPhase('right'), left: movementVM.getCurrentPhase('left') };
+    const key = `${phases.right?.from}|${phases.left?.from}`;
+    if (key === this.phaseKey) return;
+    this.phaseKey = key;
+
+    this.highlightEntries.forEach(({ mesh, id, role, side }) => {
+      const phase = phases[side];
+      const isWorking = !phase?.focus || phase.focus.includes(id);
+      const hex = ROLE_HEX[phase?.roles?.[id] || role] || ROLE_HEX.agonist;
+      const material = mesh.material;
+      material.color.setHex(hex);
+      material.emissive.setHex(hex);
+      material.emissiveIntensity = isWorking ? 0.75 : 0.1;
+      material.opacity = this.muscleOpacity * (isWorking ? 1 : 0.3);
+      material.transparent = true; // Giữ cố định: đổi cờ này giữa chừng buộc phải biên dịch lại shader
+      material.depthWrite = isWorking;
+      mesh.renderOrder = isWorking ? 10 : 9;
     });
   }
 
@@ -2131,6 +2324,86 @@ export class SceneView {
     });
   }
 
+  /**
+   * Khi phát cử động biên độ lớn, ẩn mạc và túi hoạt dịch: chúng che màu cơ và rách ra ở vùng nách khi tay giơ cao
+   */
+  _refreshMuscleVisibility() {
+    const hideFascia = Boolean(this.poseKeyframes);
+    this.allMuscleMeshes.forEach(m => {
+      m.visible = this.showMuscleLayer && !(hideFascia && /fascia|bursa/i.test(m.name));
+    });
+  }
+
+  /**
+   * Sàn và đạo cụ minh họa (ghế, thanh tạ) của cử động, khai báo trong movements.json:
+   *   "stage": { "floor": true, "bench": { "size": [x, y, z], "position": [x, y, z] }, "barbell": true }
+   */
+  _showStage(movement) {
+    if (this.stageGroup) {
+      this.scene.remove(this.stageGroup);
+      this.stageGroup.traverse(o => { o.geometry?.dispose(); o.material?.dispose(); });
+    }
+    this.stageGroup = null;
+    this.barbell = null;
+    const stage = movement?.stage;
+    if (!stage) return;
+
+    const group = new THREE.Group();
+    const material = (color, opacity) => new THREE.MeshStandardMaterial({
+      color, roughness: 0.8, metalness: 0, transparent: opacity < 1, opacity, depthWrite: opacity >= 1, side: THREE.DoubleSide
+    });
+    if (stage.floor) {
+      const [cx, , cz] = movement.camera?.target || [0, 0, 0];
+      const floor = new THREE.Mesh(new THREE.CircleGeometry(7, 64), material(0x94a3b8, 0.18));
+      floor.rotation.x = -Math.PI / 2;
+      floor.position.set(cx, 0.46, cz);
+      group.add(floor);
+    }
+    if (stage.bench) {
+      const bench = new THREE.Mesh(new THREE.BoxGeometry(...stage.bench.size), material(0x475569, 0.55));
+      bench.position.set(...stage.bench.position);
+      group.add(bench);
+    }
+    if (stage.barbell) {
+      this.barbell = new THREE.Group();
+      const bar = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, 13, 16), material(0x334155, 1));
+      bar.rotation.z = Math.PI / 2;
+      this.barbell.add(bar);
+      for (const x of [-5.4, 5.4]) {
+        const plate = new THREE.Mesh(new THREE.CylinderGeometry(1.6, 1.6, 0.4, 40), material(0x475569, 0.55));
+        plate.rotation.z = Math.PI / 2;
+        plate.position.x = x;
+        this.barbell.add(plate);
+      }
+      group.add(this.barbell);
+    }
+    this.stageGroup = group;
+    this.scene.add(group);
+  }
+
+  /** Thanh tạ nằm giữa hai lòng bàn tay ở mọi thời điểm */
+  _updateBarbell() {
+    if (!this.barbell) return;
+    const right = this.rigPivots.rightForearm.localToWorld(new THREE.Vector3(-0.25, -2.75, 0.6));
+    const left = this.rigPivots.leftForearm.localToWorld(new THREE.Vector3(0.25, -2.75, 0.6));
+    this.barbell.position.addVectors(right, left).multiplyScalar(0.5);
+  }
+
+  /**
+   * Góc nhìn toàn thân, mặc định chếch bên tay phải và đủ xa để thấy trọn cánh tay khi vươn qua đầu.
+   * Cử động có thể khai báo "camera": { target, distance, azimuth_deg } (góc tính từ chính diện về bên phải cơ thể).
+   */
+  _setCameraView(name) {
+    const side = name === 'back' ? -1 : 1;
+    const view = this.appVM?.movementVM?.state.selectedMovement?.camera || {};
+    const [x, y, z] = view.target || [-0.4, 10.6, 0];
+    const distance = (view.distance || 32) * (this.camera.aspect < 1 ? 1.125 : 1);
+    const azimuth = THREE.MathUtils.degToRad(view.azimuth_deg ?? 22.5);
+    this.controls.target.set(x, y, z);
+    this.camera.position.set(x - distance * Math.sin(azimuth), y + 1.9, z + side * distance * Math.cos(azimuth));
+    this.controls.update();
+  }
+
   resetView() {
     this.camera.position.set(0, 11, 27);
     this.controls.target.set(0, 9, 0);
@@ -2181,6 +2454,7 @@ export class SceneView {
     // Đồng bộ ma trận thế giới toàn bộ rig trước khi tính toán biến dạng LBS
     if (this.rigRoot) {
       this.rigRoot.updateMatrixWorld(true);
+      this._updateBarbell();
     }
 
     // Biến dạng & co giãn cơ bắp mềm mại (Procedural Soft Skinning)

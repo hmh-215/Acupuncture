@@ -43,9 +43,9 @@
         "name_vi": "Kiên Tỉnh",
         "name_han": "肩井",
         "position_3d": {
-          "x": -1.1,
-          "y": 14.75,
-          "z": -0.32
+          "x": -0.88,
+          "y": 14.78,
+          "z": -0.6
         },
         "location_vi": "Điểm giữa đường nối mỏm gai đốt sống C7 (Đại Chùy) và mỏm cùng vai, ngay trên gờ cao nhất của Cơ Thang.",
         "depth_mm": "10 - 20 mm",
@@ -73,9 +73,9 @@
         "name_vi": "Thiên Tông",
         "name_han": "天宗",
         "position_3d": {
-          "x": -1.25,
-          "y": 12.8,
-          "z": -0.75
+          "x": -1.05,
+          "y": 13.88,
+          "z": -1.21
         },
         "location_vi": "Tại hố dưới gai xương bả vai, trong cơ Dưới gai, tạo thành tam giác đều với hai góc của gai vai.",
         "depth_mm": "12 - 20 mm",
@@ -88,9 +88,9 @@
         "name_vi": "Đại Trữ",
         "name_han": "大杼",
         "position_3d": {
-          "x": -0.38,
-          "y": 14.45,
-          "z": -1.12
+          "x": -0.37,
+          "y": 14.62,
+          "z": -1.01
         },
         "location_vi": "Dưới mỏm gai đốt sống D1 (ngực 1) đo ngang ra 1.5 thốn.",
         "depth_mm": "10 - 15 mm",
@@ -141,9 +141,9 @@
         "name_vi": "Kiên Ngung",
         "name_han": "肩髃",
         "position_3d": {
-          "x": -1.82,
-          "y": 14.3,
-          "z": 0.06
+          "x": -1.86,
+          "y": 14.42,
+          "z": -0.06
         },
         "location_vi": "Tại hõm trước - ngoài mỏm cùng vai khi cánh tay giạng 90°.",
         "depth_mm": "15 - 25 mm",
@@ -156,9 +156,9 @@
         "name_vi": "Kiên Liêu",
         "name_han": "肩髎",
         "position_3d": {
-          "x": -1.95,
-          "y": 13.85,
-          "z": -0.35
+          "x": -1.94,
+          "y": 14.32,
+          "z": -0.74
         },
         "location_vi": "Tại hõm sau - ngoài mỏm cùng vai khi cánh tay giạng 90°.",
         "depth_mm": "15 - 25 mm",
@@ -186,9 +186,9 @@
         "name_vi": "Khúc Trì",
         "name_han": "曲池",
         "position_3d": {
-          "x": -2.25,
-          "y": 10.6,
-          "z": 0.1
+          "x": -2.62,
+          "y": 11.45,
+          "z": -0.16
         },
         "location_vi": "Tại điểm giữa nếp gấp khuỷu tay và lồi cầu ngoài xương cánh tay khi co khuỷu vuông góc.",
         "depth_mm": "15 - 25 mm",
@@ -239,9 +239,9 @@
         "name_vi": "Hoàn Khiêu",
         "name_han": "環跳",
         "position_3d": {
-          "x": -1.25,
-          "y": 7.9,
-          "z": -0.35
+          "x": -1.17,
+          "y": 9,
+          "z": -0.8
         },
         "location_vi": "Nằm nghiêng co chân, điểm nối 1/3 ngoài và 2/3 trong của đường nối từ mấu chuyển lớn xương đùi đến mỏm gai đốt sống cùng 4.",
         "depth_mm": "50 - 75 mm (Kim dài số 3-4 thốn)",
@@ -254,9 +254,9 @@
         "name_vi": "Trật Biên",
         "name_han": "秩邊",
         "position_3d": {
-          "x": -0.85,
-          "y": 7.8,
-          "z": -0.45
+          "x": -0.7,
+          "y": 9.1,
+          "z": -1.12
         },
         "location_vi": "Ngang mỏm gai đốt sống cùng 4 (S4) đo ngang ra 3 thốn.",
         "depth_mm": "40 - 60 mm",
@@ -269,9 +269,9 @@
         "name_vi": "Ủy Trung",
         "name_han": "委中",
         "position_3d": {
-          "x": -1.15,
-          "y": 4.6,
-          "z": -0.35
+          "x": -0.72,
+          "y": 4.95,
+          "z": -0.77
         },
         "location_vi": "Chính giữa nếp gấp khoeo chân, giữa gân cơ nhị đầu đùi và gân cơ bán mạc.",
         "depth_mm": "15 - 25 mm",
@@ -335,9 +335,9 @@
         "name_vi": "Thận Du",
         "name_han": "腎兪",
         "position_3d": {
-          "x": -0.55,
-          "y": 9.4,
-          "z": -0.65
+          "x": -0.34,
+          "y": 10.92,
+          "z": -0.84
         },
         "location_vi": "Dưới mỏm gai đốt sống thắt lưng 2 (L2) đo ngang ra 1.5 thốn, trong khối Cơ Dựng Sống.",
         "depth_mm": "20 - 30 mm",
@@ -350,9 +350,9 @@
         "name_vi": "Đại Trường Du",
         "name_han": "大腸兪",
         "position_3d": {
-          "x": -0.55,
-          "y": 8.6,
-          "z": -0.6
+          "x": -0.36,
+          "y": 10.37,
+          "z": -0.86
         },
         "location_vi": "Dưới mỏm gai đốt sống thắt lưng 4 (L4, ngang mào chậu) đo ngang ra 1.5 thốn.",
         "depth_mm": "25 - 35 mm",
@@ -517,9 +517,9 @@
         "name_vi": "Túc Tam Lý",
         "name_han": "足三里",
         "position_3d": {
-          "x": -1.28,
-          "y": 3.9,
-          "z": 0.22
+          "x": -0.98,
+          "y": 3.95,
+          "z": 0.0
         },
         "location_vi": "Dưới Độc Tỵ đo thẳng xuống 3 thốn, cách mào chày 1 khoát ngón tay về phía ngoài (trong Cơ Chày Trước).",
         "depth_mm": "20 - 30 mm",
@@ -615,9 +615,9 @@
         "name_vi": "Trung Phủ",
         "name_han": "中府",
         "position_3d": {
-          "x": -1.15,
-          "y": 13.6,
-          "z": 0.35
+          "x": -1.35,
+          "y": 13.95,
+          "z": 0.38
         },
         "location_vi": "Ở khoang gian sườn 1, dưới huyệt Vân Môn 1 thốn, cách đường giữa ngực 6 thốn.",
         "depth_mm": "10 - 15 mm",
@@ -630,9 +630,9 @@
         "name_vi": "Phế Du",
         "name_han": "肺俞",
         "position_3d": {
-          "x": -0.45,
-          "y": 13.0,
-          "z": -0.7
+          "x": -0.37,
+          "y": 14.21,
+          "z": -1.16
         },
         "location_vi": "Dưới mỏm gai đốt sống ngực D3 đo ngang ra 1.5 thốn.",
         "depth_mm": "10 - 15 mm",
@@ -683,9 +683,9 @@
         "name_vi": "Xích Trạch",
         "name_han": "尺澤",
         "position_3d": {
-          "x": -2.35,
-          "y": 10.9,
-          "z": -0.15
+          "x": -2.32,
+          "y": 11.4,
+          "z": -0.22
         },
         "location_vi": "Trên nếp gấp khuỷu tay, tại bờ ngoài gân cơ nhị đầu cánh tay.",
         "depth_mm": "15 - 25 mm",
@@ -713,9 +713,9 @@
         "name_vi": "Cao Hoang",
         "name_han": "膏肓",
         "position_3d": {
-          "x": -0.9,
-          "y": 12.7,
-          "z": -0.72
+          "x": -0.76,
+          "y": 13.96,
+          "z": -1.24
         },
         "location_vi": "Dưới mỏm gai đốt sống ngực D4 đo ngang ra 3 thốn (bờ trong xương bả vai).",
         "depth_mm": "10 - 15 mm",
@@ -728,9 +728,9 @@
         "name_vi": "Trung Phủ",
         "name_han": "中府",
         "position_3d": {
-          "x": -1.15,
-          "y": 13.6,
-          "z": 0.35
+          "x": -1.35,
+          "y": 13.95,
+          "z": 0.38
         },
         "location_vi": "Khoang gian sườn 1, dưới mỏm quạ ngoài 1 thốn.",
         "depth_mm": "10 - 15 mm",
@@ -781,9 +781,9 @@
         "name_vi": "Khúc Trì",
         "name_han": "曲池",
         "position_3d": {
-          "x": -2.35,
-          "y": 11.2,
-          "z": 0.15
+          "x": -2.62,
+          "y": 11.45,
+          "z": -0.16
         },
         "location_vi": "Đầu ngoài nếp gấp khuỷu tay khi gập góc 90°, bờ ngoài cơ cánh tay quay.",
         "depth_mm": "20 - 30 mm",
@@ -893,9 +893,9 @@
         "name_vi": "Khúc Trạch",
         "name_han": "曲澤",
         "position_3d": {
-          "x": -2.2,
-          "y": 11.1,
-          "z": 0.1
+          "x": -2.02,
+          "y": 11.4,
+          "z": -0.19
         },
         "location_vi": "Trên nếp gấp khuỷu tay, ngay bờ trong gân cơ nhị đầu cánh tay.",
         "depth_mm": "15 - 25 mm",
@@ -975,9 +975,9 @@
         "name_vi": "Hoàn Khiêu",
         "name_han": "環跳",
         "position_3d": {
-          "x": -1.35,
-          "y": 8.2,
-          "z": -0.45
+          "x": -1.17,
+          "y": 9,
+          "z": -0.8
         },
         "location_vi": "Chỗ lõm 1/3 ngoài đường nối mấu chuyển lớn xương đùi với mỏm gai đốt sống cùng 4.",
         "depth_mm": "40 - 75 mm",
@@ -1005,9 +1005,9 @@
         "name_vi": "Dương Lăng Tuyền",
         "name_han": "陽陵泉",
         "position_3d": {
-          "x": -1.15,
-          "y": 4.8,
-          "z": -0.1
+          "x": -1.12,
+          "y": 4.4,
+          "z": -0.2
         },
         "location_vi": "Chỗ lõm phía trước và dưới chỏm xương mác ngoài.",
         "depth_mm": "25 - 40 mm",
@@ -1117,9 +1117,9 @@
         "name_vi": "Túc Tam Lý",
         "name_han": "足三里",
         "position_3d": {
-          "x": -0.95,
-          "y": 4.4,
-          "z": 0.35
+          "x": -0.98,
+          "y": 3.95,
+          "z": 0.0
         },
         "location_vi": "Dưới mắt ngoài xương bánh chè 3 thốn, cách mào xương chày 1 khoát ngón tay, trên cơ chày trước.",
         "depth_mm": "25 - 40 mm",
@@ -1168,9 +1168,9 @@
         "name_vi": "Ủy Trung",
         "name_han": "委中",
         "position_3d": {
-          "x": -0.85,
-          "y": 5.0,
-          "z": -0.4
+          "x": -0.72,
+          "y": 4.95,
+          "z": -0.77
         },
         "location_vi": "Chính giữa nếp gấp khoeo chân, giữa hai gân cơ nhị đầu đùi và bán mạc.",
         "depth_mm": "20 - 35 mm",
@@ -1183,9 +1183,9 @@
         "name_vi": "Thừa Sơn",
         "name_han": "承山",
         "position_3d": {
-          "x": -0.85,
-          "y": 3.5,
-          "z": -0.38
+          "x": -0.72,
+          "y": 3.05,
+          "z": -1
         },
         "location_vi": "Tại đỉnh góc nhọn nơi hai bụng cơ sinh đôi (cơ bụng chân) tách ra ở mặt sau cẳng chân.",
         "depth_mm": "25 - 40 mm",
