@@ -91,7 +91,7 @@ export class SceneViewModel extends Observable {
     this.state.focusedAcupointCode = code;
   }
   
-  /** @param {'front'|'back'} name */
+  /** @param {'front'|'back'|'home'} name */
   setCameraView(name) {
     this.state.cameraView = { name }; // Object mới để bấm lại cùng góc nhìn vẫn có tác dụng
   }

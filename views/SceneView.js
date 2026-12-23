@@ -2394,6 +2394,12 @@ export class SceneView {
    * Cử động có thể khai báo "camera": { target, distance, azimuth_deg } (góc tính từ chính diện về bên phải cơ thể).
    */
   _setCameraView(name) {
+    if (name === 'home') {
+      this.camera.position.set(0, 11, 27);
+      this.controls.target.set(0, 9, 0);
+      this.controls.update();
+      return;
+    }
     const side = name === 'back' ? -1 : 1;
     const view = this.appVM?.movementVM?.state.selectedMovement?.camera || {};
     const [x, y, z] = view.target || [-0.4, 10.6, 0];
