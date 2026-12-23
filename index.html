@@ -10,8 +10,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Newsreader:ital,wght@1,400;1,500;1,600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="assets/css/theme.css?v=27.0">
-  <link rel="stylesheet" href="assets/css/layout-portrait.css?v=27.0">
+  <link rel="stylesheet" href="assets/css/theme.css?v=30.0">
+  <link rel="stylesheet" href="assets/css/layout-portrait.css?v=30.0">
   <link rel="icon" href="data:,">
 
   <!-- Three.js via ES Module importmap (Local Bundle 100% Offline & Tốc độ cao) -->
@@ -269,6 +269,15 @@
               <div class="movement-meta">
                 <span id="movement-plane" class="meta-tag"></span>
                 <span id="movement-rom" class="meta-tag"></span>
+              </div>
+              <!-- Trình phát cử động (chỉ hiện với cử động có keyframes) -->
+              <div id="movement-player" class="movement-player" style="display:none;">
+                <button type="button" id="movement-play-btn" class="movement-play-btn">Phát</button>
+                <input type="range" id="movement-progress" class="slider" min="0" max="100" value="0" aria-label="Tiến trình cử động">
+              </div>
+              <div id="movement-views" class="movement-views" style="display:none;">
+                <button type="button" class="movement-view-btn" data-view="front">Nhìn trước</button>
+                <button type="button" class="movement-view-btn" data-view="back">Nhìn sau</button>
               </div>
               <!-- Phase breakdown -->
               <div id="movement-phases" class="phases-container"></div>
@@ -787,7 +796,7 @@
     <div class="disclaimer-inner">
       <div class="disclaimer-text">
         <strong class="disclaimer-title">LƯU Ý MIỄN TRỪ TRÁCH NHIỆM Y KHOA (DISCLAIMER):</strong>
-        Ứng dụng 3D phục vụ mục đích <em>giáo dục, đào tạo &amp; tham khảo trực quan</em> về giải phẫu cơ sinh học, chuỗi kinh cân và định vị huyệt đạo WHO, không thay thế cho chẩn đoán hay chỉ định y khoa chính thức. Mô hình 3D: <a href="https://z-anatomy.com" target="_blank" rel="noopener">Z-Anatomy</a> (CC BY-SA 4.0) • Dữ liệu: Giáo trình ĐHYHN, Netter, TA2 &amp; Yếu Lược Châm Cứu Hệ Đạo Dẫn.
+        Ứng dụng 3D phục vụ mục đích <em>giáo dục, đào tạo &amp; tham khảo trực quan</em> về giải phẫu cơ sinh học, chuỗi kinh cân và định vị huyệt đạo WHO, chỉ mang tính chất tham khảo, <strong>không phải chỉ thị của bác sĩ hay chuyên gia</strong> và không thay thế cho chẩn đoán hay chỉ định y khoa chính thức. Mô hình 3D: <a href="https://z-anatomy.com" target="_blank" rel="noopener">Z-Anatomy</a> (CC BY-SA 4.0) • Dữ liệu: Giáo trình ĐHYHN, Netter, TA2 &amp; Yếu Lược Châm Cứu Hệ Đạo Dẫn.
       </div>
     </div>
   </footer>
@@ -795,6 +804,6 @@
   </div><!-- /#app-container -->
 
   <!-- App Entry Point (v27.0 cache bust) -->
-  <script type="module" src="app.js?v=27.0"></script>
+  <script type="module" src="app.js?v=30.0"></script>
 </body>
 </html>

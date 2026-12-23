@@ -2056,3 +2056,67 @@ mark.search-match {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Trình phát cử động & pha đang diễn ra (Chế độ 1) */
+.movement-player {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 12px 0;
+}
+.movement-player .slider {
+  flex: 1;
+}
+.movement-play-btn {
+  min-width: 84px;
+  padding: 7px 12px;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: var(--red);
+  color: var(--white);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.movement-play-btn:hover {
+  background: var(--red-deep);
+}
+.movement-views {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.movement-view-btn {
+  flex: 1;
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.movement-view-btn:hover {
+  background: var(--blush);
+}
+.phase-item.is-current {
+  padding-left: 10px;
+  background: var(--blush);
+  box-shadow: inset 3px 0 0 var(--red);
+}
+
+/* Cơ đang làm việc ở pha hiện tại (Chế độ 1) */
+.muscle-item.is-working {
+  background: var(--blush);
+}
+.muscle-item.is-resting {
+  opacity: 0.55;
+}
+.muscle-item-working {
+  color: var(--red);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}

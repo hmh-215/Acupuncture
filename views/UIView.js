@@ -65,6 +65,10 @@ export class UIView {
       movementPlane: document.getElementById('movement-plane'),
       movementRom: document.getElementById('movement-rom'),
       movementPhases: document.getElementById('movement-phases'),
+      movementPlayer: document.getElementById('movement-player'),
+      movementPlayBtn: document.getElementById('movement-play-btn'),
+      movementProgress: document.getElementById('movement-progress'),
+      movementViews: document.getElementById('movement-views'),
       currentFilterBadge: document.getElementById('current-filter-badge'),
       movementSearchBox: document.getElementById('movement-search-box'),
       btnClearSearch: document.getElementById('btn-clear-search'),
@@ -207,6 +211,7 @@ export class UIView {
       this.movementVM.on('activeMuscles', muscles => this._renderMuscleList(muscles));
       this.movementVM.on('selectedMuscleDetail', detail => this._renderMuscleDetail(detail));
       this.movementVM.on('filterRole', role => this._updateFilterButtons(role));
+      this.movementVM.on('movementProgress', t => this._syncMovementProgress(t));
     }
 
     // Chế độ 2: Bản đồ 80 Huyệt Đạo Toàn Thân
@@ -361,6 +366,16 @@ export class UIView {
     }
 
     // Dropdown chọn cử động (Chế độ 1)
+    this.els.movementViews?.addEventListener('click', (e) => {
+      const view = e.target.closest('[data-view]')?.dataset.view;
+      if (view) this.sceneVM?.setCameraView(view);
+    });
+    this.els.movementPlayBtn?.addEventListener('click', () => this._toggleMovementPlayback());
+    this.els.movementProgress?.addEventListener('input', (e) => {
+      this._stopMovementPlayback();
+      this.movementVM?.setProgress(e.target.value / 100);
+    });
+
     if (this.els.movementSelect) {
       this.els.movementSelect.addEventListener('change', (e) => {
         if (this.movementVM) this.movementVM.selectMovement(e.target.value);
@@ -802,6 +817,7 @@ export class UIView {
   // ============================================================
   _renderMovementInfo(movement) {
     if (!this.els.movementInfo) return;
+    this._stopMovementPlayback();
 
     if (!movement) {
       this.els.movementInfo.style.display = 'none';
@@ -834,10 +850,81 @@ export class UIView {
           const div = document.createElement('div');
           div.className = 'phase-item';
           div.innerHTML = `<strong>${phase.range}:</strong> <span>${phase.primary}</span>`;
+          if (phase.from !== undefined) {
+            div.dataset.from = phase.from;
+            div.dataset.to = phase.to;
+          }
           this.els.movementPhases.appendChild(div);
         });
       }
     }
+
+    if (this.els.movementPlayer) {
+      const hasKeyframes = Boolean(movement.keyframes);
+      this.els.movementPlayer.style.display = hasKeyframes ? 'flex' : 'none';
+      if (this.els.movementViews) this.els.movementViews.style.display = hasKeyframes ? 'flex' : 'none';
+      if (hasKeyframes) {
+        this.sceneVM?.setCameraView('front');
+        this._syncMovementProgress(0);
+        this._toggleMovementPlayback();
+      }
+    }
+  }
+
+  // ============================================================
+  // TRÌNH PHÁT CỬ ĐỘNG (chỉ hiện với cử động có keyframes)
+  // ============================================================
+  _toggleMovementPlayback() {
+    if (this._playbackId) {
+      this._stopMovementPlayback();
+      return;
+    }
+    const { duration_ms: durationMs = 7000, loop = false } = this.movementVM.state.selectedMovement || {};
+    let progress = this.movementVM.state.movementProgress;
+    if (progress >= 1) progress = 0;
+    let last = performance.now();
+    this._setPlayButton(true);
+
+    const step = (now) => {
+      progress += (now - last) / durationMs;
+      progress = loop ? progress % 1 : Math.min(1, progress);
+      last = now;
+      this.movementVM.setProgress(progress);
+      if (progress >= 1) {
+        this._stopMovementPlayback();
+      } else {
+        this._playbackId = requestAnimationFrame(step);
+      }
+    };
+    this._playbackId = requestAnimationFrame(step);
+  }
+
+  _stopMovementPlayback() {
+    if (this._playbackId) cancelAnimationFrame(this._playbackId);
+    this._playbackId = null;
+    this._setPlayButton(false);
+  }
+
+  _setPlayButton(isPlaying) {
+    if (!this.els.movementPlayBtn) return;
+    this.els.movementPlayBtn.textContent = isPlaying ? 'Tạm dừng' : 'Phát';
+  }
+
+  _syncMovementProgress(progress) {
+    const percent = Math.round(progress * 100);
+    if (this.els.movementProgress) {
+      this.els.movementProgress.value = percent;
+      this.els.movementProgress.style.setProperty('--progress', `${percent}%`);
+    }
+    this.els.movementPhases?.querySelectorAll('.phase-item[data-from]').forEach(el => {
+      const from = Number(el.dataset.from);
+      const to = Number(el.dataset.to);
+      el.classList.toggle('is-current', progress >= from && (progress < to || to === 1));
+    });
+
+    // Danh sách cơ đổi theo pha: chỉ dựng lại khi bước sang pha khác
+    const phase = this.movementVM?.getCurrentPhase();
+    if (phase && phase !== this._listedPhase) this._renderMuscleList(this.movementVM.state.activeMuscles);
   }
 
   _renderMuscleList(muscles) {
@@ -849,6 +936,10 @@ export class UIView {
     }
 
     this.els.muscleList.innerHTML = '';
+
+    const phase = this.movementVM?.state.filterRole === 'all' ? this.movementVM.getCurrentPhase() : null;
+    this._listedPhase = phase;
+    if (phase?.roles) muscles = muscles.map(m => ({ ...m, role: phase.roles[m.id] || m.role }));
 
     const roleMeta = {
       agonist: {
@@ -882,6 +973,8 @@ export class UIView {
     const createMuscleItem = (muscle) => {
       const li = document.createElement('li');
       li.className = `muscle-item role-${muscle.role}`;
+      const isWorking = Boolean(phase?.focus?.includes(muscle.id));
+      if (phase?.focus) li.classList.add(isWorking ? 'is-working' : 'is-resting');
       const meta = roleMeta[muscle.role] || { label: muscle.role, badgeClass: '' };
 
       li.innerHTML = `
@@ -891,6 +984,7 @@ export class UIView {
         </div>
         <div class="muscle-item-row-bottom">
           <span class="muscle-item-latin">${muscle.name_latin || ''}</span>
+          ${isWorking ? '<span class="muscle-item-working">Nổi bật ở pha này</span>' : ''}
         </div>
       `;
 
@@ -1610,8 +1704,10 @@ export class UIView {
     if (this.els.detailAcupoints) {
       this.els.detailAcupoints.innerHTML = '';
       if (muscle.acupoints && muscle.acupoints.length > 0) {
-        muscle.acupoints.forEach(code => {
-          const pt = this.appVM.getAcupoint(code);
+        muscle.acupoints.forEach(ref => {
+          // MovementViewModel trả về object huyệt đầy đủ, muscles.json chỉ chứa mã
+          const code = typeof ref === 'string' ? ref : ref.code;
+          const pt = typeof ref === 'string' ? this.appVM.getAcupoint(ref) : ref;
           const li = document.createElement('li');
           li.className = 'acupoint-item';
           li.innerHTML = `

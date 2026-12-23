@@ -32,6 +32,7 @@ export class SceneViewModel extends Observable {
       isolatedMuscleId: null,
       displayedAcupoints: [],    // Danh sách điểm huyệt 3D đang hiển thị
       focusedAcupointCode: null, // Mã huyệt đang được tiêu điểm
+      cameraView: null,          // { name: 'front' | 'back' } góc nhìn toàn thân cho cử động có keyframes
       isRendering: true          // Trạng thái bật/tắt render loop 3D (tiết kiệm GPU/CPU khi ở Tab Video)
     });
     this.appVM = appVM;
@@ -45,6 +46,7 @@ export class SceneViewModel extends Observable {
     this.state.highlightedMuscles = (muscleList || []).map(m => ({
       muscleId: m.id,
       role: m.role,
+      side: m.side || null,
       color: ROLE_COLORS[m.role] || '#ef4444'
     }));
   }
@@ -89,6 +91,11 @@ export class SceneViewModel extends Observable {
     this.state.focusedAcupointCode = code;
   }
   
+  /** @param {'front'|'back'} name */
+  setCameraView(name) {
+    this.state.cameraView = { name }; // Object mới để bấm lại cùng góc nhìn vẫn có tác dụng
+  }
+
   setShowMuscleLayer(show) {
     this.state.showMuscleLayer = Boolean(show);
   }

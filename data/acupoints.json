@@ -461,9 +461,9 @@
     "safety_vi": "Huyệt nằm rất sâu, kim ngắn không đạt hiệu quả đắc khí. Tránh làm tổn thương nhánh thần kinh tọa nếu co giật quá mạnh.",
     "indications_vi": "Đau thần kinh tọa, đau khớp háng, liệt chi dưới do di chứng tai biến, hội chứng cơ hình lê.",
     "position_3d": {
-      "x": -1.45,
-      "y": 8.65,
-      "z": -0.35
+      "x": -1.17,
+      "y": 9,
+      "z": -0.8
     },
     "related_muscles": [
       "gluteus_maximus",
@@ -484,9 +484,9 @@
     "safety_vi": "Tránh châm lệch vào sâu phía khung chậu.",
     "indications_vi": "Đau dây thần kinh tọa, đau khớp háng, liệt chi dưới, bí tiểu, trĩ, viêm tinh hoàn.",
     "position_3d": {
-      "x": -0.85,
-      "y": 8.35,
-      "z": -0.65
+      "x": -0.7,
+      "y": 9.1,
+      "z": -1.12
     },
     "related_muscles": [
       "gluteus_maximus",
@@ -532,8 +532,8 @@
     "indications_vi": "Đau thần kinh tọa, đau lưng dưới, liệt chi dưới, trĩ, đại tiện khó.",
     "position_3d": {
       "x": -0.72,
-      "y": 8.0,
-      "z": -0.62
+      "y": 8.1,
+      "z": -0.67
     },
     "related_muscles": [
       "biceps_femoris",
@@ -645,8 +645,8 @@
     "indications_vi": "Đau thắt lưng cấp và mạn (Đặc trị vùng lưng: 'Yêu bối Ủy trung cầu'), đau thần kinh tọa, sốt cao co giật.",
     "position_3d": {
       "x": -0.72,
-      "y": 4.9,
-      "z": -0.42
+      "y": 4.95,
+      "z": -0.77
     },
     "related_muscles": [
       "popliteus",
@@ -668,9 +668,9 @@
     "safety_vi": "Huyệt đại bổ cường tráng thân thể; có thể cứu ngải thường xuyên.",
     "indications_vi": "Đau dạ dày, viêm đại tràng, khó tiêu, đau khớp gối, đau thần kinh tọa, suy nhược cơ thể, tăng cường miễn dịch.",
     "position_3d": {
-      "x": -0.92,
-      "y": 4.1,
-      "z": 0.38
+      "x": -0.98,
+      "y": 3.95,
+      "z": 0.0
     },
     "related_muscles": [
       "tibialis_anterior"
@@ -690,9 +690,9 @@
     "safety_vi": "Hội huyệt của Cân (gân cơ toàn thân).",
     "indications_vi": "Đau thần kinh tọa, đau khớp gối, liệt nửa người, đau mạn sườn, co rút cơ bắp, viêm túi mật.",
     "position_3d": {
-      "x": -1.05,
-      "y": 4.6,
-      "z": 0.12
+      "x": -1.12,
+      "y": 4.4,
+      "z": -0.2
     },
     "related_muscles": [
       "peroneus_longus",
@@ -760,9 +760,9 @@
     "safety_vi": "Dễ bị chuột rút bắp chân nếu thao tác thô bạo.",
     "indications_vi": "Chuột rút bắp chân, đau dây thần kinh tọa, bệnh trĩ, táo bón, đau gót chân.",
     "position_3d": {
-      "x": -0.7,
-      "y": 3.1,
-      "z": -0.38
+      "x": -0.72,
+      "y": 3.05,
+      "z": -1
     },
     "related_muscles": [
       "gastrocnemius",
@@ -918,9 +918,9 @@
     "safety_vi": "Tránh đâm vào bao hoạt dịch khớp vai khi có viêm nhiễm mủ.",
     "indications_vi": "Viêm quanh khớp vai, đau liệt chi trên, teo cơ Delta, bán trật khớp vai.",
     "position_3d": {
-      "x": -1.82,
-      "y": 14.3,
-      "z": 0.06
+      "x": -1.86,
+      "y": 14.42,
+      "z": -0.06
     },
     "related_muscles": [
       "deltoid_anterior",
@@ -942,9 +942,9 @@
     "safety_vi": "Huyệt thanh nhiệt, hạ sốt, hạ huyết áp cực tốt.",
     "indications_vi": "Đau khớp khuỷu tay, liệt chi trên, sốt cao, viêm họng, tăng huyết áp, dị ứng mẩn ngứa.",
     "position_3d": {
-      "x": -2.35,
-      "y": 10.95,
-      "z": 0.15
+      "x": -2.62,
+      "y": 11.45,
+      "z": -0.16
     },
     "related_muscles": [
       "brachioradialis",
@@ -965,9 +965,9 @@
     "safety_vi": "Tránh đâm vào tĩnh mạch đầu.",
     "indications_vi": "Ho, ho ra máu, cơn hen phế quản, sốt cao co giật trẻ em, đau khớp khuỷu tay.",
     "position_3d": {
-      "x": -2.15,
-      "y": 10.9,
-      "z": 0.22
+      "x": -2.32,
+      "y": 11.4,
+      "z": -0.22
     },
     "related_muscles": [
       "biceps_brachii",
@@ -988,9 +988,9 @@
     "safety_vi": "Tránh đâm vào động mạch cánh tay nằm ngay phía trong.",
     "indications_vi": "Sốt cao hôn mê, say nắng, đau thắt ngực, nôn mửa, say sóng, đau khớp khuỷu.",
     "position_3d": {
-      "x": -2.05,
-      "y": 10.9,
-      "z": 0.18
+      "x": -2.02,
+      "y": 11.4,
+      "z": -0.19
     },
     "related_muscles": [
       "biceps_brachii",
@@ -1213,9 +1213,9 @@
     "safety_vi": "CẤM châm thẳng góc 90° vào xương ức có thể xuyên qua xương vào trung thất hoặc tim.",
     "indications_vi": "Cơn đau thắt ngực, khó thở hen suyễn, nấc cụt, ho, viêm tuyến vú, tắc tia sữa.",
     "position_3d": {
-      "x": 0.0,
-      "y": 12.65,
-      "z": 0.88
+      "x": 0,
+      "y": 13.3,
+      "z": 1.02
     },
     "related_muscles": [
       "pectoralis_major"
@@ -1236,8 +1236,8 @@
     "indications_vi": "Ho hen, khó thở, tức ngực, viêm phế quản, đau khớp vai và ngực.",
     "position_3d": {
       "x": -1.35,
-      "y": 13.35,
-      "z": 0.78
+      "y": 13.95,
+      "z": 0.38
     },
     "related_muscles": [
       "pectoralis_major",
@@ -1281,9 +1281,9 @@
     "safety_vi": "Hội huyệt của các kinh Dương; cấm châm quá sâu vào ống tủy sống.",
     "indications_vi": "Sốt cao, cảm mạo phong hàn phong nhiệt, sốt rét, cứng đau cổ gáy, hen suyễn, động kinh.",
     "position_3d": {
-      "x": 0.0,
-      "y": 14.8,
-      "z": -0.99
+      "x": 0,
+      "y": 14.78,
+      "z": -0.95
     },
     "related_muscles": [
       "trapezius_upper",
@@ -1304,9 +1304,9 @@
     "safety_vi": "CẢNH BÁO AN TOÀN: Dưới đáy huyệt là đỉnh màng phổi. Châm sâu > 25mm nguy cơ TRÀN KHÍ MÀNG PHỔI. Chống chỉ định thai phụ.",
     "indications_vi": "Đau cứng cổ gáy, co cứng cơ thang, nhức đầu vùng chẩm, viêm tuyến vú, tắc sữa.",
     "position_3d": {
-      "x": -1.1,
-      "y": 14.75,
-      "z": -0.32
+      "x": -0.88,
+      "y": 14.78,
+      "z": -0.6
     },
     "related_muscles": [
       "trapezius_upper",
@@ -1328,9 +1328,9 @@
     "safety_vi": "Châm vào cơ dưới gai trên bản xương bả vai; bản xương bả vai bảo vệ màng phổi.",
     "indications_vi": "Đau mỏi xương bả vai, hội chứng chóp xoay, đau lan mặt ngoài cánh tay.",
     "position_3d": {
-      "x": -1.15,
-      "y": 13.15,
-      "z": -0.68
+      "x": -1.05,
+      "y": 13.88,
+      "z": -1.21
     },
     "related_muscles": [
       "infraspinatus",
@@ -1351,9 +1351,9 @@
     "safety_vi": "CẢNH BÁO: Châm thẳng sâu vào khoang liên sườn có thể gây tràn khí màng phổi.",
     "indications_vi": "Hội huyệt của Cốt (xương), đau vai gáy, cảm mạo phong hàn, ho, viêm phế quản.",
     "position_3d": {
-      "x": -0.38,
-      "y": 14.45,
-      "z": -1.12
+      "x": -0.37,
+      "y": 14.62,
+      "z": -1.01
     },
     "related_muscles": [
       "trapezius_middle",
@@ -1375,9 +1375,9 @@
     "safety_vi": "Tránh châm thẳng góc vào màng phổi.",
     "indications_vi": "Phòng và trị cảm mạo, cúm, sốt, ho suyễn, đau lưng trên, đau cứng gáy.",
     "position_3d": {
-      "x": -0.4,
-      "y": 14.15,
-      "z": -1.22
+      "x": -0.37,
+      "y": 14.45,
+      "z": -1.11
     },
     "related_muscles": [
       "trapezius_middle",
@@ -1399,9 +1399,9 @@
     "safety_vi": "CẢNH BÁO AN TOÀN TUYỆT ĐỐI: Nguy cơ TRÀN KHÍ MÀNG PHỔI nếu châm thẳng quá sâu > 25mm.",
     "indications_vi": "Ho, hen suyễn, viêm phế quản, lao phổi, đổ mồ hôi trộm, viêm tuyến vú, chắp lẹo.",
     "position_3d": {
-      "x": -0.55,
-      "y": 13.45,
-      "z": -0.65
+      "x": -0.37,
+      "y": 14.21,
+      "z": -1.16
     },
     "related_muscles": [
       "trapezius_middle",
@@ -1423,9 +1423,9 @@
     "safety_vi": "CẢNH BÁO: Tránh đâm thẳng góc vào màng phổi.",
     "indications_vi": "Rối loạn nhịp tim, hồi hộp, mất ngủ, hay mê hoảng loạn, ho, động kinh.",
     "position_3d": {
-      "x": -0.55,
-      "y": 13.1,
-      "z": -0.65
+      "x": -0.37,
+      "y": 13.63,
+      "z": -1.24
     },
     "related_muscles": [
       "rhomboid_major",
@@ -1446,9 +1446,9 @@
     "safety_vi": "Tránh châm thẳng sâu vào màng phổi.",
     "indications_vi": "Đau dây thần kinh liên sườn 6 và 7, đau thắt ngực, rối loạn thần kinh tim, đau lưng.",
     "position_3d": {
-      "x": -0.55,
-      "y": 12.8,
-      "z": -0.64
+      "x": -0.37,
+      "y": 13.26,
+      "z": -1.24
     },
     "related_muscles": [
       "rhomboid_major",
@@ -1470,9 +1470,9 @@
     "safety_vi": "Hội huyệt của Huyết (máu).",
     "indications_vi": "Nấc cụt, nôn mửa, thiếu máu, cơn đau thắt ngực, ho ra máu, đổ mồ hôi trộm.",
     "position_3d": {
-      "x": -0.55,
-      "y": 12.5,
-      "z": -0.63
+      "x": -0.37,
+      "y": 12.98,
+      "z": -1.21
     },
     "related_muscles": [
       "latissimus_dorsi",
@@ -1493,9 +1493,9 @@
     "safety_vi": "Không châm quá sâu ở người gầy hoặc bệnh nhân ăn quá no, gan lách to.",
     "indications_vi": "Đau dạ dày, viêm loét dạ dày - tá tràng, nôn mửa, trào ngược thực quản, đầy bụng chậm tiêu.",
     "position_3d": {
-      "x": 0.0,
-      "y": 11.2,
-      "z": 0.82
+      "x": 0,
+      "y": 11.6,
+      "z": 1.08
     },
     "related_muscles": [
       "rectus_abdominis"
@@ -1515,9 +1515,9 @@
     "safety_vi": "Phụ nữ mang thai giai đoạn muộn không châm sâu.",
     "indications_vi": "Viêm đại tràng co thắt, đau bụng quanh rốn, ỉa chảy, táo bón, rối loạn tiêu hóa, sa dạ dày.",
     "position_3d": {
-      "x": -0.62,
-      "y": 10.05,
-      "z": 0.75
+      "x": -0.5,
+      "y": 10.45,
+      "z": 0.99
     },
     "related_muscles": [
       "rectus_abdominis"
@@ -1537,9 +1537,9 @@
     "safety_vi": "Tránh châm sâu góc 90° vào tạng gan.",
     "indications_vi": "Viêm gan, vàng da, đau dạ dày, hoa mắt chóng mặt do can hỏa, viêm kết mạc mắt.",
     "position_3d": {
-      "x": -0.55,
-      "y": 11.95,
-      "z": -0.6
+      "x": -0.37,
+      "y": 12.43,
+      "z": -1.08
     },
     "related_muscles": [
       "latissimus_dorsi",
@@ -1560,9 +1560,9 @@
     "safety_vi": "Tránh châm thẳng sâu.",
     "indications_vi": "Viêm túi mật, giun chui ống mật, đầy bụng đắng miệng, tăng huyết áp, nhức đầu.",
     "position_3d": {
-      "x": -0.55,
-      "y": 11.65,
-      "z": -0.58
+      "x": -0.37,
+      "y": 12.11,
+      "z": -1.03
     },
     "related_muscles": [
       "latissimus_dorsi",
@@ -1583,9 +1583,9 @@
     "safety_vi": "Tránh châm sâu góc 90° vào tạng lách.",
     "indications_vi": "Đau dạ dày, ăn kém chậm tiêu, tiêu chảy mạn tính, phù thũng, suy dinh dưỡng.",
     "position_3d": {
-      "x": -0.55,
-      "y": 11.35,
-      "z": -0.56
+      "x": -0.37,
+      "y": 11.85,
+      "z": -1.01
     },
     "related_muscles": [
       "latissimus_dorsi",
@@ -1606,9 +1606,9 @@
     "safety_vi": "An toàn khi châm xiên.",
     "indications_vi": "Đau dạ dày, ợ chua, nôn mửa, sa dạ dày, đầy bụng trướng hơi.",
     "position_3d": {
-      "x": -0.55,
-      "y": 11.05,
-      "z": -0.55
+      "x": -0.37,
+      "y": 11.55,
+      "z": -0.98
     },
     "related_muscles": [
       "latissimus_dorsi",
@@ -1629,8 +1629,8 @@
     "safety_vi": "CẢNH BÁO: Phải làm rỗng bàng quang trước khi châm sâu tránh đâm thủng bàng quang. Chống chỉ định thai phụ.",
     "indications_vi": "Huyệt đại bổ nguyên khí, di tinh, liệt dương, tiểu dầm, bí tiểu, rối loạn kinh nguyệt, suy kiệt.",
     "position_3d": {
-      "x": 0.0,
-      "y": 9.35,
+      "x": 0,
+      "y": 9.52,
       "z": 0.72
     },
     "related_muscles": [
@@ -1651,9 +1651,9 @@
     "safety_vi": "Tránh châm sâu khi bàng quang căng đầy.",
     "indications_vi": "Bí tiểu, đái dầm, di tinh, suy nhược cơ thể, sa trực tràng, sa tử cung, hạ huyết áp.",
     "position_3d": {
-      "x": 0.0,
-      "y": 9.75,
-      "z": 0.75
+      "x": 0,
+      "y": 9.98,
+      "z": 0.82
     },
     "related_muscles": [
       "rectus_abdominis"
@@ -1719,9 +1719,9 @@
     "safety_vi": "CẢNH BÁO AN TOÀN: Dưới sâu phía ngoài là tạng THẬN. CẤM châm xiên góc ra ngoài quá sâu tránh đâm vào nhu mô thận.",
     "indications_vi": "Đau thắt lưng, đau thần kinh tọa, ù tai điếc tai, di tinh liệt dương, đái dầm, hen phế quản thể thận hư.",
     "position_3d": {
-      "x": -0.55,
-      "y": 10.45,
-      "z": -0.52
+      "x": -0.34,
+      "y": 10.92,
+      "z": -0.84
     },
     "related_muscles": [
       "erector_spinae",
@@ -1742,9 +1742,9 @@
     "safety_vi": "Không châm quá sâu vào ống tủy.",
     "indications_vi": "Đau thắt lưng mạn tính, liệt dương, di tinh, ỉa chảy lúc sáng sớm (ngũ canh tả), chân tay lạnh.",
     "position_3d": {
-      "x": 0.0,
-      "y": 10.45,
-      "z": -0.52
+      "x": 0,
+      "y": 10.93,
+      "z": -0.7
     },
     "related_muscles": [
       "interspinales",
@@ -1765,9 +1765,9 @@
     "safety_vi": "An toàn khi châm vào khối cơ dựng sống.",
     "indications_vi": "Đau thần kinh tọa, đau thắt lưng, trĩ, sa trực tràng, tiêu chảy, táo bón.",
     "position_3d": {
-      "x": -0.55,
-      "y": 9.75,
-      "z": -0.5
+      "x": -0.36,
+      "y": 10.37,
+      "z": -0.86
     },
     "related_muscles": [
       "erector_spinae",
@@ -1788,9 +1788,9 @@
     "safety_vi": "Chống chỉ định thai phụ.",
     "indications_vi": "Đau lưng cùng cụt, đau thần kinh tọa, rong kinh, thống kinh, dọa sảy, di tinh, liệt dương, tiểu dầm.",
     "position_3d": {
-      "x": -0.45,
-      "y": 8.95,
-      "z": -0.55
+      "x": -0.23,
+      "y": 9.57,
+      "z": -0.93
     },
     "related_muscles": [
       "gluteus_maximus",

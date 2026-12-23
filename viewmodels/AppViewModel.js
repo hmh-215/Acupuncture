@@ -1,8 +1,8 @@
 import { Observable } from './Observable.js?v=12.0';
-import { SceneViewModel } from './SceneViewModel.js?v=27.0';
-import { MovementViewModel } from './MovementViewModel.js?v=12.0';
-import { AcupointMapViewModel } from './AcupointMapViewModel.js?v=12.0';
-import { AcupunctureViewModel } from './AcupunctureViewModel.js?v=12.0';
+import { SceneViewModel } from './SceneViewModel.js?v=30.0';
+import { MovementViewModel } from './MovementViewModel.js?v=30.0';
+import { AcupointMapViewModel } from './AcupointMapViewModel.js?v=30.0';
+import { AcupunctureViewModel } from './AcupunctureViewModel.js?v=30.0';
 
 /**
  * AppViewModel
@@ -42,12 +42,12 @@ export class AppViewModel extends Observable {
     
     try {
       const [muscles, movements, acupoints, bones, chains, registry] = await Promise.all([
-        fetch('./data/muscles.json?v=12.0').then(r => r.json()),
-        fetch('./data/movements.json?v=12.0').then(r => r.json()),
-        fetch('./data/acupoints.json?v=12.0').then(r => r.json()),
-        fetch('./data/bone-mapping.json?v=12.0').then(r => r.json()),
-        fetch('./data/acupuncture-chains.json?v=12.0').then(r => r.json()),
-        fetch('./data/mesh-joint-registry.json?v=12.0').then(r => r.json()).catch(() => ({}))
+        fetch('./data/muscles.json?v=30.0').then(r => r.json()),
+        fetch('./data/movements.json?v=30.0').then(r => r.json()),
+        fetch('./data/acupoints.json?v=30.0').then(r => r.json()),
+        fetch('./data/bone-mapping.json?v=30.0').then(r => r.json()),
+        fetch('./data/acupuncture-chains.json?v=30.0').then(r => r.json()),
+        fetch('./data/mesh-joint-registry.json?v=30.0').then(r => r.json()).catch(() => ({}))
       ]);
       
       this.muscleData = muscles;

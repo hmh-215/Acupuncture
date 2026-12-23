@@ -15,7 +15,8 @@ export class MovementViewModel extends Observable {
       activeMuscles: [],           // Enriched muscle list with details
       filterRole: 'all',           // 'all' | 'agonist' | 'antagonist' | 'synergist' | 'stabilizer'
       searchQuery: '',
-      selectedMuscleDetail: null   // Full muscle detail for info panel
+      selectedMuscleDetail: null,  // Full muscle detail for info panel
+      movementProgress: 0          // Tiến trình cử động có keyframes: 0 -> 1
     });
     this.appVM = appVM;
   }
@@ -55,12 +56,14 @@ export class MovementViewModel extends Observable {
       return {
         id,
         role: mRole.role,
+        side: mRole.side,
         ...muscleDetail
       };
     });
 
     // 3. Update state.activeMuscles
     this.batch(() => {
+      this.state.movementProgress = 0;
       this.state.selectedMovementId = movementId;
       this.state.selectedMovement = movement;
       this.state.activeMuscles = activeMuscles;
@@ -71,6 +74,25 @@ export class MovementViewModel extends Observable {
     this.appVM.sceneVM.highlightMusclesForMovement(activeMuscles);
   }
   
+  /** @param {number} progress 0 -> 1 */
+  setProgress(progress) {
+    this.state.movementProgress = Math.max(0, Math.min(1, Number(progress) || 0));
+  }
+
+  /**
+   * Pha đang diễn ra ở một bên cơ thể. Cử động luân phiên hai bên (dáng đi) khai báo mirror_phase:
+   * độ lệch chu kỳ của bên trái so với bên phải.
+   * @param {'right'|'left'} side
+   */
+  getCurrentPhase(side = 'right') {
+    const { selectedMovement: movement, movementProgress } = this.state;
+    const phases = movement?.phases || [];
+    const t = side === 'left' && movement?.mirror_phase
+      ? (movementProgress + movement.mirror_phase) % 1
+      : movementProgress;
+    return phases.find(p => t >= p.from && t < p.to) || phases[phases.length - 1] || null;
+  }
+
   /**
    * Filters the currently active muscles based on their role in the movement.
    * @param {string} role 'all' | 'agonist' | 'antagonist' | 'synergist' | 'stabilizer'
@@ -88,6 +110,7 @@ export class MovementViewModel extends Observable {
       return {
         id,
         role: mRole.role,
+        side: mRole.side,
         ...muscleDetail
       };
     });
@@ -167,7 +190,7 @@ export class MovementViewModel extends Observable {
       const allActive = (movement.muscles || []).map(mRole => {
         const id = mRole.muscleId || mRole.id;
         const detail = this.appVM.muscleData?.[id] || {};
-        return { id, role: mRole.role, ...detail };
+        return { id, role: mRole.role, side: mRole.side, ...detail };
       });
 
       if (!q) {
