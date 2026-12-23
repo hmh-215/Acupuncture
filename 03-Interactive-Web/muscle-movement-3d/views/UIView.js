@@ -68,6 +68,13 @@ export class UIView {
       movementPlayer: document.getElementById('movement-player'),
       movementPlayBtn: document.getElementById('movement-play-btn'),
       movementProgress: document.getElementById('movement-progress'),
+      stageTitle: document.getElementById('stage-title'),
+      playerPhase: document.getElementById('player-phase'),
+      phaseTrack: document.getElementById('phase-track'),
+      movementBrowser: document.getElementById('movement-browser'),
+      movementList: document.getElementById('movement-list'),
+      btnChangeMovement: document.getElementById('btn-change-movement'),
+      portraitToggleLabel: document.getElementById('portrait-toggle-label'),
       movementViews: document.getElementById('movement-views'),
       currentFilterBadge: document.getElementById('current-filter-badge'),
       movementSearchBox: document.getElementById('movement-search-box'),
@@ -314,18 +321,21 @@ export class UIView {
     // Chuyển Tab 3 Chế độ (trong Mục 1: Mô hình 3D)
     if (this.els.tabModeKinematics) {
       this.els.tabModeKinematics.addEventListener('click', () => {
+        this.switchTopSection('section-3d-model');
         this._switchMode('kinematics');
         closeModeDropdown();
       });
     }
     if (this.els.tabModeAcupoints) {
       this.els.tabModeAcupoints.addEventListener('click', () => {
+        this.switchTopSection('section-3d-model');
         this._switchMode('acupoints');
         closeModeDropdown();
       });
     }
     if (this.els.tabModeTherapy) {
       this.els.tabModeTherapy.addEventListener('click', () => {
+        this.switchTopSection('section-3d-model');
         this._switchMode('therapy');
         closeModeDropdown();
       });
@@ -364,6 +374,19 @@ export class UIView {
         });
       });
     }
+
+    // Danh sách cử động (Chế độ 1): chọn xong thì chuyển sang phần thông tin
+    this.els.movementList?.addEventListener('click', (e) => {
+      const id = e.target.closest('[data-movement]')?.dataset.movement;
+      if (id) this._openMovement(id);
+    });
+    this.els.btnChangeMovement?.addEventListener('click', () => this._showMovementBrowser(true));
+    this.els.phaseTrack?.addEventListener('click', (e) => {
+      const from = e.target.closest('[data-from]')?.dataset.from;
+      if (from === undefined) return;
+      this._stopMovementPlayback();
+      this.movementVM?.setProgress(Number(from) + 0.001); // Nhích qua ranh giới để chắc chắn vào pha mới
+    });
 
     // Dropdown chọn cử động (Chế độ 1)
     this.els.movementViews?.addEventListener('click', (e) => {
@@ -618,6 +641,22 @@ export class UIView {
     this.appVM.setMode(mode);
     document.body.dataset.activeMode = mode;
     if (this._hidePortraitPopup) this._hidePortraitPopup();
+    this._updateStageTitle();
+    const panelBody = document.querySelector('.info-column-body');
+    if (panelBody) panelBody.scrollTop = 0;
+    if (this.els.portraitToggleLabel) {
+      this.els.portraitToggleLabel.textContent = {
+        kinematics: 'Chọn cử động, xem nhóm cơ',
+        acupoints: 'Tra cứu 90 huyệt đạo',
+        therapy: 'Chọn hội chứng, xem huyệt'
+      }[mode];
+    }
+    // Trình phát chỉ thuộc chế độ cử động; đổi chế độ thì đưa mô hình về giữa khung
+    const isMoving = mode === 'kinematics' && Boolean(this.movementVM?.state.selectedMovement?.keyframes);
+    if (mode !== 'kinematics') this._stopMovementPlayback();
+    if (this.els.movementPlayer) this.els.movementPlayer.style.display = isMoving ? 'flex' : 'none';
+    if (this.els.movementViews) this.els.movementViews.style.display = isMoving ? 'flex' : 'none';
+    this.sceneVM?.setCameraView(isMoving ? 'front' : 'home');
 
     // Bỏ active tất cả các tab
     if (this.els.tabModeKinematics) this.els.tabModeKinematics.classList.remove('active');
@@ -742,6 +781,67 @@ export class UIView {
   }
 
   // ============================================================
+  // TIÊU ĐỀ KHUNG 3D & DANH SÁCH CỬ ĐỘNG
+  // ============================================================
+  /** Bỏ phần tiếng Anh trong ngoặc ở cuối tên */
+  _shortName(name) {
+    return (name || '').replace(/\s*\([^()]*\)\s*$/, '');
+  }
+
+  _updateStageTitle() {
+    if (!this.els.stageTitle) return;
+    const mode = this.appVM?.state.activeMode;
+    const titles = {
+      acupoints: '90 huyệt đạo toàn thân',
+      therapy: this._shortName(this.appVM?.acupunctureVM?.state.selectedChain?.name_vi) || 'Chọn một hội chứng'
+    };
+    this.els.stageTitle.textContent = titles[mode]
+      || this._shortName(this.movementVM?.state.selectedMovement?.name_vi) || 'Chọn một cử động';
+  }
+
+  _showMovementBrowser(isOpen) {
+    if (this.els.movementBrowser) this.els.movementBrowser.style.display = isOpen ? 'block' : 'none';
+    if (this.els.movementInfo) this.els.movementInfo.style.display = isOpen ? 'none' : 'block';
+    const card = document.getElementById('muscles-card');
+    if (card) card.style.display = isOpen ? 'none' : 'block';
+    const body = document.querySelector('.info-column-body');
+    if (body) body.scrollTop = 0;
+    if (isOpen) this._markCurrentMovement();
+  }
+
+  _openMovement(id) {
+    if (id !== this.movementVM?.state.selectedMovementId) this.movementVM?.selectMovement(id);
+    this._showMovementBrowser(false);
+    if (document.body.classList.contains('layout-portrait')) this._setPortraitView('canvas');
+  }
+
+  _markCurrentMovement() {
+    const current = this.movementVM?.state.selectedMovementId;
+    this.els.movementList?.querySelectorAll('[data-movement]').forEach(btn => {
+      btn.setAttribute('aria-current', btn.dataset.movement === current ? 'true' : 'false');
+    });
+  }
+
+  /** Dựng danh sách từ các nhóm của dropdown để hai nơi luôn cùng dữ liệu */
+  _renderMovementList() {
+    if (!this.els.movementList) return;
+    this.els.movementList.innerHTML = '';
+    this.els.movementSelect.querySelectorAll('optgroup').forEach(group => {
+      const title = document.createElement('h3');
+      title.textContent = group.label;
+      this.els.movementList.appendChild(title);
+      group.querySelectorAll('option').forEach(opt => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.movement = opt.value;
+        btn.textContent = this._shortName(this.appVM.getMovements().find(m => m.id === opt.value)?.name_vi);
+        this.els.movementList.appendChild(btn);
+      });
+    });
+    this._markCurrentMovement();
+  }
+
+  // ============================================================
   // ĐỔ DỮ LIỆU DROPDOWNS
   // ============================================================
   _populateMovementDropdown(filterQuery = '') {
@@ -760,16 +860,16 @@ export class UIView {
     this.els.movementSelect.innerHTML = '<option value="">— Chọn chuyển động mẫu —</option>';
 
     const groupPresets = document.createElement('optgroup');
-    groupPresets.label = 'CHUỖI VẬN ĐỘNG TOÀN THÂN & ĐẠO DẪN (PRESETS)';
+    groupPresets.label = 'Toàn thân và Đạo Dẫn';
 
     const groupLeg = document.createElement('optgroup');
-    groupLeg.label = 'CỬ ĐỘNG CHI DƯỚI & KHUNG CHẬU (SQUAT, LUNGES, DEADLIFT, HIP THRUST)';
+    groupLeg.label = 'Chi dưới và khung chậu';
 
     const groupShoulder = document.createElement('optgroup');
-    groupShoulder.label = 'CỬ ĐỘNG KHỚP VAI & ĐAI VAI';
+    groupShoulder.label = 'Khớp vai và đai vai';
 
     const groupElbow = document.createElement('optgroup');
-    groupElbow.label = 'CỬ ĐỘNG KHUỶU & CẲNG TAY';
+    groupElbow.label = 'Khuỷu và cẳng tay';
 
     const presetIds = ['overhead_reach', 'trunk_rotation', 'walking_gait', 'forward_bending', 'archer_pull', 'daodan_archer_pull', 'daodan_hand_behind_back'];
     const legIds = ['squat', 'lunges', 'deadlift', 'hip_thrust'];
@@ -796,6 +896,7 @@ export class UIView {
     if (groupLeg.children.length > 0) this.els.movementSelect.appendChild(groupLeg);
     if (groupShoulder.children.length > 0) this.els.movementSelect.appendChild(groupShoulder);
     if (groupElbow.children.length > 0) this.els.movementSelect.appendChild(groupElbow);
+    if (!q) this._renderMovementList();
   }
 
   _populateChainDropdown() {
@@ -818,9 +919,12 @@ export class UIView {
   _renderMovementInfo(movement) {
     if (!this.els.movementInfo) return;
     this._stopMovementPlayback();
+    this._updateStageTitle();
 
     if (!movement) {
-      this.els.movementInfo.style.display = 'none';
+      this._showMovementBrowser(true);
+      if (this.els.movementPlayer) this.els.movementPlayer.style.display = 'none';
+      if (this.els.movementViews) this.els.movementViews.style.display = 'none';
       if (this.els.movementSelect) this.els.movementSelect.value = '';
       return;
     }
@@ -829,7 +933,7 @@ export class UIView {
       this.els.movementSelect.value = movement.id;
     }
 
-    this.els.movementInfo.style.display = 'block';
+    this._showMovementBrowser(false);
 
     if (this.els.movementDesc) {
       this.els.movementDesc.textContent = movement.description_vi || movement.description || '';
@@ -840,7 +944,7 @@ export class UIView {
     }
 
     if (this.els.movementRom) {
-      this.els.movementRom.textContent = `Biên độ: ${movement.range_of_motion || 'Sinh lý'}`;
+      this.els.movementRom.textContent = movement.range_of_motion || 'Sinh lý';
     }
 
     if (this.els.movementPhases) {
@@ -849,7 +953,7 @@ export class UIView {
         movement.phases.forEach((phase) => {
           const div = document.createElement('div');
           div.className = 'phase-item';
-          div.innerHTML = `<strong>${phase.range}:</strong> <span>${phase.primary}</span>`;
+          div.innerHTML = `<strong>${phase.range}</strong> <span>${phase.primary}</span>`;
           if (phase.from !== undefined) {
             div.dataset.from = phase.from;
             div.dataset.to = phase.to;
@@ -857,6 +961,23 @@ export class UIView {
           this.els.movementPhases.appendChild(div);
         });
       }
+    }
+
+    if (this.els.phaseTrack) {
+      this.els.phaseTrack.innerHTML = '';
+      (movement.phases || []).filter(p => p.from !== undefined).forEach(phase => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'phase-segment';
+        btn.style.flexGrow = phase.to - phase.from;
+        btn.dataset.from = phase.from;
+        btn.dataset.to = phase.to;
+        btn.title = phase.range;
+        const label = document.createElement('span');
+        label.textContent = phase.range;
+        btn.appendChild(label);
+        this.els.phaseTrack.appendChild(btn);
+      });
     }
 
     if (this.els.movementPlayer) {
@@ -907,7 +1028,10 @@ export class UIView {
 
   _setPlayButton(isPlaying) {
     if (!this.els.movementPlayBtn) return;
-    this.els.movementPlayBtn.textContent = isPlaying ? 'Tạm dừng' : 'Phát';
+    const label = isPlaying ? 'Tạm dừng' : 'Phát';
+    this.els.movementPlayBtn.classList.toggle('is-playing', isPlaying);
+    this.els.movementPlayBtn.setAttribute('aria-label', label);
+    this.els.movementPlayBtn.title = label;
   }
 
   _syncMovementProgress(progress) {
@@ -916,11 +1040,12 @@ export class UIView {
       this.els.movementProgress.value = percent;
       this.els.movementProgress.style.setProperty('--progress', `${percent}%`);
     }
-    this.els.movementPhases?.querySelectorAll('.phase-item[data-from]').forEach(el => {
+    [this.els.movementPhases, this.els.phaseTrack].forEach(box => box?.querySelectorAll('[data-from]').forEach(el => {
       const from = Number(el.dataset.from);
       const to = Number(el.dataset.to);
       el.classList.toggle('is-current', progress >= from && (progress < to || to === 1));
-    });
+    }));
+    if (this.els.playerPhase) this.els.playerPhase.textContent = this.movementVM?.getCurrentPhase()?.range || '';
 
     // Danh sách cơ đổi theo pha: chỉ dựng lại khi bước sang pha khác
     const phase = this.movementVM?.getCurrentPhase();
@@ -931,7 +1056,7 @@ export class UIView {
     if (!this.els.muscleList) return;
 
     if (!muscles || muscles.length === 0) {
-      this.els.muscleList.innerHTML = '<li class="muscle-placeholder">Chọn một cử động để xem phân vai các nhóm cơ</li>';
+      this.els.muscleList.innerHTML = '<li class="muscle-placeholder">Chọn một cử động để xem vai trò từng nhóm cơ</li>';
       return;
     }
 
@@ -943,25 +1068,25 @@ export class UIView {
 
     const roleMeta = {
       agonist: {
-        title: 'Cơ chủ vận (Agonist)',
+        title: 'Chủ vận',
         color: '#ef4444',
         label: 'Chủ vận',
         badgeClass: 'role-agonist'
       },
       antagonist: {
-        title: 'Cơ đối vận (Antagonist)',
+        title: 'Đối vận',
         color: '#0ea5e9',
         label: 'Đối vận',
         badgeClass: 'role-antagonist'
       },
       synergist: {
-        title: 'Cơ hiệp đồng / Liên đới (Synergist)',
+        title: 'Hiệp đồng, liên đới',
         color: '#f59e0b',
         label: 'Hiệp đồng',
         badgeClass: 'role-synergist'
       },
       stabilizer: {
-        title: 'Cơ ổn định (Stabilizer)',
+        title: 'Ổn định',
         color: '#10b981',
         label: 'Ổn định',
         badgeClass: 'role-stabilizer'
@@ -984,7 +1109,7 @@ export class UIView {
         </div>
         <div class="muscle-item-row-bottom">
           <span class="muscle-item-latin">${muscle.name_latin || ''}</span>
-          ${isWorking ? '<span class="muscle-item-working">Nổi bật ở pha này</span>' : ''}
+          ${isWorking ? '<span class="muscle-item-working">Đang làm việc</span>' : ''}
         </div>
       `;
 
@@ -1069,13 +1194,10 @@ export class UIView {
     // Cập nhật tag hiển thị vai trò trong card Các nhóm cơ tham gia (khớp thiết kế tinh giản)
     const badge = this.els.currentFilterBadge || document.getElementById('current-filter-badge');
     if (badge) {
-      badge.textContent = info.name;
+      badge.textContent = role === 'all' ? 'Tất cả' : `${info.name}, bỏ lọc`;
       badge.setAttribute('data-role', role);
-      badge.style.color = info.color;
-      badge.style.borderColor = info.border;
-      badge.style.backgroundColor = info.bg;
       badge.title = role === 'all' 
-        ? 'Bấm vào Chú giải phân vai cơ trên mô hình 3D để lọc vai trò' 
+        ? 'Bấm vào các nhãn màu phía trên mô hình để lọc vai trò' 
         : `Đang lọc: ${info.name}. Bấm vào đây hoặc chọn lại trong Chú giải để xem Tất cả`;
     }
 
@@ -1309,10 +1431,12 @@ export class UIView {
 
   _selectSearchResult(movement) {
     if (!movement) return;
-    if (this.movementVM) this.movementVM.selectMovement(movement.id);
+    // Trả lại danh sách đầy đủ cho lần mở sau
+    if (this.els.searchInput) this.els.searchInput.value = '';
+    if (this.els.btnClearSearch) this.els.btnClearSearch.style.display = 'none';
+    this._populateMovementDropdown('');
+    this._openMovement(movement.id);
     if (this.els.movementSelect) this.els.movementSelect.value = movement.id;
-    if (this.els.searchInput) this.els.searchInput.value = movement.name_vi;
-    if (this.els.btnClearSearch) this.els.btnClearSearch.style.display = 'inline-flex';
     if (this.els.searchResultsDropdown) this.els.searchResultsDropdown.style.display = 'none';
     if (this.els.movementSearchBox) this.els.movementSearchBox.classList.remove('is-expanded');
   }
@@ -1355,40 +1479,40 @@ export class UIView {
           </div>
           <div class="acupoint-item-meta">
             <span class="acupoint-region-tag">${pt.region_vi || pt.region || ''}</span>
-            <span class="acupoint-chevron">${isExpanded ? '▲' : '▼'}</span>
+            <span class="acupoint-chevron">${''}</span>
           </div>
         </div>
         <div class="acupoint-item-body">
           <div class="acupoint-detail-grid">
             <div class="acupoint-detail-field">
-              <span class="field-label">Định vị giải phẫu:</span>
+              <span class="field-label">Định vị giải phẫu</span>
               <span class="field-value">${pt.location_vi || 'Đang cập nhật'}</span>
             </div>
             <div class="acupoint-detail-field">
-              <span class="field-label">Độ sâu & Hướng kim:</span>
+              <span class="field-label">Độ sâu, hướng kim</span>
               <span class="field-value">${pt.depth_mm || ''}${pt.direction_vi ? ` • Hướng kim: ${pt.direction_vi}` : ''}</span>
             </div>
             <div class="acupoint-detail-field">
-              <span class="field-label">Cảm giác Đắc Khí:</span>
+              <span class="field-label">Cảm giác đắc khí</span>
               <span class="field-value">${pt.deqi_vi || 'Tê, tức, nặng, căng lan theo kinh lạc (Đắc khí).'}</span>
             </div>
             <div class="acupoint-detail-field">
-              <span class="field-label">Tác dụng & Chỉ định:</span>
+              <span class="field-label">Tác dụng, chỉ định</span>
               <span class="field-value">${pt.indications_vi || 'Điều hòa khí huyết, thư cân hoạt lạc.'}</span>
             </div>
           </div>
           ${pt.safety_vi ? `
             <div class="acupoint-safety-box">
-              <div class="safety-label">Cảnh báo an toàn y khoa:</div>
+              <div class="safety-label">Lưu ý an toàn</div>
               <div class="safety-text">${pt.safety_vi}</div>
             </div>
           ` : ''}
           <div class="acupoint-card-actions">
             <button type="button" class="btn-focus-3d" data-code="${pt.code}">
-              Tiêu điểm 3D
+              Xem trên mô hình
             </button>
             <button type="button" class="btn-collapse-item" data-code="${pt.code}">
-              Thu gọn ▲
+              Thu gọn
             </button>
           </div>
         </div>
@@ -1457,8 +1581,6 @@ export class UIView {
         el.classList.remove('is-expanded', 'active');
         const header = el.querySelector('.acupoint-item-header');
         if (header) header.setAttribute('aria-expanded', 'false');
-        const chevron = el.querySelector('.acupoint-chevron');
-        if (chevron) chevron.textContent = '▼';
         const body = el.querySelector('.acupoint-item-body');
         if (body) body.style.display = 'none';
       });
@@ -1468,19 +1590,16 @@ export class UIView {
     items.forEach(el => {
       const isMatch = (el.dataset.code === pt.code);
       const header = el.querySelector('.acupoint-item-header');
-      const chevron = el.querySelector('.acupoint-chevron');
       const body = el.querySelector('.acupoint-item-body');
 
       if (isMatch) {
         el.classList.add('is-expanded', 'active');
         if (header) header.setAttribute('aria-expanded', 'true');
-        if (chevron) chevron.textContent = '▲';
         if (body) body.style.display = 'block';
         el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
       } else {
         el.classList.remove('is-expanded', 'active');
         if (header) header.setAttribute('aria-expanded', 'false');
-        if (chevron) chevron.textContent = '▼';
         if (body) body.style.display = 'none';
       }
     });
@@ -1503,6 +1622,8 @@ export class UIView {
   // RENDER THÔNG TIN CHẾ ĐỘ 3: TRỊ LIỆU & CHUỖI KINH CÂN
   // ============================================================
   _renderChainInfo(chain) {
+    this._updateStageTitle();
+    if (chain && this.els.chainSelect) this.els.chainSelect.value = chain.id;
     if (!this.els.chainInfo || !this.els.chainAcupointSection) return;
 
     if (!chain) {
@@ -1516,7 +1637,7 @@ export class UIView {
     this.els.chainAcupointSection.style.display = 'block';
 
     if (this.els.chainMyofascial) this.els.chainMyofascial.textContent = chain.myofascial_chain_vi || '';
-    if (this.els.chainMeridian) this.els.chainMeridian.textContent = `Kinh Lạc: ${chain.meridian_chain_vi || ''}`;
+    if (this.els.chainMeridian) this.els.chainMeridian.textContent = chain.meridian_chain_vi || '';
     if (this.els.chainBiomechanics) this.els.chainBiomechanics.textContent = chain.biomechanics_vi || '';
     if (this.els.chainProtocol) this.els.chainProtocol.textContent = chain.treatment_protocol_vi || '';
 
@@ -1544,36 +1665,36 @@ export class UIView {
               </div>
             </div>
             <div class="acupoint-item-meta">
-              <span class="acupoint-chevron">${isExpanded ? '▲' : '▼'}</span>
+              <span class="acupoint-chevron">${''}</span>
             </div>
           </div>
           <div class="acupoint-item-body">
             <div class="acupoint-detail-grid">
               <div class="acupoint-detail-field">
-                <span class="field-label">Định vị giải phẫu:</span>
+                <span class="field-label">Định vị giải phẫu</span>
                 <span class="field-value">${pt.location_vi || 'Đang cập nhật'}</span>
               </div>
               <div class="acupoint-detail-field">
-                <span class="field-label">Độ sâu & Hướng kim:</span>
+                <span class="field-label">Độ sâu, hướng kim</span>
                 <span class="field-value">${pt.depth_mm || ''}${pt.direction_vi ? ` • Hướng kim: ${pt.direction_vi}` : ''}</span>
               </div>
               <div class="acupoint-detail-field">
-                <span class="field-label">Cảm giác Đắc Khí:</span>
+                <span class="field-label">Cảm giác đắc khí</span>
                 <span class="field-value">${pt.deqi_vi || 'Tê, tức, nặng, căng lan theo kinh lạc (Đắc khí).'}</span>
               </div>
             </div>
             ${pt.safety_vi ? `
               <div class="acupoint-safety-box">
-                <div class="safety-label">Cảnh báo an toàn y khoa:</div>
+                <div class="safety-label">Lưu ý an toàn</div>
                 <div class="safety-text">${pt.safety_vi}</div>
               </div>
             ` : ''}
             <div class="acupoint-card-actions">
               <button type="button" class="btn-focus-3d" data-code="${pt.code}">
-                Tiêu điểm 3D
+                Xem trên mô hình
               </button>
               <button type="button" class="btn-collapse-item" data-code="${pt.code}">
-                Thu gọn ▲
+                Thu gọn
               </button>
             </div>
           </div>
@@ -1644,8 +1765,6 @@ export class UIView {
         el.classList.remove('is-expanded', 'active');
         const header = el.querySelector('.acupoint-item-header');
         if (header) header.setAttribute('aria-expanded', 'false');
-        const chevron = el.querySelector('.acupoint-chevron');
-        if (chevron) chevron.textContent = '▼';
         const body = el.querySelector('.acupoint-item-body');
         if (body) body.style.display = 'none';
       });
@@ -1655,19 +1774,16 @@ export class UIView {
     items.forEach(el => {
       const isMatch = (el.dataset.code === pt.code);
       const header = el.querySelector('.acupoint-item-header');
-      const chevron = el.querySelector('.acupoint-chevron');
       const body = el.querySelector('.acupoint-item-body');
 
       if (isMatch) {
         el.classList.add('is-expanded', 'active');
         if (header) header.setAttribute('aria-expanded', 'true');
-        if (chevron) chevron.textContent = '▲';
         if (body) body.style.display = 'block';
         el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
       } else {
         el.classList.remove('is-expanded', 'active');
         if (header) header.setAttribute('aria-expanded', 'false');
-        if (chevron) chevron.textContent = '▼';
         if (body) body.style.display = 'none';
       }
     });
@@ -1744,6 +1860,7 @@ export class UIView {
    * Chuyển đổi giữa Mục 1 (Mô hình 3D Hệ Đạo Dẫn) và Mục 2 (Video Thuyết Minh Bài Giảng)
    */
   switchTopSection(targetSectionId) {
+    document.body.dataset.section = targetSectionId;
     if (targetSectionId === 'section-3d-model') {
       if (this.els.navBtn3D) this.els.navBtn3D.classList.add('active', 'is-active');
       if (this.els.navBtnVideo) this.els.navBtnVideo.classList.remove('active', 'is-active');
@@ -1805,13 +1922,15 @@ export class UIView {
    */
   async _initLectures() {
     try {
-      const res = await fetch('./data/lectures.json?v=12.0');
+      const res = await fetch('./data/lectures.json?v=31.1');
       this.lectures = await res.json();
       this.selectedLectureId = this.lectures.length > 0 ? this.lectures[0].id : null;
       this._renderPlaylist(this.lectures);
       if (this.selectedLectureId) {
         this.selectLecture(this.selectedLectureId);
       }
+      // Chưa có video để theo dõi lời giảng thì mở sẵn danh sách chương
+      if (this.els.sectionVideoLectures?.classList.contains('no-video')) this.els.btnStabPlaylist?.click();
     } catch (e) {
       console.warn('Chưa nạp được danh mục bài giảng:', e);
     }
@@ -1835,7 +1954,7 @@ export class UIView {
       card.setAttribute('data-lecture-id', lecture.id);
       
       const hasShots = lecture.shots && lecture.shots.length > 0;
-      const badgeStyle = hasShots ? 'color: var(--cyan); font-weight: 700;' : '';
+      const badgeText = hasShots ? `${lecture.shots.length} đoạn video` : lecture.badge;
 
       card.innerHTML = `
         <div class="playlist-item-top">
@@ -1843,7 +1962,7 @@ export class UIView {
           <span class="playlist-item-duration">${lecture.duration}</span>
         </div>
         <h4 class="playlist-item-title">${lecture.title}</h4>
-        <span class="playlist-item-badge" style="${badgeStyle}">${lecture.badge}</span>
+        <span class="playlist-item-badge${hasShots ? ' has-video' : ''}">${badgeText}</span>
       `;
       card.addEventListener('click', () => {
         this.selectLecture(lecture.id);
@@ -1873,13 +1992,17 @@ export class UIView {
     });
 
     // Cập nhật Header khung Video
-    if (this.els.videoActiveBadge) this.els.videoActiveBadge.textContent = `${lecture.chapter.toUpperCase()} • BÀI GIẢNG CƠ SINH HỌC & ĐẠO DẪN`;
+    if (this.els.videoActiveBadge) this.els.videoActiveBadge.textContent = lecture.chapter;
     if (this.els.videoActiveTitle) this.els.videoActiveTitle.textContent = lecture.title;
     if (this.els.videoActiveDuration) this.els.videoActiveDuration.textContent = lecture.duration;
-    if (this.els.videoActiveStatus) this.els.videoActiveStatus.textContent = lecture.badge;
+    if (this.els.videoActiveStatus) this.els.videoActiveStatus.textContent = lecture.shots?.length ? `${lecture.shots.length} đoạn video` : lecture.badge;
     if (this.els.placeholderHeading) this.els.placeholderHeading.textContent = lecture.title;
     if (this.els.placeholderSub) this.els.placeholderSub.textContent = `Mô hình 3D Z-Anatomy & Google Flow • Thời lượng ${lecture.duration} • Thuyết minh 100% Tiếng Việt`;
     if (this.els.ctrlTimeDisplay) this.els.ctrlTimeDisplay.textContent = `00:00 / ${lecture.duration}`;
+
+    // Bài chưa có video: ẩn phụ đề, đồng hồ và các nút chỉ có nghĩa khi đang phát
+    const hasVideo = Boolean(lecture.shots?.length || lecture.video_src);
+    this.els.sectionVideoLectures?.classList.toggle('no-video', !hasVideo);
 
     // Kiểm tra cấu hình video / shots của bài giảng
     if (lecture.shots && lecture.shots.length > 0) {
@@ -2014,7 +2137,7 @@ export class UIView {
 
     // Cập nhật toolbar
     if (this.els.vtoolbarShotInfo) {
-      this.els.vtoolbarShotInfo.textContent = `Shot ${index + 1} / ${this.currentLecture.shots.length}`;
+      this.els.vtoolbarShotInfo.textContent = `Đoạn ${index + 1} / ${this.currentLecture.shots.length}`;
     }
     if (this.els.btnPrevShot) {
       this.els.btnPrevShot.disabled = (index <= 0);
@@ -2059,7 +2182,7 @@ export class UIView {
       const actionHtml = hasActionBtn
         ? `<div class="vshot-action">
              <button type="button" class="vshot-play-btn" data-shot-idx="${idx}">
-               Xem video phân đoạn này (${lecture.shots[idx].duration})
+               Xem đoạn này (${lecture.shots[idx].duration})
              </button>
            </div>`
         : '';
@@ -2390,13 +2513,13 @@ export class UIView {
     }
     if (this.els.portraitPopupContent) {
       this.els.portraitPopupContent.innerHTML = `
-        <div class="acupoint-detail-field"><span class="field-label">Định vị giải phẫu:</span> <span class="field-value">${pt.location_vi || 'Đang cập nhật'}</span></div>
-        <div class="acupoint-detail-field"><span class="field-label">Độ sâu &amp; Hướng kim:</span> <span class="field-value">${pt.depth_mm || ''}${pt.direction_vi ? ` • ${pt.direction_vi}` : ''}</span></div>
-        <div class="acupoint-detail-field"><span class="field-label">Cảm giác Đắc Khí:</span> <span class="field-value">${pt.deqi_vi || 'Tê, tức, nặng, căng lan theo kinh lạc.'}</span></div>
-        ${pt.indications_vi ? `<div class="acupoint-detail-field"><span class="field-label">Chỉ định:</span> <span class="field-value">${pt.indications_vi}</span></div>` : ''}
+        <div class="acupoint-detail-field"><span class="field-label">Định vị giải phẫu</span> <span class="field-value">${pt.location_vi || 'Đang cập nhật'}</span></div>
+        <div class="acupoint-detail-field"><span class="field-label">Độ sâu, hướng kim</span> <span class="field-value">${pt.depth_mm || ''}${pt.direction_vi ? ` • ${pt.direction_vi}` : ''}</span></div>
+        <div class="acupoint-detail-field"><span class="field-label">Cảm giác đắc khí</span> <span class="field-value">${pt.deqi_vi || 'Tê, tức, nặng, căng lan theo kinh lạc.'}</span></div>
+        ${pt.indications_vi ? `<div class="acupoint-detail-field"><span class="field-label">Chỉ định</span> <span class="field-value">${pt.indications_vi}</span></div>` : ''}
         ${pt.safety_vi ? `
           <div class="acupoint-safety-box">
-            <div class="safety-label">Cảnh báo an toàn y khoa:</div>
+            <div class="safety-label">Lưu ý an toàn</div>
             <div class="safety-text">${pt.safety_vi}</div>
           </div>
         ` : ''}
@@ -2417,17 +2540,18 @@ export class UIView {
       this.els.portraitPopupSub.textContent = muscle.name_latin || '';
     }
     if (this.els.portraitPopupContent) {
-      const acupointTags = (muscle.acupoints || []).map(code => {
-        const pt = this.appVM?.getAcupoint(code);
-        return `<span class="acupoint-item-code" style="margin-right:4px;">${code}${pt ? ` ${pt.name_vi}` : ''}</span>`;
+      const acupointTags = (muscle.acupoints || []).map(ref => {
+        const code = typeof ref === 'string' ? ref : ref.code;
+        const pt = typeof ref === 'string' ? this.appVM?.getAcupoint(ref) : ref;
+        return `<span class="acupoint-item-code">${code}${pt ? ` ${pt.name_vi}` : ''}</span>`;
       }).join('');
 
       this.els.portraitPopupContent.innerHTML = `
-        <div class="acupoint-detail-field"><span class="field-label">Nguyên ủy:</span> <span class="field-value">${muscle.origin_vi || 'Chưa cập nhật'}</span></div>
-        <div class="acupoint-detail-field"><span class="field-label">Bám tận:</span> <span class="field-value">${muscle.insertion_vi || 'Chưa cập nhật'}</span></div>
-        <div class="acupoint-detail-field"><span class="field-label">Động tác:</span> <span class="field-value">${muscle.action_vi || 'Chưa cập nhật'}</span></div>
-        <div class="acupoint-detail-field"><span class="field-label">Thần kinh chi phối:</span> <span class="field-value">${muscle.innervation_vi || 'Chưa cập nhật'}</span></div>
-        ${acupointTags ? `<div class="acupoint-detail-field" style="margin-top:4px;"><span class="field-label">Huyệt liên quan:</span> ${acupointTags}</div>` : ''}
+        <div class="acupoint-detail-field"><span class="field-label">Nguyên ủy</span> <span class="field-value">${muscle.origin_vi || 'Chưa cập nhật'}</span></div>
+        <div class="acupoint-detail-field"><span class="field-label">Bám tận</span> <span class="field-value">${muscle.insertion_vi || 'Chưa cập nhật'}</span></div>
+        <div class="acupoint-detail-field"><span class="field-label">Động tác</span> <span class="field-value">${muscle.action_vi || 'Chưa cập nhật'}</span></div>
+        <div class="acupoint-detail-field"><span class="field-label">Thần kinh chi phối</span> <span class="field-value">${muscle.innervation_vi || 'Chưa cập nhật'}</span></div>
+        ${acupointTags ? `<div class="acupoint-detail-field"><span class="field-label">Huyệt liên quan</span> ${acupointTags}</div>` : ''}
       `;
     }
     this._setPortraitPopupOpen(true);
