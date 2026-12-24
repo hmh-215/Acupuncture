@@ -1,12 +1,20 @@
 [
   {
     "id": "chuong-00",
-    "chapter": "Chương 00",
+    "chapter": "Chương 00 (Prelude)",
     "title": "Chuỗi Nhưng: Với Tay Lên Cao (Lắp Ráp Giải Phẫu Từng Lớp)",
     "duration": "02:41",
     "status": "ready_video",
-    "badge": "Đã có video demo (đã xóa watermark)",
+    "badge": "1 đoạn video",
     "video_src": "./assets/videos/chuong-00/Chuong00_full_nobg_rmw.mp4",
+    "shots": [
+      {
+        "shot_num": "Video 0C (Prelude)",
+        "title": "Chuỗi Nhưng: Với tay lên cao (03a–03v)",
+        "duration": "02:41",
+        "video_src": "./assets/videos/chuong-00/Chuong00_full_nobg_rmw.mp4"
+      }
+    ],
     "summary": "Video 0C theo khuôn 'Chuỗi Nhưng' — lắp ráp từng lớp cơ theo chuỗi nhân quả để giải nghĩa động tác với tay lên cao trên nền 3D Dark Slate: từ khung xương tay, cơ nâng tay, bốn cơ chóp xoay, cơ răng trước & cơ thang, cơ tam đầu & duỗi ngón, cơ dựng sống, cơ bụng giằng giữ, hệ giá đỡ chân - khung chậu - tay đối bên, dòng tiếp lực toàn thân, chốt hai huyệt Kiên Tỉnh (GB-21) và Kiên Ngoại Du (SI-14) kèm cảnh báo an toàn đỉnh phổi, rồi buông về cân bằng.",
     "micro_shots": [
       { "time": "00:00 - 00:14", "shot": "03a–03b: Khung xương tay → Nhưng không tự nhấc được", "desc": "Giới thiệu khung xương bả vai, cánh tay, cẳng tay, bàn tay; thiếu lực kéo nên không tự nhấc lên được." },
