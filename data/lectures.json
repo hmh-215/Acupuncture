@@ -1,58 +1,60 @@
 [
   {
-    "id": "chuong-01",
-    "chapter": "Chương 01",
-    "title": "Chuỗi Động Học & Tương Tác Cơ Chủ Vận — Đối Vận",
-    "duration": "10:01",
-    "status": "in_production",
-    "badge": "Đang làm video mới",
-    "video_src": "",
-    "summary": "Phân tích toàn diện chuỗi động học của khớp vai và khuỷu tay trên 3 chiều không gian. Khảo sát 2 pha cơ sinh học nền tảng của Hệ Đạo Dẫn: Pha 1 Co Hướng Tâm (Concentric) với cơ chế bám trượt Actin-Myosin nén ép mao mạch hình thành Điểm Cân Kết; và Pha 2 Căng Giằng Giữ (Co Lệch Tâm - Eccentric) đóng vai trò phanh hãm và neo khóa trục ổ chảo khớp vai. Ứng dụng châm cứu giải phóng áp lực tại các huyệt vị then chốt: Kiên Tỉnh (GB-21), Khúc Trạch (PC-3) và Xích Trạch (LU-5).",
-    "micro_shots": [
+    "id": "chuong-00",
+    "chapter": "Chương 00 (Prelude)",
+    "title": "Chuỗi Nhưng: Với Tay Lên Cao (Lắp Ráp Giải Phẫu Từng Lớp)",
+    "duration": "02:41",
+    "status": "ready_video",
+    "badge": "1 đoạn video",
+    "video_src": "./assets/videos/chuong-00/Chuong00_full_nobg_rmw.mp4",
+    "shots": [
       {
-        "shot_index": 0,
-        "time": "00:00 - 01:10",
-        "shot": "Shot 01: Đại thể & Chuỗi động học cân bằng 3 chiều (70s)",
-        "desc": "Mạng lưới dây chằng 3 chiều, cơ ngực kéo gù vai (#ef4444), cơ lưng siết giằng (#f59e0b), cơ thang gánh tải bù trừ và nút xả áp Kiên Tỉnh (GB-21)."
-      },
-      {
-        "shot_index": 1,
-        "time": "01:10 - 02:40",
-        "shot": "Shot 02: Vi thể Actin - Myosin, Co hướng tâm & Điểm Cân Kết (90s)",
-        "desc": "Bàn đạp chân ga phát lực, bắp tay trước - sau, vi thể Actin-Myosin, bụng cơ đè xẹp mao mạch sinh Điểm Cân Kết, giải áp tại Khúc Trạch & Xích Trạch."
-      },
-      {
-        "shot_index": 2,
-        "time": "02:40 - 04:30",
-        "shot": "Shot 03: Căng giằng giữ, Phanh lệch tâm & Cốc giác hút ổ chảo (110s)",
-        "desc": "Chân phanh ABS hãm tải rơi, cốc giác hút chóp xoay nẹp ổ chảo vai (concavity-compression), cảm biến Thoi cơ & Golgi chống đứt gân, xả áp Thiên Tỉnh (TE-10)."
-      },
-      {
-        "shot_index": 3,
-        "time": "04:30 - 07:30",
-        "shot": "Shot 04: Pha 3 Mở mà không tán & Khóa trục cột sống (180s)",
-        "desc": "Thế giương cung cực đại, báng cung cột sống vững như thép, nẹp khóa ổ khớp, đối chiếu mở không tán vs mở bị tán, Tọa châm Đại Chùy (GV-14)."
-      },
-      {
-        "shot_index": 4,
-        "time": "07:30 - 08:50",
-        "shot": "Shot 05: Pha 4 Buông lỏng & Ngưỡng áp lực khoang 0.016 bar (80s)",
-        "desc": "Nghịch lý tức ngực khó thở do cơ hoành, bao mạc kín ép xẹp mao mạch, hô hấp kỵ khí sinh Acid Lactic, buông lỏng xả áp đón dòng máu tưới đẫm cuốn acid về gan."
-      },
-      {
-        "shot_index": 5,
-        "time": "08:50 - 10:20",
-        "shot": "Shot 06: Tổng kết Châm cứu Hệ Đạo Dẫn & Đắc Khí Khoái Châm (90s)",
-        "desc": "Mũi kim là chiếc van xả nắp nồi áp suất, Bộ ba Tọa châm - Động châm - Lưu châm, Đắc khí Khoái châm xóa phản xạ gồng siết, chuyển tiếp sang trục ĐẠO & hướng DẪN."
-      },
-      {
-        "shot_index": 6,
-        "time": "Bổ sung (01:10)",
-        "shot": "Chuyên Đề: 7 Cụm Luận Giải Sâu Cơ Sinh Học (Bản Draft 70s)",
-        "desc": "Video draft 70s ghép nối 7 micro-shots tái chế giải thích bình dân toàn bộ các khái niệm vi thể: Actin-Myosin, Mao mạch bẹp, Cốc giác hút, Golgi, Cánh cung vs Trục gãy, Rửa trôi acid và Mưa rào Khoái châm."
+        "shot_num": "Video 0C (Prelude)",
+        "title": "Chuỗi Nhưng: Với tay lên cao (03a–03v)",
+        "duration": "02:41",
+        "video_src": "./assets/videos/chuong-00/Chuong00_full_nobg_rmw.mp4"
       }
     ],
-    "transcript": "Chào mừng các bạn đến với Chương 1 của Hệ Thống Bài Giảng Yếu Lược Châm Cứu Hệ Đạo Dẫn: Chuỗi Động Học & Tương Tác Cơ Chủ Vận — Đối Vận. Bài giảng gồm 4 phân đoạn video infographic giải phẫu y khoa 3D chuyên sâu: Shot 01 trình bày Chuỗi động học & Cân bằng 3 chiều không gian; Shot 02 phân tích Pha 1 Co hướng tâm và Cơ chế hình thành Điểm Cân Kết tại cơ bắp; Shot 03 khảo sát Pha 2 Căng giằng giữ, cơ chế phanh co lệch tâm và nẹp khóa trục ổ chảo bảo vệ diện khớp; Shot 04 đi sâu vào Pha 3 Mở mà không tán, cơ chế khóa trục cột sống, phối hợp chuỗi cơ lưng - cơ lõi và ứng dụng Tọa châm Đại Chùy."
+    "summary": "Video 0C theo khuôn 'Chuỗi Nhưng' — lắp ráp từng lớp cơ theo chuỗi nhân quả để giải nghĩa động tác với tay lên cao trên nền 3D Dark Slate: từ khung xương tay, cơ nâng tay, bốn cơ chóp xoay, cơ răng trước & cơ thang, cơ tam đầu & duỗi ngón, cơ dựng sống, cơ bụng giằng giữ, hệ giá đỡ chân - khung chậu - tay đối bên, dòng tiếp lực toàn thân, chốt hai huyệt Kiên Tỉnh (GB-21) và Kiên Ngoại Du (SI-14) kèm cảnh báo an toàn đỉnh phổi, rồi buông về cân bằng.",
+    "micro_shots": [
+      { "time": "00:00 - 00:14", "shot": "03a–03b: Khung xương tay → Nhưng không tự nhấc được", "desc": "Giới thiệu khung xương bả vai, cánh tay, cẳng tay, bàn tay; thiếu lực kéo nên không tự nhấc lên được." },
+      { "time": "00:14 - 00:28", "shot": "03c–03d: Cơ nâng tay → Nhưng chỏm xương trượt lên", "desc": "Gắn delta, ngực lớn, quạ cánh tay và nhị đầu; lực kéo đơn độc làm chỏm xương trượt khỏi tâm ổ chảo." },
+      { "time": "00:28 - 00:42", "shot": "03e–03f: Bốn cơ chóp xoay → Nhưng bả vai đứng yên", "desc": "Đai xoay ghì chỏm xương vào tâm ổ chảo; nếu bả vai đứng yên, tay bị chặn ngay trên ngang vai." },
+      { "time": "00:42 - 01:10", "shot": "03g–03j: Răng trước & thang, tam đầu & cơ duỗi → Còn thiếu vài cm", "desc": "Xoay bả vai đưa tay qua đầu, duỗi khuỷu mở bàn tay, nhưng đầu ngón vẫn cách mục tiêu một khoảng ngắn." },
+      { "time": "01:10 - 01:52", "shot": "03k–03p: Dựng sống, cơ bụng, giá đỡ & đối trọng → Vai quá tải nếu gánh riêng", "desc": "Vươn thân bằng dựng sống, giằng giữ bằng cơ bụng chống võng lưng, trụ chân - hông lùi - tay đối bên làm đối trọng." },
+      { "time": "01:52 - 02:16", "shot": "03q–03s: Dòng tiếp lực toàn thân & Chuỗi hoàn chỉnh → Khựng khi 1 mắt xích không buông", "desc": "Lực tiếp từ bàn chân lên tới bàn tay; chỉ một mắt xích co không buông sẽ làm cả chuỗi khựng lại." },
+      { "time": "02:16 - 02:41", "shot": "03t–03v: Kè huyệt GB-21 & SI-14, an toàn đỉnh phổi & Buông về cân bằng", "desc": "Vị trí Kiên Tỉnh (gần đỉnh phổi — chỉ người có chuyên môn thực hiện) và Kiên Ngoại Du; chuỗi giãn mà vẫn giữ để hạ tay êm." }
+    ],
+    "transcript": "Đây là một cánh tay chỉ có xương: xương bả vai, xương cánh tay, hai xương cẳng tay và bàn tay. Nhưng xương không tự nhấc mình lên được. Nó cần một lực kéo. Ta gắn nhóm cơ nâng: delta, ngực lớn, quạ cánh tay và nhị đầu. Chúng co lại, tay đi lên phía trước. Nhưng lực kéo ấy cũng làm chỏm xương trượt lên, lệch khỏi tâm ổ khớp. Vậy ta quấn quanh khớp bốn cơ chóp xoay. Chúng ghì chỏm xương vào giữa ổ chảo trong lúc tay nâng lên. Nhưng xương bả vai vẫn đứng yên, nên tay bị chặn lại khi mới nhỉnh hơn ngang vai. Ta gắn cơ răng trước và cơ thang. Chúng xoay xương bả vai hướng lên, mở đường cho tay qua đầu. Nhưng khuỷu còn gập, bàn tay mới dừng ở ngay trên đỉnh đầu. Cơ tam đầu phía sau cánh tay duỗi khuỷu. Các cơ duỗi ở cẳng tay mở bàn tay ra. Nhưng đầu ngón tay vẫn cách mục tiêu vài xăng ti mét. Ta gắn cơ dựng sống dọc hai bên cột sống. Thân mình vươn dài, đưa cả vai lên cao hơn. Nhưng nếu chỉ có lưng kéo, thắt lưng sẽ ưỡn võng ra trước. Cơ bụng phía trước căng lên giằng giữ. Lưng và bụng cùng siết, thân vươn lên mà không võng. Nhưng tay đã vươn ra trước, trọng tâm lệch theo, cả người chực đổ. Chân và khung chậu làm giá đỡ. Hông lùi nhẹ, tay bên kia đưa ra sau làm đối trọng, người đứng vững. Nhưng nếu riêng vai gánh hết lực, vai sẽ sớm mỏi. Vì thế lực được tiếp từ bàn chân, lên cẳng chân, đùi, khung chậu, thân mình, rồi tới vai và tay. Nâng tay, giữ khớp, xoay bả vai, duỗi khuỷu, vươn thân, trụ chân: mọi mắt xích cùng làm việc, và bàn tay chạm mục tiêu. Nhưng chỉ một mắt xích co mà không buông, cả chuỗi sẽ khựng lại. Hiểu chuỗi cơ rồi, ta mới nhìn tới huyệt: Kiên Tỉnh trên đỉnh vai, và Kiên Ngoại Du ở góc trên bả vai. Riêng Kiên Tỉnh nằm gần đỉnh phổi, nên việc châm ở đây chỉ dành cho người có chuyên môn. Rồi chuỗi buông ra theo chiều ngược lại. Các cơ giãn mà vẫn giữ, tay hạ êm, thân trở về cân bằng."
+  },
+  {
+    "id": "chuong-01",
+    "chapter": "Chương 01",
+    "title": "Bốn Trạng Thái Của Cơ: Định Nghĩa (1A) & Cúi Nhặt Vật (1B)",
+    "duration": "05:48",
+    "status": "ready_video",
+    "badge": "Đã có 2 video demo (đã xóa watermark)",
+    "video_src": "./assets/videos/chuong-01/Chuong01A_full_nobg_rmw.mp4",
+    "shots": [
+      {
+        "shot_num": "Video 1A",
+        "title": "Định nghĩa bốn trạng thái của cơ (09a–09w)",
+        "duration": "03:08",
+        "video_src": "./assets/videos/chuong-01/Chuong01A_full_nobg_rmw.mp4"
+      },
+      {
+        "shot_num": "Video 1B",
+        "title": "Cúi nhặt vật rồi đứng lên (10a–10t)",
+        "duration": "02:40",
+        "video_src": "./assets/videos/chuong-01/Chuong01B_full_nobg_rmw.mp4"
+      }
+    ],
+    "summary": "Chương 01 theo khuôn 'Chuỗi Nhưng' gồm 2 video liên tiếp: Video 1A định nghĩa trương lực, bốn trạng thái của cơ (co phát lực, căng giằng giữ, giãn mà vẫn giữ, thư giãn hoàn toàn), vai trò chủ vận — đối vận — ổn định và điểm Cân Kết trên mô hình cánh tay cầm quả cầu; Video 1B áp dụng trọn vẹn vào động tác cúi nhặt vật rồi đứng lên, kèm hai huyệt Thừa Sơn (BL-57) và Dũng Tuyền (KI-1) cùng lưu ý an toàn thần kinh chày.",
+    "micro_shots": [
+      { "shot_index": 0, "time": "00:00 - 03:08", "shot": "Video 1A (09a–09w): Định nghĩa bốn trạng thái của cơ", "desc": "Trương lực nền, co cơ, chủ vận (đỏ) — đối vận (xanh dương), cân bằng trương lực, ổn định khớp vai (xanh lá), căng giằng giữ, giãn mà vẫn giữ, làm việc theo chuỗi, điểm Cân Kết và thư giãn hoàn toàn." },
+      { "shot_index": 1, "time": "00:00 - 02:40", "shot": "Video 1B (10a–10t): Cúi nhặt vật rồi đứng lên", "desc": "Chuỗi cơ khi cúi (dựng sống, mông lớn, sau đùi, bắp chân đối trọng), siết nền ở điểm thấp, đổi vai co phát lực khi đứng lên, cơ bụng hãm quá trục, hai huyệt Thừa Sơn (BL-57) & Dũng Tuyền (KI-1) và thư giãn hoàn toàn." }
+    ],
+    "transcript": "Video 1A trình bày định nghĩa trương lực cơ, cơ chủ vận và đối vận (cặp nhị đầu — tam đầu), cân bằng trương lực, cơ ổn định khớp vai, căng giằng giữ, giãn mà vẫn giữ ('mở mà không tán'), làm việc theo chuỗi ngực — lưng, điểm Cân Kết và thư giãn hoàn toàn. Video 1B minh họa chuỗi động tác cúi nhặt vật rồi đứng lên qua đủ các trạng thái trên: căng giằng giữ bằng cơ dựng sống, gập ở khớp hông, đối trọng bằng hông lùi và bắp chân, giữ nền bằng cơ bụng và cơ sâu cạnh sống, đổi vai co phát lực để đứng lên, tiếp lực từ hông lên lưng, hãm quán tính bằng cơ bụng, kè huyệt Thừa Sơn (BL-57) — Dũng Tuyền (KI-1) kèm lưu ý thần kinh chày, rồi buông về thư giãn hoàn toàn."
   },
   {
     "id": "chuong-02",

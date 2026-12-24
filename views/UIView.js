@@ -1922,7 +1922,7 @@ export class UIView {
    */
   async _initLectures() {
     try {
-      const res = await fetch('./data/lectures.json?v=31.1');
+      const res = await fetch('./data/lectures.json?v=31.2');
       this.lectures = await res.json();
       this.selectedLectureId = this.lectures.length > 0 ? this.lectures[0].id : null;
       this._renderPlaylist(this.lectures);
@@ -1953,8 +1953,8 @@ export class UIView {
       card.className = `playlist-item-card ${lecture.id === this.selectedLectureId ? 'active' : ''}`;
       card.setAttribute('data-lecture-id', lecture.id);
       
-      const hasShots = lecture.shots && lecture.shots.length > 0;
-      const badgeText = hasShots ? `${lecture.shots.length} đoạn video` : lecture.badge;
+      const hasVideo = Boolean((lecture.shots && lecture.shots.length > 0) || lecture.video_src);
+      const badgeText = lecture.shots?.length ? `${lecture.shots.length} đoạn video` : lecture.badge;
 
       card.innerHTML = `
         <div class="playlist-item-top">
@@ -1962,7 +1962,7 @@ export class UIView {
           <span class="playlist-item-duration">${lecture.duration}</span>
         </div>
         <h4 class="playlist-item-title">${lecture.title}</h4>
-        <span class="playlist-item-badge${hasShots ? ' has-video' : ''}">${badgeText}</span>
+        <span class="playlist-item-badge${hasVideo ? ' has-video' : ''}">${badgeText}</span>
       `;
       card.addEventListener('click', () => {
         this.selectLecture(lecture.id);
