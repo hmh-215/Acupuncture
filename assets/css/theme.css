@@ -99,7 +99,7 @@ body[data-section="section-3d-model"] .mode-tab.active .rail-desc,
 .dot-pain { --dot: #dc2626; }
 .dot-antagonist-tight { --dot: #0284c7; }
 .dot-acupoint-marker { --dot: #e11d48; box-shadow: 0 0 0 3px #facc15; }
-.dot-nervous { --dot: #ec4899; }
+.dot-nervous { --dot: #f29db6; }
 .dot-ghost { --dot: #cbd5e1; }
 
 .three-container { position: relative; flex: 1 1 0; min-height: 0; overflow: hidden; cursor: grab; touch-action: none; user-select: none; }

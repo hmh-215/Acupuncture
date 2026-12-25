@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { FBXLoader } from 'three/addons/loaders/FBXLoader.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { MuscleDeformer } from './MuscleDeformer.js?v=12.0';
 
 // Màu tô cơ theo vai trò
@@ -850,7 +851,12 @@ export class SceneView {
 
     try {
       // Ưu tiên nạp mô hình GLTF 2.0 SkinnedMesh hữu cơ (GPU Accelerated Skinning)
-      await this._loadMuscularSystemGLB();
+      try {
+        await this._loadMuscularSystemGLB('assets/models/MuscularSystem_Optimized.glb');
+      } catch (err) {
+        console.warn('Không thể nạp hệ cơ bản nhẹ, chuyển sang bản gốc:', err);
+        await this._loadMuscularSystemGLB('assets/models/MuscularSystem_Skinned.glb');
+      }
     } catch (err) {
       console.warn('Không thể nạp Skinned GLB, chuyển sang fallback FBX:', err);
       try {
@@ -896,16 +902,16 @@ export class SceneView {
   // 683 nhóm cơ được biến dạng hữu cơ, tự động kéo dãn, uốn cong mượt mà theo 14 khớp
   // Triệt tiêu 100% hiện tượng rách cơ ngực, hở lưng dưới, văng cơ lưng ra không trung
   // ============================================================
-  async _loadMuscularSystemGLB() {
-    this._updateLoadingText('Đang nạp hệ cơ Skinned Mesh 3D (GPU Skinning)...');
+  async _loadMuscularSystemGLB(url) {
+    this._updateLoadingText('Đang tải hệ cơ');
     this.uniformScaleFactor = 0.09993381217765253;
     this.bodyOffsetX = 0.0;
     this.bodyOffsetY = 0.4355495;
     this.bodyOffsetZ = -0.0315754;
     return new Promise((resolve, reject) => {
-      const loader = new GLTFLoader();
+      const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
       loader.load(
-        'assets/models/MuscularSystem_Skinned.glb',
+        url,
         (gltf) => {
           this.isSkinnedModel = true;
           this.skinnedScene = gltf.scene;
@@ -960,12 +966,7 @@ export class SceneView {
           console.info(`[GLTF Skinned] Đã nạp thành công ${this.allMuscleMeshes.length} SkinnedMesh hệ cơ với ${Object.keys(this.skeletonBones).length} khớp GPU Skinning!`);
           resolve();
         },
-        (xhr) => {
-          if (xhr.lengthComputable) {
-            const percent = Math.round((xhr.loaded / xhr.total) * 100);
-            this._updateLoadingText(`Đang tải hệ cơ Skinned GLB (${percent}%)...`);
-          }
-        },
+        undefined,
         (error) => {
           this._hideLoadingOverlay();
           reject(error);
@@ -1032,6 +1033,7 @@ export class SceneView {
   }
 
   async _loadMuscularSystemFBX() {
+    this._updateLoadingText('Đang tải hệ cơ');
     return new Promise((resolve, reject) => {
       const loader = new FBXLoader();
       loader.load(
@@ -1057,12 +1059,7 @@ export class SceneView {
           console.info(`Đã nạp & Rigging ${this.allMuscleMeshes.length} thớ cơ thật từ Z-Anatomy!`);
           resolve();
         },
-        (xhr) => {
-          if (xhr.lengthComputable) {
-            const percent = Math.round((xhr.loaded / xhr.total) * 100);
-            this._updateLoadingText(`Đang tải hệ cơ Z-Anatomy (${percent}%)...`);
-          }
-        },
+        undefined,
         (error) => {
           this._hideLoadingOverlay();
           reject(error);
@@ -1071,25 +1068,78 @@ export class SceneView {
     });
   }
 
+  /** Bật tắt liên tục trong lúc đang tải cũng chỉ tải một lần */
+  _loadNervousSystem() {
+    this._nervousLoading ??= this._loadNervousSystemGLB()
+      .catch(err => {
+        console.warn('Không thể nạp hệ thần kinh GLB, chuyển sang fallback FBX:', err);
+        return this._loadNervousSystemFBX();
+      })
+      .catch(err => {
+        console.error('Lỗi nạp hệ thần kinh:', err);
+        this._nervousLoading = null; // Cho phép thử lại ở lần bật sau
+      });
+    return this._nervousLoading;
+  }
+
+  _createNervousMaterial() {
+    return new THREE.MeshPhongMaterial({
+      color: 0xf7a8bf,
+      emissive: 0xf596b2,
+      emissiveIntensity: 0.6,
+      transparent: true,
+      opacity: this.nervousOpacity,
+      depthTest: true,
+      depthWrite: false,
+      shininess: 20
+    });
+  }
+
+  /**
+   * File GLB đã lọc nhiễu, tách dây ở khuỷu và gối, đặt tọa độ ở thế nghỉ.
+   * Mỗi mesh ghi sẵn tên và đốt cơ thể trong userData nên chỉ cần gắn vào đúng khớp.
+   */
+  async _loadNervousSystemGLB() {
+    this._updateLoadingText('Đang tải hệ thần kinh');
+    try {
+      const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+      const gltf = await loader.loadAsync('assets/models/NervousSystem_Optimized.glb');
+      gltf.scene.updateMatrixWorld(true);
+
+      const savedRotations = this._saveCurrentPivotRotations();
+      this._resetAllPivotsToNeutral();
+      this.rigRoot.updateMatrixWorld(true);
+
+      const material = this._createNervousMaterial();
+      gltf.scene.children.slice().forEach((mesh) => {
+        const { name, segment } = mesh.userData;
+        mesh.name = name; // GLTFLoader bỏ một số ký tự trong tên, lấy lại tên gốc để dịch sang tiếng Việt
+        mesh.material = material;
+        mesh.renderOrder = 1; // Render trước cơ để nhìn thấy rõ hệ thần kinh qua lớp cơ bán trong suốt 10%
+        mesh.userData = { type: 'nervous', segment, id: name, meshName: name };
+        mesh.visible = this.showNervousLayer;
+        this.allNervousMeshes.push(mesh);
+        (this.rigPivots[segment] || this.rigPivots.torso).attach(mesh);
+      });
+
+      this._restorePivotRotations(savedRotations);
+      this.rigRoot.updateMatrixWorld(true);
+      this.isNervousLoaded = true;
+    } finally {
+      this._hideLoadingOverlay();
+    }
+  }
+
   async _loadNervousSystemFBX() {
     if (this.isNervousLoaded) return;
-    this._updateLoadingText('Đang nạp & liên kết hệ thần kinh Z-Anatomy (hồng y khoa)...');
+    this._updateLoadingText('Đang tải hệ thần kinh');
 
     return new Promise((resolve, reject) => {
       const loader = new FBXLoader();
       loader.load(
         'assets/models/NervousSystem.fbx',
         (fbx) => {
-          const nervousMat = new THREE.MeshPhongMaterial({
-            color: 0xec4899,
-            emissive: 0xdb2777,
-            emissiveIntensity: 0.55,
-            transparent: true,
-            opacity: this.nervousOpacity,
-            depthTest: true,
-            depthWrite: false,
-            shininess: 50
-          });
+          const nervousMat = this._createNervousMaterial();
 
           fbx.traverse((child) => {
             if (child.isMesh) {
@@ -1738,7 +1788,7 @@ export class SceneView {
     this.sceneVM.on('showNervousLayer', show => {
       this.showNervousLayer = Boolean(show);
       if (show && !this.isNervousLoaded) {
-        this._loadNervousSystemFBX();
+        this._loadNervousSystem();
       } else {
         this.allNervousMeshes.forEach(m => m.visible = Boolean(show));
       }
