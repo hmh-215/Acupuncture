@@ -11,9 +11,8 @@ export class UIView {
     this.sceneVM = sceneVM;
     this.appVM = appVM;
 
-    this.currentShotIndex = 0;
-    this.currentLecture = null;
-    this.autoNextShot = true;
+    this.currentVideo = null;
+    this.transcripts = {};
 
     this._cacheElements();
     this._bindToViewModels();
@@ -165,49 +164,24 @@ export class UIView {
       videoActiveBadge: document.getElementById('video-active-badge'),
       videoActiveTitle: document.getElementById('video-active-title'),
       videoActiveDuration: document.getElementById('video-active-duration'),
-      videoActiveStatus: document.getElementById('video-active-status'),
+      videoDurationRow: document.getElementById('video-duration-row'),
       videoScreenContainer: document.getElementById('video-screen-container'),
       videoPlaceholderScreen: document.getElementById('video-placeholder-screen'),
       placeholderHeading: document.getElementById('placeholder-heading'),
-      placeholderSub: document.getElementById('placeholder-sub'),
-      btnPlayPlaceholder: document.getElementById('btn-play-placeholder'),
-      ctrlPlayPause: document.getElementById('ctrl-play-pause'),
-      ctrlTimelineProgress: document.getElementById('ctrl-timeline-progress'),
-      ctrlTimeDisplay: document.getElementById('ctrl-time-display'),
       vtabSummaryText: document.getElementById('vtab-summary-text'),
       vtabShotsList: document.getElementById('vtab-shots-list'),
-      vtabTranscriptText: document.getElementById('vtab-transcript-text'),
+      vtabBtnShots: document.getElementById('vtab-btn-shots'),
       playlistItemsList: document.getElementById('playlist-items-list'),
       playlistSearchInput: document.getElementById('playlist-search-input'),
 
-      // HTML5 Video Player & Shots Bar
+      // Trình phát, chuyển video và lời giảng chạy theo video
       html5VideoPlayer: document.getElementById('html5-video-player'),
-      videoShotsBar: document.getElementById('video-shots-bar'),
-      videoShotActiveLabel: document.getElementById('video-shot-active-label'),
-      videoShotsButtonsRow: document.getElementById('video-shots-buttons-row'),
-      videoPlayerToolbar: document.getElementById('video-player-toolbar'),
-      btnPrevShot: document.getElementById('btn-prev-shot'),
-      btnNextShot: document.getElementById('btn-next-shot'),
-      chkAutoNext: document.getElementById('chk-auto-next'),
-      vtoolbarShotInfo: document.getElementById('vtoolbar-shot-info'),
-
-      // Sidebar Tabs & Realtime Transcript Elements
-      btnStabRealtime: document.getElementById('btn-stab-realtime'),
-      btnStabPlaylist: document.getElementById('btn-stab-playlist'),
-      panelRealtimeTranscript: document.getElementById('panel-realtime-transcript'),
-      panelChapterPlaylist: document.getElementById('panel-chapter-playlist'),
-      rtCurrentShotTitle: document.getElementById('rt-current-shot-title'),
-      rtSyncBadge: document.getElementById('rt-sync-badge'),
-      chkRtAutoScroll: document.getElementById('chk-rt-autoscroll'),
-      rtCurrentTimeBadge: document.getElementById('rt-current-time-badge'),
-      rtSearchInput: document.getElementById('rt-search-input'),
-      rtCuesList: document.getElementById('rt-cues-list'),
-
-      // Live Subtitle Karaoke Box Elements
-      rtLiveSubtitleBox: document.getElementById('rt-live-subtitle-box'),
-      rtSubtitleCueCode: document.getElementById('rt-subtitle-cue-code'),
-      rtSubtitleDisplayText: document.getElementById('rt-subtitle-display-text'),
-      rtSubtitleProgressFill: document.getElementById('rt-subtitle-progress-fill')
+      videoLayout: document.getElementById('section-video-lectures'),
+      btnToggleChapters: document.getElementById('btn-toggle-chapters'),
+      liveTranscript: document.getElementById('live-transcript'),
+      liveTranscriptList: document.getElementById('live-transcript-list'),
+      liveFollowLabel: document.getElementById('live-follow-label'),
+      chkRtAutoScroll: document.getElementById('chk-rt-autoscroll')
     };
   }
 
@@ -541,95 +515,27 @@ export class UIView {
 
     // Tìm kiếm trong Playlist bài giảng theo chương
     if (this.els.playlistSearchInput) {
-      this.els.playlistSearchInput.addEventListener('input', (e) => {
-        this.filterPlaylist(e.target.value);
-      });
+      this.els.playlistSearchInput.addEventListener('input', () => this._renderPlaylist());
     }
 
-    // Shortcut Video Infographic đã được chuyển hoàn toàn về Tab Video Bài Giảng
-
-    // Điều hướng Shot trước / Shot sau & Tự động chuyển shot kế tiếp
-    if (this.els.btnPrevShot) {
-      this.els.btnPrevShot.addEventListener('click', () => {
-        this.switchShot(this.currentShotIndex - 1, true);
-      });
+    // Ẩn danh sách chương để khung phát rộng hơn, lần sau mở lại vẫn giữ lựa chọn
+    this.els.btnToggleChapters?.addEventListener('click', () => {
+      this._showChapters(this.els.videoLayout.classList.contains('is-wide'));
+    });
+    try {
+      if (localStorage.getItem('an-danh-sach-chuong') === '1') this._showChapters(false);
+    } catch { /* trình duyệt chặn lưu trữ thì luôn hiện danh sách */ }
+    const player = this.els.html5VideoPlayer;
+    if (player) {
+      // Khi đang phát thì cập nhật theo từng khung hình để chữ sáng đúng lúc đọc
+      const follow = () => {
+        this._syncTranscript();
+        if (!player.paused && !player.ended) requestAnimationFrame(follow);
+      };
+      player.addEventListener('play', follow);
+      player.addEventListener('seeked', () => this._syncTranscript());
+      player.addEventListener('timeupdate', () => this._syncTranscript());
     }
-    if (this.els.btnNextShot) {
-      this.els.btnNextShot.addEventListener('click', () => {
-        this.switchShot(this.currentShotIndex + 1, true);
-      });
-    }
-    if (this.els.chkAutoNext) {
-      this.els.chkAutoNext.addEventListener('change', (e) => {
-        this.autoNextShot = e.target.checked;
-      });
-    }
-    if (this.els.html5VideoPlayer) {
-      this.els.html5VideoPlayer.addEventListener('ended', () => {
-        if (this.autoNextShot && this.currentLecture && this.currentLecture.shots) {
-          if (this.currentShotIndex < this.currentLecture.shots.length - 1) {
-            this.switchShot(this.currentShotIndex + 1, true);
-          }
-        }
-      });
-
-      // Lắng nghe tiến trình phát để đồng bộ Realtime Transcript từng giây
-      this.els.html5VideoPlayer.addEventListener('timeupdate', () => {
-        this._syncRealtimeTranscript();
-      });
-    }
-
-    // Chuyển đổi giữa 2 tab bên cột Sidebar (Thuyết Minh Real-time vs Danh Mục Chương)
-    if (this.els.btnStabRealtime && this.els.btnStabPlaylist) {
-      this.els.btnStabRealtime.addEventListener('click', () => {
-        this.els.btnStabRealtime.classList.add('active');
-        this.els.btnStabPlaylist.classList.remove('active');
-        if (this.els.panelRealtimeTranscript) this.els.panelRealtimeTranscript.style.display = 'flex';
-        if (this.els.panelChapterPlaylist) this.els.panelChapterPlaylist.style.display = 'none';
-      });
-
-      this.els.btnStabPlaylist.addEventListener('click', () => {
-        this.els.btnStabPlaylist.classList.add('active');
-        this.els.btnStabRealtime.classList.remove('active');
-        if (this.els.panelChapterPlaylist) this.els.panelChapterPlaylist.style.display = 'flex';
-        if (this.els.panelRealtimeTranscript) this.els.panelRealtimeTranscript.style.display = 'none';
-      });
-    }
-
-    // Tìm kiếm / lọc nhanh trong Realtime Transcript
-    if (this.els.rtSearchInput) {
-      this.els.rtSearchInput.addEventListener('input', (e) => {
-        const q = (e.target.value || '').toLowerCase().trim();
-        const items = document.querySelectorAll('.rt-cue-item');
-        items.forEach(item => {
-          const text = item.textContent.toLowerCase();
-          item.style.display = (!q || text.includes(q)) ? 'block' : 'none';
-        });
-      });
-    }
-
-    // Nút Play / Pause mô phỏng khung video (khi xem bài giảng chưa có video thật)
-    let isPlaying = false;
-    let playInterval = null;
-    let simulatedProgress = 32;
-    const handleTogglePlay = () => {
-      isPlaying = !isPlaying;
-      if (this.els.ctrlPlayPause) this.els.ctrlPlayPause.textContent = isPlaying ? '⏸' : '▶';
-      if (this.els.btnPlayPlaceholder) {
-        this.els.btnPlayPlaceholder.style.transform = isPlaying ? 'scale(0.92)' : 'scale(1)';
-        this.els.btnPlayPlaceholder.title = isPlaying ? 'Đang phát mô phỏng bài giảng (Nhấn để tạm dừng)' : 'Nhấn để phát video';
-      }
-      if (isPlaying) {
-        playInterval = setInterval(() => {
-          simulatedProgress = (simulatedProgress + 0.5) % 100;
-          if (this.els.ctrlTimelineProgress) this.els.ctrlTimelineProgress.style.width = `${simulatedProgress}%`;
-        }, 400);
-      } else {
-        if (playInterval) clearInterval(playInterval);
-      }
-    };
-    if (this.els.btnPlayPlaceholder) this.els.btnPlayPlaceholder.addEventListener('click', handleTogglePlay);
-    if (this.els.ctrlPlayPause) this.els.ctrlPlayPause.addEventListener('click', handleTogglePlay);
   }
 
   _switchMode(rawMode) {
@@ -1918,490 +1824,260 @@ export class UIView {
   }
 
   /**
-   * Khởi tạo và nạp dữ liệu danh sách bài giảng từ lectures.json
+   * Nạp các chương, video con (lectures.json) và lời giảng có mốc thời gian (transcripts.json)
    */
   async _initLectures() {
     try {
-      const res = await fetch('./data/lectures.json?v=31.2');
-      this.lectures = await res.json();
-      this.selectedLectureId = this.lectures.length > 0 ? this.lectures[0].id : null;
-      this._renderPlaylist(this.lectures);
-      if (this.selectedLectureId) {
-        this.selectLecture(this.selectedLectureId);
-      }
-      // Chưa có video để theo dõi lời giảng thì mở sẵn danh sách chương
-      if (this.els.sectionVideoLectures?.classList.contains('no-video')) this.els.btnStabPlaylist?.click();
+      const read = (name) => fetch(`./data/${name}.json?v=32.6`).then(r => r.json());
+      const [data, transcripts] = await Promise.all([
+        read('lectures'),
+        read('transcripts').catch(() => ({})) // Thiếu lời giảng thì vẫn xem được video
+      ]);
+      this.transcripts = transcripts;
+      this.chapters = data.chapters;
+      this.videos = data.chapters.flatMap(chapter => chapter.videos.map(video => ({ ...video, chapter })));
+      const wanted = this.videos.find(v => v.id === data.default_video);
+      // Video mặc định chưa có file thì mở video đầu tiên xem được
+      const first = wanted?.video_src ? wanted : (this.videos.find(v => v.video_src) || wanted || this.videos[0]);
+      this.openChapters = new Set([first.chapter.id]);
+      this.selectVideo(first.id);
     } catch (e) {
       console.warn('Chưa nạp được danh mục bài giảng:', e);
     }
   }
 
-  /**
-   * Hiển thị danh sách các chương bài giảng lên playlist sidebar
-   */
-  _renderPlaylist(list) {
-    if (!this.els.playlistItemsList) return;
-    this.els.playlistItemsList.innerHTML = '';
-
-    if (!list || list.length === 0) {
-      this.els.playlistItemsList.innerHTML = '<div style="padding: 12px; color: var(--muted); font-size: 0.8rem; text-align: center;">Không tìm thấy bài giảng phù hợp</div>';
-      return;
-    }
-
-    list.forEach(lecture => {
-      const card = document.createElement('div');
-      card.className = `playlist-item-card ${lecture.id === this.selectedLectureId ? 'active' : ''}`;
-      card.setAttribute('data-lecture-id', lecture.id);
-      
-      const hasVideo = Boolean((lecture.shots && lecture.shots.length > 0) || lecture.video_src);
-      const badgeText = lecture.shots?.length ? `${lecture.shots.length} đoạn video` : lecture.badge;
-
-      card.innerHTML = `
-        <div class="playlist-item-top">
-          <span class="playlist-item-chapter">${lecture.chapter}</span>
-          <span class="playlist-item-duration">${lecture.duration}</span>
-        </div>
-        <h4 class="playlist-item-title">${lecture.title}</h4>
-        <span class="playlist-item-badge${hasVideo ? ' has-video' : ''}">${badgeText}</span>
-      `;
-      card.addEventListener('click', () => {
-        this.selectLecture(lecture.id);
-      });
-      this.els.playlistItemsList.appendChild(card);
-    });
+  _el(tag, className, text) {
+    const el = document.createElement(tag);
+    if (className) el.className = className;
+    if (text !== undefined) el.textContent = text;
+    return el;
   }
 
   /**
-   * Chọn và tải bài giảng lên khung phát video và các tab chi tiết
+   * Danh sách chương ở cột phải: bấm thẻ chương để mở danh sách video con.
+   * Khi đang tìm, chỉ hiện các video khớp và mở sẵn chương của chúng.
    */
-  selectLecture(id) {
-    if (!this.lectures) return;
-    const lecture = this.lectures.find(l => l.id === id);
-    if (!lecture) return;
-    this.selectedLectureId = id;
-    this.currentLecture = lecture;
-    this.currentShotIndex = 0;
+  _renderPlaylist() {
+    const list = this.els.playlistItemsList;
+    if (!list || !this.chapters) return;
+    const query = (this.els.playlistSearchInput?.value || '').toLowerCase().trim();
+    const matches = (chapter, video) => [
+      chapter.chapter, chapter.title, video.id, video.title, video.summary, video.transcript,
+      ...(this.transcripts[video.id] || []).map(line => line.text)
+    ].some(text => text && text.toLowerCase().includes(query));
 
-    // Cập nhật trạng thái active trong danh sách playlist
-    document.querySelectorAll('.playlist-item-card').forEach(card => {
-      if (card.getAttribute('data-lecture-id') === id) {
-        card.classList.add('active');
+    list.replaceChildren();
+    this.chapters.forEach(chapter => {
+      const videos = query ? chapter.videos.filter(v => matches(chapter, v)) : chapter.videos;
+      if (videos.length === 0) return;
+      const isOpen = Boolean(query) || this.openChapters.has(chapter.id);
+      const ready = chapter.videos.filter(v => v.video_src).length;
+
+      const box = this._el('section', 'chapter');
+      const head = this._el('button', 'chapter-head');
+      head.type = 'button';
+      head.dataset.chapter = chapter.id;
+      head.setAttribute('aria-expanded', isOpen);
+      head.setAttribute('aria-controls', `chapter-videos-${chapter.id}`);
+      const count = ready ? `${ready} video` : 'Chưa có video';
+      head.append(
+        this._el('span', 'chapter-meta', `${chapter.chapter} · ${count}`),
+        this._el('span', 'chapter-title', chapter.title)
+      );
+
+      const items = this._el('ul', 'chapter-videos');
+      items.id = `chapter-videos-${chapter.id}`;
+      items.hidden = !isOpen;
+      videos.forEach(video => {
+        const btn = this._el('button', 'video-item');
+        btn.type = 'button';
+        btn.dataset.video = video.id;
+        btn.classList.toggle('is-pending', !video.video_src);
+        if (video.id === this.currentVideo?.id) btn.setAttribute('aria-current', 'true');
+        btn.append(
+          this._el('span', 'video-item-code', video.id),
+          this._el('span', 'video-item-title', video.title),
+          this._el('span', 'video-item-time', video.video_src ? video.duration : video.coming ? 'Sắp có' : 'Chưa có')
+        );
+        btn.addEventListener('click', () => {
+          this.selectVideo(video.id, true);
+          // Trên điện thoại danh sách nằm dưới khung phát, nên đưa khung phát trở lại màn hình
+          this.els.videoScreenContainer?.scrollIntoView({ block: 'nearest' });
+        });
+        const li = this._el('li');
+        li.append(btn);
+        items.append(li);
+      });
+
+      head.addEventListener('click', () => {
+        const open = items.hidden;
+        items.hidden = !open;
+        head.setAttribute('aria-expanded', open);
+        if (open) this.openChapters.add(chapter.id);
+        else this.openChapters.delete(chapter.id);
+      });
+      box.append(head, items);
+      list.append(box);
+    });
+    if (!list.children.length) list.append(this._el('p', 'playlist-empty', 'Không tìm thấy video phù hợp.'));
+  }
+
+  /**
+   * Mở một video con: khung phát, lời giảng, tóm tắt và phân đoạn
+   */
+  selectVideo(id, autoPlay = false) {
+    const video = this.videos?.find(v => v.id === id);
+    if (!video) return;
+    this.currentVideo = video;
+    this.openChapters.add(video.chapter.id);
+    this._renderPlaylist();
+
+    const hasVideo = Boolean(video.video_src);
+    if (this.els.videoActiveBadge) this.els.videoActiveBadge.textContent = `${video.chapter.chapter} · ${video.chapter.title}`;
+    if (this.els.videoActiveTitle) this.els.videoActiveTitle.textContent = video.title;
+    if (this.els.videoActiveDuration) this.els.videoActiveDuration.textContent = video.duration;
+    if (this.els.videoDurationRow) this.els.videoDurationRow.hidden = !hasVideo;
+    if (this.els.placeholderHeading) this.els.placeholderHeading.textContent = video.title;
+    if (this.els.videoPlaceholderScreen) this.els.videoPlaceholderScreen.style.display = hasVideo ? 'none' : 'flex';
+
+    const player = this.els.html5VideoPlayer;
+    if (player) {
+      player.style.display = hasVideo ? 'block' : 'none';
+      if (hasVideo) {
+        player.src = video.video_src;
+        if (autoPlay) player.play().catch(() => {}); // Trình duyệt chặn tự phát thì người dùng bấm nút phát
       } else {
-        card.classList.remove('active');
-      }
-    });
-
-    // Cập nhật Header khung Video
-    if (this.els.videoActiveBadge) this.els.videoActiveBadge.textContent = lecture.chapter;
-    if (this.els.videoActiveTitle) this.els.videoActiveTitle.textContent = lecture.title;
-    if (this.els.videoActiveDuration) this.els.videoActiveDuration.textContent = lecture.duration;
-    if (this.els.videoActiveStatus) this.els.videoActiveStatus.textContent = lecture.shots?.length ? `${lecture.shots.length} đoạn video` : lecture.badge;
-    if (this.els.placeholderHeading) this.els.placeholderHeading.textContent = lecture.title;
-    if (this.els.placeholderSub) this.els.placeholderSub.textContent = `Mô hình 3D Z-Anatomy & Google Flow • Thời lượng ${lecture.duration} • Thuyết minh 100% Tiếng Việt`;
-    if (this.els.ctrlTimeDisplay) this.els.ctrlTimeDisplay.textContent = `00:00 / ${lecture.duration}`;
-
-    // Bài chưa có video: ẩn phụ đề, đồng hồ và các nút chỉ có nghĩa khi đang phát
-    const hasVideo = Boolean(lecture.shots?.length || lecture.video_src);
-    this.els.sectionVideoLectures?.classList.toggle('no-video', !hasVideo);
-
-    // Kiểm tra cấu hình video / shots của bài giảng
-    if (lecture.shots && lecture.shots.length > 0) {
-      // Có danh sách shots thực tế (như Chương 1 có 3 shots)
-      if (this.els.html5VideoPlayer) {
-        this.els.html5VideoPlayer.style.display = 'block';
-      }
-      if (this.els.videoPlaceholderScreen) {
-        this.els.videoPlaceholderScreen.style.display = 'none';
-      }
-      if (this.els.videoShotsBar) {
-        this.els.videoShotsBar.style.display = 'flex';
-      }
-      if (this.els.videoPlayerToolbar) {
-        this.els.videoPlayerToolbar.style.display = 'flex';
-      }
-
-      this._renderShotButtons(lecture.shots);
-      this.switchShot(0, false);
-    } else if (lecture.video_src) {
-      // Có file video đơn lẻ
-      if (this.els.html5VideoPlayer) {
-        this.els.html5VideoPlayer.style.display = 'block';
-        this.els.html5VideoPlayer.src = lecture.video_src;
-        this.els.html5VideoPlayer.load();
-      }
-      if (this.els.videoPlaceholderScreen) {
-        this.els.videoPlaceholderScreen.style.display = 'none';
-      }
-      if (this.els.videoShotsBar) {
-        this.els.videoShotsBar.style.display = 'none';
-      }
-      if (this.els.videoPlayerToolbar) {
-        this.els.videoPlayerToolbar.style.display = 'none';
-      }
-    } else {
-      // Chưa có video -> Hiển thị Placeholder Graphic
-      if (this.els.html5VideoPlayer) {
-        this.els.html5VideoPlayer.pause();
-        this.els.html5VideoPlayer.removeAttribute('src');
-        this.els.html5VideoPlayer.load();
-        this.els.html5VideoPlayer.style.display = 'none';
-      }
-      if (this.els.videoPlaceholderScreen) {
-        this.els.videoPlaceholderScreen.style.display = 'flex';
-      }
-      if (this.els.videoShotsBar) {
-        this.els.videoShotsBar.style.display = 'none';
-      }
-      if (this.els.videoPlayerToolbar) {
-        this.els.videoPlayerToolbar.style.display = 'none';
+        player.pause();
+        player.removeAttribute('src');
+        player.load();
       }
     }
 
-    // Cập nhật Tab 1: Tóm tắt bài giảng
-    if (this.els.vtabSummaryText) this.els.vtabSummaryText.textContent = lecture.summary;
+    if (this.els.vtabSummaryText) this.els.vtabSummaryText.textContent = video.summary;
+    this._renderMicroShots(video);
+    this._renderTranscript(video);
+  }
 
-    // Cập nhật Tab 2: Phân đoạn Micro-Shots
-    this._renderMicroShots(lecture);
+  _showChapters(show) {
+    this.els.videoLayout.classList.toggle('is-wide', !show);
+    this.els.btnToggleChapters.setAttribute('aria-expanded', String(show));
+    const label = show ? 'Ẩn danh sách chương' : 'Hiện danh sách chương';
+    this.els.btnToggleChapters.setAttribute('aria-label', label);
+    this.els.btnToggleChapters.title = label;
+    try {
+      localStorage.setItem('an-danh-sach-chuong', show ? '0' : '1');
+    } catch { /* không lưu được thì thôi */ }
+  }
 
-    // Cập nhật Tab 3: Transcript thuyết minh
-    if (this.els.vtabTranscriptText) {
-      this.els.vtabTranscriptText.textContent = `"${lecture.transcript}"`;
-    }
-
-    // Nếu bài giảng không có danh sách shots chia nhỏ, cập nhật transcript tổng của bài giảng lên Realtime Panel
-    if (!lecture.shots || lecture.shots.length === 0) {
-      this._renderRealtimeTranscript(lecture);
-    }
+  _seekVideo(seconds) {
+    const player = this.els.html5VideoPlayer;
+    if (!player || !this.currentVideo?.video_src) return;
+    player.currentTime = seconds;
+    player.play().catch(() => {});
   }
 
   /**
-   * Tạo các nút chọn Shot trên thanh điều khiển
+   * Tab "Phân đoạn": bấm vào một đoạn để tua tới đó. Video không chia đoạn thì ẩn tab.
    */
-  _renderShotButtons(shots) {
-    if (!this.els.videoShotsButtonsRow) return;
-    this.els.videoShotsButtonsRow.innerHTML = '';
-
-    shots.forEach((shot, idx) => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = `video-shot-btn ${idx === this.currentShotIndex ? 'active' : ''}`;
-      btn.setAttribute('data-shot-index', idx);
-      btn.innerHTML = `
-        <span>${shot.shot_num || `Shot ${idx + 1}`}</span>
-        <span class="vshot-btn-time">${shot.duration || ''}</span>
-      `;
-      btn.addEventListener('click', () => {
-        this.switchShot(idx, true);
-      });
-      this.els.videoShotsButtonsRow.appendChild(btn);
-    });
-  }
-
-  /**
-   * Chuyển đổi và phát một Shot video cụ thể
-   */
-  switchShot(index, autoPlay = false) {
-    if (!this.currentLecture || !this.currentLecture.shots) return;
-    if (index < 0 || index >= this.currentLecture.shots.length) return;
-
-    this.currentShotIndex = index;
-    const shot = this.currentLecture.shots[index];
-
-    // Cập nhật video player
-    if (this.els.html5VideoPlayer && shot.video_src) {
-      const currentSrc = this.els.html5VideoPlayer.getAttribute('src');
-      if (currentSrc !== shot.video_src) {
-        this.els.html5VideoPlayer.src = shot.video_src;
-        this.els.html5VideoPlayer.load();
-      }
-      if (autoPlay) {
-        this.els.html5VideoPlayer.play().catch(e => console.log('Autoplay deferred:', e));
+  _renderMicroShots(video) {
+    const shots = video.micro_shots || [];
+    if (this.els.vtabBtnShots) {
+      this.els.vtabBtnShots.hidden = shots.length === 0;
+      if (shots.length === 0 && this.els.vtabBtnShots.classList.contains('active')) {
+        document.querySelector('[data-vtab="tab-vsummary"]')?.click();
       }
     }
-
-    // Cập nhật trạng thái active của Shot buttons
-    if (this.els.videoShotsButtonsRow) {
-      this.els.videoShotsButtonsRow.querySelectorAll('.video-shot-btn').forEach((btn, idx) => {
-        if (idx === index) {
-          btn.classList.add('active');
-        } else {
-          btn.classList.remove('active');
-        }
-      });
-    }
-
-    // Cập nhật nhãn shot đang phát
-    if (this.els.videoShotActiveLabel) {
-      this.els.videoShotActiveLabel.textContent = `Đang phát: ${shot.title} (${shot.duration})`;
-    }
-
-    // Cập nhật toolbar
-    if (this.els.vtoolbarShotInfo) {
-      this.els.vtoolbarShotInfo.textContent = `Đoạn ${index + 1} / ${this.currentLecture.shots.length}`;
-    }
-    if (this.els.btnPrevShot) {
-      this.els.btnPrevShot.disabled = (index <= 0);
-    }
-    if (this.els.btnNextShot) {
-      this.els.btnNextShot.disabled = (index >= this.currentLecture.shots.length - 1);
-    }
-
-    // Cập nhật Transcript Tab với lời bình của Shot hiện tại
-    if (this.els.vtabTranscriptText && shot.transcript) {
-      this.els.vtabTranscriptText.textContent = `"${shot.transcript}"`;
-    }
-
-    // Highlight micro-shot tương ứng trong Tab 2
-    if (this.els.vtabShotsList) {
-      this.els.vtabShotsList.querySelectorAll('.vshot-item').forEach((item, idx) => {
-        if (idx === index) {
-          item.classList.add('active-playing-shot');
-        } else {
-          item.classList.remove('active-playing-shot');
-        }
-      });
-    }
-
-    // Cập nhật Realtime Transcript Panel bên cạnh video
-    this._renderRealtimeTranscript(shot);
-  }
-
-  /**
-   * Hiển thị danh sách Micro-Shots kèm nút tương tác xem trực tiếp
-   */
-  _renderMicroShots(lecture) {
-    if (!this.els.vtabShotsList) return;
-    this.els.vtabShotsList.innerHTML = '';
-    if (!lecture.micro_shots || lecture.micro_shots.length === 0) return;
-
-    lecture.micro_shots.forEach((s, idx) => {
-      const item = document.createElement('div');
-      item.className = `vshot-item ${idx === this.currentShotIndex && lecture.shots ? 'active-playing-shot' : ''}`;
-      
-      const hasActionBtn = lecture.shots && lecture.shots[idx];
-      const actionHtml = hasActionBtn
-        ? `<div class="vshot-action">
-             <button type="button" class="vshot-play-btn" data-shot-idx="${idx}">
-               Xem đoạn này (${lecture.shots[idx].duration})
-             </button>
-           </div>`
-        : '';
-
-      item.innerHTML = `
-        <span class="vshot-time-badge">${s.time}</span>
-        <div class="vshot-details">
-          <span class="vshot-name">${s.shot}</span>
-          <p class="vshot-desc">${s.desc}</p>
-          ${actionHtml}
-        </div>
-      `;
-
-      if (hasActionBtn) {
-        const playBtn = item.querySelector('.vshot-play-btn');
-        if (playBtn) {
-          playBtn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            this.switchShot(idx, true);
-            if (this.els.videoScreenContainer) {
-              this.els.videoScreenContainer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-            }
-          });
-        }
+    this.els.vtabShotsList?.replaceChildren(...shots.map(shot => {
+      const item = this._el('div', 'vshot-item');
+      const details = this._el('div', 'vshot-details');
+      details.append(this._el('span', 'vshot-name', shot.shot), this._el('p', 'vshot-desc', shot.desc));
+      if (video.video_src && shot.start !== undefined) {
+        const play = this._el('button', 'vshot-play-btn', 'Xem đoạn này');
+        play.type = 'button';
+        play.addEventListener('click', () => {
+          this._seekVideo(shot.start);
+          this.els.videoScreenContainer?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+        details.append(play);
       }
-
-      this.els.vtabShotsList.appendChild(item);
-    });
+      item.append(this._el('span', 'vshot-time-badge', shot.time || ''), details);
+      return item;
+    }));
   }
 
-  /**
-   * Lọc danh sách bài giảng theo từ khóa tìm kiếm
-   */
-  filterPlaylist(query) {
-    if (!this.lectures) return;
-    const q = (query || '').toLowerCase().trim();
-    if (!q) {
-      this._renderPlaylist(this.lectures);
-      return;
-    }
-    const filtered = this.lectures.filter(l => 
-      l.title.toLowerCase().includes(q) || 
-      l.chapter.toLowerCase().includes(q) || 
-      l.summary.toLowerCase().includes(q)
-    );
-    this._renderPlaylist(filtered);
-  }
-
-  /**
-   * Định dạng số giây thành chuỗi MM:SS (ví dụ 75s -> 01:15)
-   */
   _formatSecondsToMMSS(sec) {
     if (isNaN(sec) || sec < 0) return '00:00';
-    const m = Math.floor(sec / 60);
-    const s = Math.floor(sec % 60);
-    return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    return `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(Math.floor(sec % 60)).padStart(2, '0')}`;
   }
 
   /**
-   * Render danh sách các câu thoại đồng bộ thời gian thực cho Shot hiện tại (Word-for-Word)
+   * Lời giảng dưới video: mỗi câu một dòng, bấm vào câu để tua tới đó
    */
-  _renderRealtimeTranscript(shot) {
-    if (!this.els.rtCuesList) return;
-    this.els.rtCuesList.innerHTML = '';
-
-    if (!shot) return;
-
-    // Cập nhật tiêu đề Shot tại header Realtime Transcript
-    if (this.els.rtCurrentShotTitle) {
-      this.els.rtCurrentShotTitle.textContent = shot.title || shot.shot || 'Bài Giảng Cơ Sinh Học';
-    }
-
-    const cues = shot.timed_cues || [];
-    this._currentCues = cues;
-    this._activeCueIndex = -1;
-
-    if (cues.length === 0) {
-      // Nếu chưa có timed_cues chi tiết, hiển thị toàn bộ transcript thành 1 khối cue
-      const singleText = shot.transcript || shot.desc || 'Đang cập nhật lời thuyết minh...';
-      const emptyItem = document.createElement('div');
-      emptyItem.className = 'rt-cue-item active-cue';
-      emptyItem.setAttribute('data-start', '0');
-      emptyItem.setAttribute('data-end', '9999');
-      emptyItem.setAttribute('data-cue-idx', '0');
-      emptyItem.innerHTML = `
-        <div class="rt-cue-header">
-          <span class="rt-cue-time">00:00 - ${shot.duration || ''}</span>
-          <div class="rt-cue-tags">
-            <span class="rt-cue-shotcode">${shot.shot_num || 'Toàn bài'}</span>
-            
-          </div>
-        </div>
-        <h5 class="rt-cue-title">${shot.title || 'Thuyết Minh Sư Phạm'}</h5>
-        <p class="rt-cue-text">${singleText}</p>
-      `;
-      this.els.rtCuesList.appendChild(emptyItem);
-
-      // Cập nhật hộp Subtitle
-      if (this.els.rtSubtitleCueCode) this.els.rtSubtitleCueCode.textContent = shot.shot_num || 'Toàn bài';
-      if (this.els.rtSubtitleDisplayText) this.els.rtSubtitleDisplayText.textContent = `"${singleText}"`;
-      if (this.els.rtSubtitleProgressFill) this.els.rtSubtitleProgressFill.style.width = '0%';
-      return;
-    }
-
-    // Cập nhật khởi tạo Live Subtitle Box với câu đầu tiên (chính xác word-for-word)
-    if (this.els.rtSubtitleCueCode) this.els.rtSubtitleCueCode.textContent = cues[0].shot_code || 'Shot 1a';
-    if (this.els.rtSubtitleDisplayText) this.els.rtSubtitleDisplayText.textContent = `"${cues[0].text}"`;
-    if (this.els.rtSubtitleProgressFill) this.els.rtSubtitleProgressFill.style.width = '0%';
-
-    // Render từng cue theo từng micro-shot
-    cues.forEach((cue, idx) => {
-      const item = document.createElement('div');
-      item.className = `rt-cue-item ${idx === 0 ? 'active-cue' : ''}`;
-      item.setAttribute('data-start', cue.start);
-      item.setAttribute('data-end', cue.end);
-      item.setAttribute('data-cue-idx', idx);
-
-      const startTimeFormatted = this._formatSecondsToMMSS(cue.start);
-      const endTimeFormatted = this._formatSecondsToMMSS(cue.end);
-
-      item.innerHTML = `
-        <div class="rt-cue-header">
-          <span class="rt-cue-time">${startTimeFormatted} - ${endTimeFormatted}</span>
-          <div class="rt-cue-tags">
-            <span class="rt-cue-shotcode">${cue.shot_code || `Phân đoạn ${idx + 1}`}</span>
-            
-          </div>
-        </div>
-        <h5 class="rt-cue-title">${cue.title || `Luận Điểm ${idx + 1}`}</h5>
-        <p class="rt-cue-text">${cue.text}</p>
-      `;
-
-      // Nhấn vào câu thoại để tua video tới mốc thời gian đó
-      item.addEventListener('click', () => {
-        if (this.els.html5VideoPlayer) {
-          this.els.html5VideoPlayer.currentTime = cue.start;
-          this.els.html5VideoPlayer.play().catch(e => console.log('Play on click cue:', e));
-        }
+  _renderTranscript(video) {
+    const list = this.els.liveTranscriptList;
+    if (!list) return;
+    const lines = video.video_src ? (this.transcripts[video.id] || []) : [];
+    this._line = -1;
+    this._lines = lines.map(line => {
+      const el = this._el('button', 'live-line');
+      el.type = 'button';
+      const text = this._el('span', 'live-line-text');
+      const words = line.text.split(/\s+/).map((word, i) => {
+        const span = this._el('span', '', word);
+        text.append(i ? ' ' : '', span);
+        return span;
       });
-
-      this.els.rtCuesList.appendChild(item);
+      el.append(this._el('span', 'live-line-time', this._formatSecondsToMMSS(line.start)), text);
+      el.addEventListener('click', () => this._seekVideo(line.start));
+      return { ...line, el, spans: words, spoken: 0 };
     });
-
-    // Reset badge thời gian hiện tại
-    if (this.els.rtCurrentTimeBadge) {
-      this.els.rtCurrentTimeBadge.textContent = `00:00 / ${shot.duration || '01:10'}`;
-    }
+    list.replaceChildren(...this._lines.map(line => line.el));
+    if (!lines.length && video.transcript) list.append(this._el('p', 'live-plain', video.transcript));
+    list.scrollTop = 0;
+    if (this.els.liveTranscript) this.els.liveTranscript.hidden = !list.children.length;
+    if (this.els.liveFollowLabel) this.els.liveFollowLabel.hidden = !lines.length;
+    this._syncTranscript();
   }
 
   /**
-   * Đồng bộ highlight câu thoại và phụ đề Subtitle (Word-for-Word, tĩnh, không hiệu ứng nhảy chữ)
+   * Làm nổi câu đang đọc và tô dần từng chữ theo giọng
    */
-  _syncRealtimeTranscript() {
-    if (!this.els.html5VideoPlayer) return;
-    const currentTime = this.els.html5VideoPlayer.currentTime;
-    const duration = this.els.html5VideoPlayer.duration || 0;
+  _syncTranscript() {
+    const player = this.els.html5VideoPlayer;
+    if (!player || !this._lines?.length) return;
+    const now = player.currentTime;
+    let at = -1;
+    while (at + 1 < this._lines.length && this._lines[at + 1].start <= now) at++;
 
-    // Cập nhật badge thời gian
-    if (this.els.rtCurrentTimeBadge) {
-      const curStr = this._formatSecondsToMMSS(currentTime);
-      const durStr = duration > 0 ? this._formatSecondsToMMSS(duration) : (this.currentLecture?.shots?.[this.currentShotIndex]?.duration || '01:10');
-      this.els.rtCurrentTimeBadge.textContent = `${curStr} / ${durStr}`;
-    }
-
-    const cues = this._currentCues || [];
-    if (!cues || cues.length === 0) return;
-
-    // Tìm cue khớp với currentTime
-    let activeCue = null;
-    let activeIdx = -1;
-
-    for (let i = 0; i < cues.length; i++) {
-      const c = cues[i];
-      const isLast = (i === cues.length - 1);
-      if (currentTime >= c.start && (currentTime < c.end || (isLast && currentTime >= c.start))) {
-        activeCue = c;
-        activeIdx = i;
-        break;
+    if (at !== this._line) {
+      const last = this._lines[this._line];
+      if (last) {
+        last.el.classList.remove('is-active');
+        last.el.removeAttribute('aria-current');
+        last.spans.forEach(span => span.classList.remove('is-spoken'));
+        last.spoken = 0;
       }
-    }
-
-    if (!activeCue) {
-      if (this.els.rtSubtitleProgressFill) this.els.rtSubtitleProgressFill.style.width = '0%';
-      return;
-    }
-
-    // Khi chuyển sang câu thoại mới (cue thay đổi)
-    if (this._activeCueIndex !== activeIdx) {
-      this._activeCueIndex = activeIdx;
-
-      // Cập nhật class active trên các thẻ cue
-      const cueItems = document.querySelectorAll('.rt-cue-item');
-      cueItems.forEach((item, idx) => {
-        if (idx === activeIdx) {
-          item.classList.add('active-cue');
-          if (this.els.chkRtAutoScroll && this.els.chkRtAutoScroll.checked) {
-            item.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-          }
-        } else {
-          item.classList.remove('active-cue');
+      this._line = at;
+      const next = this._lines[at];
+      if (next) {
+        next.el.classList.add('is-active');
+        next.el.setAttribute('aria-current', 'true');
+        if (this.els.chkRtAutoScroll?.checked) {
+          // Chỉ cuộn trong khung lời giảng, không kéo cả trang đi
+          const list = this.els.liveTranscriptList;
+          const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          list.scrollTo({ top: next.el.offsetTop - (list.clientHeight - next.el.offsetHeight) / 2, behavior: calm ? 'auto' : 'smooth' });
         }
-      });
-
-      // Cập nhật nội dung câu thoại cho Live Subtitle Box (đúng y nguyên văn word-for-word)
-      if (this.els.rtSubtitleCueCode) {
-        this.els.rtSubtitleCueCode.textContent = activeCue.shot_code || `Shot ${activeIdx + 1}`;
-      }
-      if (this.els.rtSubtitleDisplayText) {
-        this.els.rtSubtitleDisplayText.textContent = `"${activeCue.text}"`;
       }
     }
 
-    // Cập nhật tiến độ chạy thanh progress bar mỏng êm dịu
-    const shotDuration = Math.max(1, activeCue.end - activeCue.start);
-    const elapsed = currentTime - activeCue.start;
-    const progress = Math.min(1, Math.max(0, elapsed / shotDuration));
-
-    if (this.els.rtSubtitleProgressFill) {
-      this.els.rtSubtitleProgressFill.style.width = `${Math.min(100, Math.round(progress * 100))}%`;
+    const line = this._lines[at];
+    if (!line) return;
+    let spoken = 0;
+    while (spoken < line.words.length && line.words[spoken] <= now) spoken++;
+    if (spoken !== line.spoken) {
+      line.spans.forEach((span, i) => span.classList.toggle('is-spoken', i < spoken));
+      line.spoken = spoken;
     }
   }
 

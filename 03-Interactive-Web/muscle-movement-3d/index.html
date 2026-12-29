@@ -10,8 +10,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Newsreader:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="assets/css/theme.css?v=31.3">
-  <link rel="stylesheet" href="assets/css/layout-portrait.css?v=31.3">
+  <link rel="stylesheet" href="assets/css/theme.css?v=32.6">
+  <link rel="stylesheet" href="assets/css/layout-portrait.css?v=32.6">
   <link rel="icon" href="data:,">
 
   <!-- Three.js via ES Module importmap (Local Bundle 100% Offline & Tốc độ cao) -->
@@ -316,22 +316,10 @@
       <div class="video-player-card">
         <!-- Active Chapter Title Header -->
         <div class="video-header-bar">
-          <div class="video-chapter-badge" id="video-active-badge">CHƯƠNG 01 • BÀI GIẢNG CƠ SINH HỌC & ĐẠO DẪN</div>
-          <h2 class="video-active-title" id="video-active-title">Chuỗi Động Học & Tương Tác Cơ Chủ Vận — Đối Vận</h2>
+          <div class="video-chapter-badge" id="video-active-badge"></div>
+          <h2 class="video-active-title" id="video-active-title"></h2>
           <div class="video-active-meta">
-            <span>Thời lượng <strong id="video-active-duration">04:30</strong></span>
-            <span id="video-active-status"></span>
-          </div>
-        </div>
-
-        <!-- Video Shots Selection Bar (Xuất hiện khi bài giảng có nhiều shots) -->
-        <div class="video-shots-bar" id="video-shots-bar" style="display: none;">
-          <div class="video-shots-bar-header">
-            <span class="video-shots-bar-tag">Phân đoạn</span>
-            <span class="video-shot-active-label" id="video-shot-active-label">Đang phát: Shot 01 (01:10)</span>
-          </div>
-          <div class="video-shots-buttons-row" id="video-shots-buttons-row">
-            <!-- Dynamic shot buttons injected by UIView.js -->
+            <span id="video-duration-row">Thời lượng <strong id="video-active-duration"></strong></span>
           </div>
         </div>
 
@@ -344,31 +332,27 @@
           <div class="video-placeholder-screen" id="video-placeholder-screen">
             <p class="video-placeholder-tag">Bài này chưa có video</p>
             <h3 class="video-placeholder-heading" id="placeholder-heading"></h3>
-            <p class="video-placeholder-sub">Bạn vẫn đọc được tóm tắt, phân đoạn và kịch bản ở bên dưới.</p>
+            <p class="video-placeholder-sub">Bạn vẫn đọc được phần tóm tắt ở bên dưới.</p>
           </div>
         </div>
 
-        <!-- Video Player Sub-toolbar (Shot navigation & Auto-next) -->
-        <div class="video-player-toolbar" id="video-player-toolbar" style="display: none;">
-          <div class="vtoolbar-left">
-            <button class="vtool-btn" id="btn-prev-shot" title="Về đoạn trước">Đoạn trước</button>
-            <button class="vtool-btn" id="btn-next-shot" title="Sang đoạn kế tiếp">Đoạn sau</button>
-            <label class="vtool-checkbox-label">
-              <input type="checkbox" id="chk-auto-next" checked>
-              <span>Tự phát đoạn kế tiếp</span>
+        <!-- Lời giảng chạy theo video -->
+        <div class="live-transcript" id="live-transcript">
+          <div class="live-transcript-bar">
+            <h3 class="live-transcript-heading">Lời giảng</h3>
+            <label class="vtool-checkbox-label" id="live-follow-label">
+              <input type="checkbox" id="chk-rt-autoscroll" checked>
+              <span>Cuộn theo video</span>
             </label>
           </div>
-          <div class="vtoolbar-right">
-            <span class="vtoolbar-shot-info" id="vtoolbar-shot-info">Shot 1 / 6</span>
-          </div>
+          <div class="live-transcript-list" id="live-transcript-list" tabindex="0" aria-label="Lời giảng, bấm vào câu để tua video"></div>
         </div>
 
         <!-- Video Lecture Tabs: Summary, Micro-Shots, Transcript -->
         <div class="video-tabs-card">
           <div class="video-tab-nav">
             <button class="vtab-btn active" data-vtab="tab-vsummary">Tóm tắt</button>
-            <button class="vtab-btn" data-vtab="tab-vshots">Phân đoạn</button>
-            <button class="vtab-btn" data-vtab="tab-vtranscript">Kịch bản</button>
+            <button class="vtab-btn" data-vtab="tab-vshots" id="vtab-btn-shots">Phân đoạn</button>
           </div>
 
           <!-- Content Tab 1: Summary -->
@@ -389,101 +373,21 @@
               <!-- Rendered dynamically from lectures.json -->
             </div>
           </div>
-
-          <!-- Content Tab 3: Transcript -->
-          <div class="vtab-content" id="tab-vtranscript" style="display: none;">
-            <div class="vtab-transcript-container">
-              <div class="vtab-transcript-header">
-                <span>Giọng đọc thuyết minh: Nam y khoa • Điềm tĩnh • Tốc độ chuẩn sư phạm</span>
-              </div>
-              <blockquote id="vtab-transcript-text" class="vtab-transcript-quote"></blockquote>
-            </div>
-          </div>
         </div>
       </div>
     </section>
 
-    <!-- RIGHT: Chapter Playlist & Realtime Transcript Sidebar Column -->
-    <aside class="video-playlist-column">
+    <!-- RIGHT: Các chương, bấm để mở danh sách video con -->
+    <aside class="video-playlist-column" id="video-playlist-column">
       <div class="playlist-card">
-        <!-- Sidebar Navigation Tabs -->
-        <div class="sidebar-tab-switcher">
-          <button type="button" class="s-tab-btn active" id="btn-stab-realtime" title="Xem lời thuyết minh đồng bộ theo thời gian thực">
-            Lời giảng
+        <div class="playlist-head">
+          <button type="button" class="btn-toggle-chapters" id="btn-toggle-chapters" aria-controls="playlist-items-list" aria-expanded="true" aria-label="Ẩn danh sách chương" title="Ẩn danh sách chương">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M15.2 2H8a6 6 0 0 0-6 6v8a6 6 0 0 0 6 6h7.2zM16.8 2.06A6 6 0 0 1 22 8v8a6 6 0 0 1-5.2 5.94z"/><path class="toggle-chevron" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="m7.4 8.8 3.2 3.2-3.2 3.2"/></svg>
           </button>
-          <button type="button" class="s-tab-btn" id="btn-stab-playlist" title="Xem danh sách bài giảng theo chương">
-            Các chương
-          </button>
+          <h3 class="playlist-heading">Các chương</h3>
         </div>
-
-        <!-- PANEL 1: Realtime Transcript (Đồng bộ từng giây lời giảng) -->
-        <div id="panel-realtime-transcript" class="stab-content active">
-          <div class="rt-header">
-            <div class="rt-header-top">
-              <div class="rt-title-row">
-                <span class="rt-pulse-dot" title="Đang đồng bộ trực tiếp"></span>
-                <span class="rt-heading-label">Lời giảng thầy Hưởng</span>
-              </div>
-              <span class="rt-sync-badge" id="rt-sync-badge">Chạy theo video</span>
-            </div>
-            
-            <h4 class="rt-current-shot-title" id="rt-current-shot-title">Shot 01: Chuỗi Động Học & Cân Bằng</h4>
-
-            <div class="rt-controls-row">
-              <label class="rt-checkbox-label" title="Tự động cuộn khung nhìn tới câu thoại đang phát">
-                <input type="checkbox" id="chk-rt-autoscroll" checked>
-                <span>Tự động cuộn</span>
-              </label>
-              <span class="rt-current-time-badge" id="rt-current-time-badge">00:00 / 01:10</span>
-            </div>
-
-            <div class="rt-search-box">
-              <input type="text" id="rt-search-input" placeholder="Tìm trong lời giảng" class="playlist-search-input">
-            </div>
-          </div>
-
-          <!-- HỘP PHỤ ĐỀ TRỰC TIẾP KHỚP TỪNG TỪ (LIVE SUBTITLE) -->
-          <div class="rt-live-subtitle-box" id="rt-live-subtitle-box">
-            <div class="rt-subtitle-header-row">
-              <div class="rt-subtitle-title-group">
-                <span class="rt-subtitle-badge">Phụ đề</span>
-              </div>
-              <span class="rt-subtitle-cue-code" id="rt-subtitle-cue-code">Shot 1a</span>
-            </div>
-            <div class="rt-subtitle-display-text" id="rt-subtitle-display-text">
-              <span class="rt-subtitle-placeholder">Bấm phát video để theo dõi phụ đề thuyết minh khớp từng từ...</span>
-            </div>
-            <div class="rt-subtitle-progress-track">
-              <div class="rt-subtitle-progress-fill" id="rt-subtitle-progress-fill"></div>
-            </div>
-          </div>
-
-          <!-- Danh mục câu thoại phân đoạn -->
-          <div class="rt-list-section-header">
-            <span>Bấm vào câu để tua video</span>
-          </div>
-
-          <!-- Danh sách câu thoại đồng bộ -->
-          <div class="rt-cues-list" id="rt-cues-list">
-            <!-- Dynamically populated from timed_cues -->
-          </div>
-        </div>
-
-        <!-- PANEL 2: Chapter Playlist (Danh mục các chương) -->
-        <div id="panel-chapter-playlist" class="stab-content" style="display: none;">
-          <div class="playlist-header">
-            <div class="playlist-title-row">
-              <h3>Các chương</h3>
-            </div>
-            <div class="playlist-search-box">
-              <input type="text" id="playlist-search-input" placeholder="Tìm chương hoặc chủ đề" class="playlist-search-input">
-            </div>
-          </div>
-
-          <div class="playlist-items-list" id="playlist-items-list">
-            <!-- Dynamically populated from lectures.json -->
-          </div>
-        </div>
+        <input type="text" id="playlist-search-input" placeholder="Tìm video hoặc lời giảng" aria-label="Tìm video hoặc lời giảng" class="playlist-search-input">
+        <div class="playlist-items-list" id="playlist-items-list"></div>
       </div>
     </aside>
   </main>
@@ -573,7 +477,7 @@
 
   </div><!-- /#app-container -->
 
-  <!-- App Entry Point (v31.0) -->
-  <script type="module" src="app.js?v=31.3"></script>
+  <!-- App Entry Point (v32.6) -->
+  <script type="module" src="app.js?v=32.6"></script>
 </body>
 </html>

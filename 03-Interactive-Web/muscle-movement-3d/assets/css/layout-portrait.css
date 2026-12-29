@@ -65,8 +65,16 @@
   .video-player-column, .video-playlist-column { overflow: visible; }
   .video-player-column { padding: 16px 16px 24px; }
   .video-playlist-column { border: 0; border-top: 8px solid var(--blush); }
-  .playlist-card { height: auto; padding: 10px 16px 24px; }
-  .stab-content, .rt-cues-list, .playlist-items-list { flex: none; }
+  .video-player-card, .is-wide .video-player-card { max-width: none; }
+  /* Danh sách chương nằm dưới video nên ẩn đi không làm khung phát rộng hơn */
+  .btn-toggle-chapters { display: none; }
+  .video-lectures-layout.is-wide { grid-template-columns: minmax(0, 1fr); }
+  .is-wide .playlist-card { padding: 18px 16px 24px; }
+  .is-wide :is(.playlist-heading, .playlist-search-input, .playlist-items-list) { display: block; }
+  .playlist-head, .is-wide .playlist-head { margin: 0 0 12px; }
+  .is-wide .live-transcript-list { height: 148px; }
+  .playlist-card { height: auto; padding: 18px 16px 24px; }
+  .playlist-items-list { flex: none; }
   .video-tab-nav { gap: 18px; }
   .vshot-item { grid-template-columns: minmax(0, 1fr); gap: 2px; }
 }
