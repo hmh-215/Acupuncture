@@ -1,0 +1,221 @@
+{
+  "default_video": "00A",
+  "chapters": [
+    {
+      "id": "00",
+      "chapter": "Chương 00",
+      "title": "Mở đầu: chuỗi chuyển động",
+      "videos": [
+        {
+          "id": "00A",
+          "title": "Đau ở đây, gốc ở kia",
+          "duration": "",
+          "video_src": "",
+          "summary": "Vì sao nơi đau chưa chắc là nơi bắt đầu, qua tình huống cúi xem điện thoại rồi mỏi gáy. Video giới thiệu Kinh Cân, Đạo và Dẫn.",
+          "coming": true
+        },
+        {
+          "id": "00B",
+          "title": "Với tay lên cao",
+          "duration": "02:25",
+          "video_src": "./assets/videos/chuong-00/Chuong00B_v2.mp4",
+          "summary": "Lắp ráp từng lớp cơ theo chuỗi nhân quả để giải nghĩa động tác với tay lên cao: từ khung xương tay, cơ nâng tay, bốn cơ chóp xoay, cơ răng trước & cơ thang, cơ tam đầu & duỗi ngón, cơ dựng sống, cơ bụng giằng giữ, hệ giá đỡ chân - khung chậu - tay đối bên, dòng tiếp lực toàn thân, rồi buông về cân bằng. Phần huyệt của động tác này nằm ở video 00C.",
+          "micro_shots": [
+            {
+              "time": "00:00 - 00:14",
+              "shot": "03a–03b: Khung xương tay → Nhưng không tự nhấc được",
+              "desc": "Giới thiệu khung xương bả vai, cánh tay, cẳng tay, bàn tay; thiếu lực kéo nên không tự nhấc lên được.",
+              "start": 0
+            },
+            {
+              "time": "00:14 - 00:28",
+              "shot": "03c–03d: Cơ nâng tay → Nhưng chỏm xương trượt lên",
+              "desc": "Gắn delta, ngực lớn, quạ cánh tay và nhị đầu; lực kéo đơn độc làm chỏm xương trượt khỏi tâm ổ chảo.",
+              "start": 14
+            },
+            {
+              "time": "00:28 - 00:42",
+              "shot": "03e–03f: Bốn cơ chóp xoay → Nhưng bả vai đứng yên",
+              "desc": "Đai xoay ghì chỏm xương vào tâm ổ chảo; nếu bả vai đứng yên, tay bị chặn ngay trên ngang vai.",
+              "start": 28
+            },
+            {
+              "time": "00:42 - 01:10",
+              "shot": "03g–03j: Răng trước & thang, tam đầu & cơ duỗi → Còn thiếu vài cm",
+              "desc": "Xoay bả vai đưa tay qua đầu, duỗi khuỷu mở bàn tay, nhưng đầu ngón vẫn cách mục tiêu một khoảng ngắn.",
+              "start": 42
+            },
+            {
+              "time": "01:10 - 01:52",
+              "shot": "03k–03p: Dựng sống, cơ bụng, giá đỡ & đối trọng → Vai quá tải nếu gánh riêng",
+              "desc": "Vươn thân bằng dựng sống, giằng giữ bằng cơ bụng chống võng lưng, trụ chân - hông lùi - tay đối bên làm đối trọng.",
+              "start": 70
+            },
+            {
+              "time": "01:52 - 02:16",
+              "shot": "03q–03s: Dòng tiếp lực toàn thân & Chuỗi hoàn chỉnh → Khựng khi 1 mắt xích không buông",
+              "desc": "Lực tiếp từ bàn chân lên tới bàn tay; chỉ một mắt xích co không buông sẽ làm cả chuỗi khựng lại.",
+              "start": 112
+            },
+            {
+              "time": "02:16 - 02:25",
+              "shot": "03v: Buông về cân bằng",
+              "desc": "Chuỗi buông ra theo chiều ngược lại: các cơ giãn mà vẫn giữ để hạ tay êm, thân trở về cân bằng.",
+              "start": 136
+            }
+          ]
+        },
+        {
+          "id": "00C",
+          "title": "Huyệt của động tác với tay lên cao",
+          "duration": "",
+          "video_src": "",
+          "summary": "Nối tiếp video Với tay lên cao: khi đã hiểu chuỗi cơ, video này chỉ nói về các huyệt liên quan tới động tác. Video đang được chuẩn bị.",
+          "coming": true
+        }
+      ]
+    },
+    {
+      "id": "01",
+      "chapter": "Chương 01",
+      "title": "Bốn trạng thái của cơ",
+      "videos": [
+        {
+          "id": "01A",
+          "title": "Định nghĩa bốn trạng thái của cơ",
+          "duration": "03:08",
+          "video_src": "./assets/videos/chuong-01/Chuong01A_full_nobg_rmw.mp4",
+          "summary": "Trương lực, bốn trạng thái của cơ (co phát lực, căng giằng giữ, giãn mà vẫn giữ, thư giãn hoàn toàn), vai trò chủ vận, đối vận, ổn định và điểm Cân Kết, trên mô hình cánh tay cầm quả cầu."
+        },
+        {
+          "id": "01B",
+          "title": "Cúi nhặt vật rồi đứng lên",
+          "duration": "02:40",
+          "video_src": "./assets/videos/chuong-01/Chuong01B_full_nobg_rmw.mp4",
+          "summary": "Bốn trạng thái của cơ trong một động tác thật: hãm thân khi cúi, giữ nền ở điểm thấp, đổi vai để đứng lên, rồi buông. Có nhắc hai huyệt Thừa Sơn (BL-57) và Dũng Tuyền (KI-1), kèm lưu ý về thần kinh chày."
+        },
+        {
+          "id": "01C",
+          "title": "Ngửa người ra sau rồi trở về",
+          "duration": "02:06",
+          "video_src": "./assets/videos/chuong-01/Chuong01C.mp4",
+          "summary": "Chiều ngược lại của cúi: cơ lưng co để ngửa, cơ mặt trước căng ra để hãm, rồi hai mặt thân đổi vai cho nhau khi trở về."
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "chapter": "Chương 02",
+      "title": "Bảy vai trò trong một tư thế",
+      "videos": [
+        {
+          "id": "02A",
+          "title": "Ngồi xổm rồi đứng dậy",
+          "duration": "02:54",
+          "video_src": "./assets/videos/chuong-02/Chuong02A.mp4",
+          "summary": "Giá đỡ, chủ vận, đối vận, đồng vận, đối trọng, giằng giữ và tiếp lực trong một lần ngồi xuống và đứng lên. Có nhắc hai huyệt Huyết Hải (SP-10) và Lương Khâu (ST-34), kèm lưu ý về bao khớp gối."
+        },
+        {
+          "id": "02B",
+          "title": "Nghiêng cổ sang trái, sang phải",
+          "duration": "02:22",
+          "video_src": "./assets/videos/chuong-02/Chuong02B.mp4",
+          "summary": "Hai bên cổ làm việc ngược nhau khi nghiêng đầu và đổi vai khi đổi bên. Có nhắc hai huyệt Kiên Tỉnh (GB-21) và Phong Trì (GB-20), kèm lưu ý về đỉnh phổi và hành tủy."
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "chapter": "Chương 03",
+      "title": "Bảy nguyên tắc tìm khâu hỏng",
+      "videos": [
+        {
+          "id": "03A",
+          "title": "Đưa tay ra sau lưng",
+          "duration": "02:56",
+          "video_src": "./assets/videos/chuong-03/Chuong03A.mp4",
+          "summary": "Lần lượt tìm khâu đang vướng khi tay chỉ tới ngang thắt lưng: từ quy động tác về thế cơ bản tới tiếp lực toàn thân. Có nhắc hai huyệt Trung Phủ (LU-1) và Vân Môn (LU-2)."
+        },
+        {
+          "id": "03B",
+          "title": "Ngửa cổ, cúi cổ",
+          "duration": "02:24",
+          "video_src": "./assets/videos/chuong-03/Chuong03B.mp4",
+          "summary": "Cơ trước cổ và sau cổ thay nhau kéo và hãm khi ngửa đầu, cúi đầu."
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "chapter": "Chương 04",
+      "title": "Tỏa châm, Động châm, Lưu châm",
+      "videos": [
+        {
+          "id": "04A",
+          "title": "Đứng một chân, vươn tay",
+          "duration": "02:42",
+          "video_src": "./assets/videos/chuong-04/Chuong04A.mp4",
+          "summary": "Ba cách châm của hệ Đạo Dẫn, giải thích qua động tác đứng một chân và vươn tay. Có nhắc hai huyệt Khúc Trì (LI-11) và Dương Lăng Tuyền (GB-34). Phim không hiện kim."
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "chapter": "Chương 05",
+      "title": "Kỹ thuật châm cứu định vị giải phẫu và tiêu chuẩn đắc khí",
+      "videos": [
+        {
+          "id": "05",
+          "title": "Kỹ thuật châm cứu định vị giải phẫu và tiêu chuẩn đắc khí",
+          "duration": "",
+          "video_src": "",
+          "summary": "Tiêu chuẩn giải phẫu xác định vị trí huyệt vị theo các mốc xương cố định và rãnh cơ sinh học. Phân tích hiện tượng Đắc Khí (De-Qi) dưới góc nhìn mô học: Sự xoắn vặn của các sợi Collagen quanh thân kim, giải phóng Adenosine giảm đau và điều biến tín hiệu dẫn truyền thần kinh trung ương.",
+          "micro_shots": [
+            {
+              "shot": "Shot 05a: Mốc định vị giải phẫu sống (Bony Landmarks)",
+              "desc": "Xác định các mốc định vị mỏm cùng vai, gai xương bả vai, rãnh gian củ và các gai đốt sống C7 - L5."
+            },
+            {
+              "shot": "Shot 05b: Tương tác mô học giữa thân kim và sợi Collagen",
+              "desc": "Thao tác vê kim (Twirling) làm các sợi collagen và nguyên bào sợi xoắn chặt quanh kim tạo lực cản cơ học 'kim bị kẹp chặt' (Needle Grasp)."
+            },
+            {
+              "shot": "Shot 05c: Cảm giác căng, tức, tê, nặng và dẫn truyền cảm thụ",
+              "desc": "Sợi thần kinh A-delta và C truyền tín hiệu về đồi thị và não bộ, kích thích giải phóng Endorphin nội sinh."
+            }
+          ],
+          "transcript": "Chương 5 mang đến góc nhìn khoa học thực nghiệm về khái niệm Đắc Khí trong châm cứu cổ truyền. Khi mũi kim tiến sâu qua các lớp biểu bì, trung bì và xuyên vào bao cân mạc, thao tác vê kim nhẹ nhàng tạo ra hiện tượng cơ học kỳ diệu: các sợi collagen dạng gel cuốn chặt lấy thân kim thép không gỉ. Sự kéo căng cơ học này truyền tín hiệu cơ - sinh học đến các tế bào lân cận, kích hoạt giải phóng lượng lớn Adenosine - một chất giảm đau tự nhiên cực mạnh, đồng thời điều hòa trương lực hệ thần kinh tự chủ."
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "chapter": "Chương 06",
+      "title": "Cảnh báo an toàn: đỉnh màng phổi, mạch máu và thần kinh sâu",
+      "videos": [
+        {
+          "id": "06",
+          "title": "Cảnh báo an toàn: đỉnh màng phổi, mạch máu và thần kinh sâu",
+          "duration": "",
+          "video_src": "",
+          "summary": "Mặt cắt giải phẫu an toàn tại các vùng huyệt vị nguy hiểm cao: Kiên Tỉnh (GB-21) với nguy cơ tràn khí màng phổi, Phong Trì (GB-20) với động mạch đốt sống và hành tủy, Khuyết Bồn (ST-12) với đám rối thần kinh cánh tay. Quy tắc góc châm nghiêng, giới hạn độ sâu tối đa và xử trí tai biến lâm sàng.",
+          "micro_shots": [
+            {
+              "shot": "Shot 06a: Mặt cắt 3D vùng Đỉnh màng phổi tại huyệt Kiên Tỉnh (GB-21)",
+              "desc": "Mô phỏng khoảng cách nguy hiểm từ đáy hố cơ Thang đến đỉnh màng phổi (Cupula pleurae) chỉ cách nhau 15 - 20mm."
+            },
+            {
+              "shot": "Shot 06b: Động mạch đốt sống và thân não tại huyệt Phong Trì (GB-20)",
+              "desc": "Hướng kim an toàn hướng về phía hốc mắt đối diện, tuyệt đối cấm châm hướng lên trên và vào trong tránh tổn thương hành tủy."
+            },
+            {
+              "shot": "Shot 06c: Hướng châm xiên an toàn và quy tắc ngón tay bảo vệ",
+              "desc": "Kỹ thuật nhấc nếp cơ trước khi châm, sử dụng ngón trỏ và ngón cái làm cữ độ sâu để triệt tiêu hoàn toàn rủi ro thủng tạng."
+            }
+          ],
+          "transcript": "An toàn của người bệnh là nguyên tắc tối thượng trong y học. Trong Chương 6, chúng ta xem xét kỹ lưỡng các vùng giải phẫu nguy hiểm mà người thầy thuốc cần phải nằm lòng. Điển hình tại huyệt Kiên Tỉnh, cơ Thang nằm ngay phía trên đỉnh màng phổi. Nếu châm thẳng góc quá sâu, mũi kim có thể chọc thủng màng phổi màng tạng gây tràn khí màng phổi cấp tính đe dọa tính mạng. Bằng cách châm xiên ra ngoài hoặc hướng ra sau với góc châm 45 độ, kết hợp thao tác véo nâng nếp cơ, chúng ta đảm bảo an toàn tuyệt đối 100% trong mọi tình huống thực hành."
+        }
+      ]
+    }
+  ]
+}

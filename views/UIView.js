@@ -1,0 +1,2237 @@
+/**
+ * UIView.js
+ * Quản lý toàn bộ giao diện DOM, bảng điều khiển 2 Chế độ và tương tác người dùng:
+ * - Chế độ 1: Động Học Cử Động (Chủ vận, Đối vận, Hiệp đồng, Ổn định)
+ * - Chế độ 2: Trị Liệu & Chuỗi Kinh Cân (Bệnh lý cơ đau, Chuỗi cơ cân, Huyệt vị 3D)
+ * - Điều khiển 2 hệ giải phẫu cốt lõi: Hệ Cơ & Hệ Thần Kinh
+ */
+export class UIView {
+  constructor(movementVM, sceneVM, appVM) {
+    this.movementVM = movementVM;
+    this.sceneVM = sceneVM;
+    this.appVM = appVM;
+
+    this.currentVideo = null;
+    this.transcripts = {};
+
+    this._cacheElements();
+    this._bindToViewModels();
+    this._setupEventListeners();
+    this._initLectures();
+    this._switchMode('kinematics');
+    this._initPortraitLayout();
+  }
+
+  _cacheElements() {
+    this.els = {
+      // Menu Điều Hướng Cấp Cao (Mục 1: 3D & Mục 2: Video)
+      brandLogo: document.getElementById('brand-logo'),
+      navBtn3D: document.getElementById('nav-btn-3d'),
+      navBtnVideo: document.getElementById('nav-btn-video'),
+      section3DModel: document.getElementById('section-3d-model'),
+      sectionVideoLectures: document.getElementById('section-video-lectures'),
+
+      // Mode Dropdown Selector & Chuyển Tab 3 Chế độ (trong Mục 1: Mô hình 3D)
+      modeDropdownWrapper: document.getElementById('mode-dropdown-wrapper'),
+      modeDropdownTrigger: document.getElementById('mode-dropdown-trigger'),
+      modeDropdownLabel: document.getElementById('mode-dropdown-label'),
+      modeDropdownMenu: document.getElementById('mode-dropdown-menu'),
+      tabModeKinematics: document.getElementById('tab-mode-kinematics'),
+      tabModeAcupoints: document.getElementById('tab-mode-acupoints'),
+      tabModeTherapy: document.getElementById('tab-mode-therapy'),
+      tabModeMovement: document.getElementById('tab-mode-kinematics'), // fallback
+      tabModeAcupuncture: document.getElementById('tab-mode-therapy'), // fallback
+      mode1Container: document.getElementById('mode-1-container'),
+      mode2Container: document.getElementById('mode-2-container'),
+      mode3Container: document.getElementById('mode-3-container'),
+
+      // Floating Viewport Legend Card (Chế độ 1)
+      viewportLegendCard: document.getElementById('viewport-legend-card'),
+      viewportLegendItems: document.querySelectorAll('#viewport-legend-card .viewport-legend-item'),
+
+      // Floating Viewport Legend Card (Chế độ 2: Bản đồ huyệt đạo)
+      viewportLegendAcupoints: document.getElementById('viewport-legend-acupoints'),
+
+      // Floating Viewport Legend Card (Chế độ 3: Trị liệu chuỗi kinh cân)
+      viewportLegendTherapy: document.getElementById('viewport-legend-therapy'),
+      viewportLegendTherapyItems: document.querySelectorAll('.legend-item-therapy'),
+
+      // Chế độ 1: Cử động mẫu
+      movementSelect: document.getElementById('movement-select'),
+      searchInput: document.getElementById('search-input'),
+      movementInfo: document.getElementById('movement-info'),
+      movementDesc: document.getElementById('movement-desc'),
+      movementPlane: document.getElementById('movement-plane'),
+      movementRom: document.getElementById('movement-rom'),
+      movementPhases: document.getElementById('movement-phases'),
+      movementPlayer: document.getElementById('movement-player'),
+      movementPlayBtn: document.getElementById('movement-play-btn'),
+      movementProgress: document.getElementById('movement-progress'),
+      stageTitle: document.getElementById('stage-title'),
+      playerPhase: document.getElementById('player-phase'),
+      phaseTrack: document.getElementById('phase-track'),
+      movementBrowser: document.getElementById('movement-browser'),
+      movementList: document.getElementById('movement-list'),
+      btnChangeMovement: document.getElementById('btn-change-movement'),
+      portraitToggleLabel: document.getElementById('portrait-toggle-label'),
+      movementViews: document.getElementById('movement-views'),
+      currentFilterBadge: document.getElementById('current-filter-badge'),
+      movementSearchBox: document.getElementById('movement-search-box'),
+      btnClearSearch: document.getElementById('btn-clear-search'),
+      searchResultsDropdown: document.getElementById('search-results-dropdown'),
+      searchResultsCount: document.getElementById('search-results-count'),
+      searchResultsList: document.getElementById('search-results-list'),
+      muscleList: document.getElementById('muscle-list'),
+
+      // Chế độ 2: Bản đồ 80 Huyệt Đạo Toàn Thân
+      searchAcupointInput: document.getElementById('search-acupoint-input'),
+      regionPills: document.querySelectorAll('.region-pill'),
+      lblActiveAcupointCount: document.getElementById('lbl-active-acupoint-count'),
+      acupointMapList: document.getElementById('acupoint-map-list'),
+      mapAcupointDetailCard: document.getElementById('map-acupoint-detail-card'),
+      mapDetailCode: document.getElementById('map-detail-code'),
+      mapDetailName: document.getElementById('map-detail-name'),
+      mapDetailHan: document.getElementById('map-detail-han'),
+      mapDetailMeridian: document.getElementById('map-detail-meridian'),
+      mapDetailLocation: document.getElementById('map-detail-location'),
+      mapDetailDepth: document.getElementById('map-detail-depth'),
+      mapDetailDeqi: document.getElementById('map-detail-deqi'),
+      mapDetailIndications: document.getElementById('map-detail-indications'),
+      mapDetailSafety: document.getElementById('map-detail-safety'),
+      btnCloseMapDetail: document.getElementById('btn-close-map-detail'),
+      btnShowAllAcupointsM2: document.getElementById('btn-show-all-acupoints-m2'),
+
+      // Chế độ 3: Bệnh lý cơ đau & Chuỗi kinh cân trị liệu
+      chainSelect: document.getElementById('chain-select'),
+      chainInfo: document.getElementById('chain-info'),
+      chainMyofascial: document.getElementById('chain-myofascial'),
+      chainMeridian: document.getElementById('chain-meridian'),
+      chainBiomechanics: document.getElementById('chain-biomechanics'),
+      chainProtocol: document.getElementById('chain-protocol'),
+      chainAcupointSection: document.getElementById('chain-acupoint-section'),
+      chainAcupointsList: document.getElementById('chain-acupoints-list'),
+      acupointDetailCard: document.getElementById('acupoint-detail-card'),
+      btnCloseChainAcupoint: document.getElementById('btn-close-chain-acupoint'),
+      btnShowAllAcupointsM3: document.getElementById('btn-show-all-acupoints-m3'),
+      acupointDetailTitle: document.getElementById('acupoint-detail-title'),
+      acupointDetailLoc: document.getElementById('acupoint-detail-loc'),
+      acupointDetailDepth: document.getElementById('acupoint-detail-depth'),
+      acupointDetailDeqi: document.getElementById('acupoint-detail-deqi'),
+      acupointDetailSafety: document.getElementById('acupoint-detail-safety'),
+
+      // Thẻ chi tiết cơ (khi click vào cơ trên 3D hoặc trong danh sách)
+      muscleDetailCard: document.getElementById('muscle-detail-card'),
+      detailMuscleName: document.getElementById('detail-muscle-name'),
+      detailMuscleLatin: document.getElementById('detail-muscle-latin'),
+      detailOrigin: document.getElementById('detail-origin'),
+      detailInsertion: document.getElementById('detail-insertion'),
+      detailAction: document.getElementById('detail-action'),
+      detailInnervation: document.getElementById('detail-innervation'),
+      detailBlood: document.getElementById('detail-blood'),
+      detailAcupoints: document.getElementById('detail-acupoints'),
+      btnCloseDetail: document.getElementById('btn-close-detail'),
+
+      // Toggle & Sliders 2 hệ cốt lõi
+      cardControlMuscle: document.getElementById('card-control-muscle'),
+      toggleMuscles: document.getElementById('toggle-muscles'),
+      sliderMuscleOpacity: document.getElementById('slider-muscle-opacity'),
+      valMuscleOpacity: document.getElementById('val-muscle-opacity'),
+
+      cardControlNervous: document.getElementById('card-control-nervous'),
+      toggleNervous: document.getElementById('toggle-nervous'),
+      sliderNervousOpacity: document.getElementById('slider-nervous-opacity'),
+      valNervousOpacity: document.getElementById('val-nervous-opacity'),
+
+      loadingOverlay: document.getElementById('loading-overlay'),
+      threeContainer: document.getElementById('three-container'),
+
+      // Mobile Portrait Toggle & 1/3 Bottom Popup
+      portraitPanelToggleBtn: document.getElementById('portrait-panel-toggle'),
+      portraitPopup: document.getElementById('portrait-detail-popup'),
+      portraitPopupBadge: document.getElementById('portrait-popup-badge'),
+      portraitPopupTitle: document.getElementById('portrait-popup-title'),
+      portraitPopupSub: document.getElementById('portrait-popup-sub'),
+      portraitPopupContent: document.getElementById('portrait-popup-content'),
+      portraitPopupClose: document.getElementById('portrait-popup-close'),
+
+      // Mục 3: Trợ giúp & Cẩm nang điều hướng
+      navBtnHelp: document.getElementById('nav-btn-help'),
+      sectionHelp: document.getElementById('section-help'),
+      btnHelpGo3D: document.getElementById('btn-help-go-3d'),
+      btnHelpGoVideo: document.getElementById('btn-help-go-video'),
+
+      // Mục 2: Video Player & Danh Sách Bài Giảng Theo Chương
+      videoActiveBadge: document.getElementById('video-active-badge'),
+      videoActiveTitle: document.getElementById('video-active-title'),
+      videoActiveDuration: document.getElementById('video-active-duration'),
+      videoDurationRow: document.getElementById('video-duration-row'),
+      videoScreenContainer: document.getElementById('video-screen-container'),
+      videoPlaceholderScreen: document.getElementById('video-placeholder-screen'),
+      placeholderHeading: document.getElementById('placeholder-heading'),
+      vtabSummaryText: document.getElementById('vtab-summary-text'),
+      vtabShotsList: document.getElementById('vtab-shots-list'),
+      vtabBtnShots: document.getElementById('vtab-btn-shots'),
+      playlistItemsList: document.getElementById('playlist-items-list'),
+      playlistSearchInput: document.getElementById('playlist-search-input'),
+
+      // Trình phát, chuyển video và lời giảng chạy theo video
+      html5VideoPlayer: document.getElementById('html5-video-player'),
+      videoLayout: document.getElementById('section-video-lectures'),
+      btnToggleChapters: document.getElementById('btn-toggle-chapters'),
+      liveTranscript: document.getElementById('live-transcript'),
+      liveTranscriptList: document.getElementById('live-transcript-list'),
+      liveFollowLabel: document.getElementById('live-follow-label'),
+      chkRtAutoScroll: document.getElementById('chk-rt-autoscroll')
+    };
+  }
+
+  _bindToViewModels() {
+    // Chế độ 1: Cử động
+    if (this.movementVM) {
+      this.movementVM.on('selectedMovement', m => this._renderMovementInfo(m));
+      this.movementVM.on('activeMuscles', muscles => this._renderMuscleList(muscles));
+      this.movementVM.on('selectedMuscleDetail', detail => this._renderMuscleDetail(detail));
+      this.movementVM.on('filterRole', role => this._updateFilterButtons(role));
+      this.movementVM.on('movementProgress', t => this._syncMovementProgress(t));
+    }
+
+    // Chế độ 2: Bản đồ 80 Huyệt Đạo Toàn Thân
+    if (this.appVM && this.appVM.acupointMapVM) {
+      this.appVM.acupointMapVM.on('activeAcupoints', points => this._renderAcupointMapList(points));
+      this.appVM.acupointMapVM.on('selectedAcupoint', pt => this._renderMapAcupointDetail(pt));
+      this.appVM.acupointMapVM.on('selectedRegion', region => this._updateRegionPills(region));
+    }
+
+    // Chế độ 3: Châm cứu & Chuỗi cơ cân trị liệu
+    if (this.appVM && this.appVM.acupunctureVM) {
+      this.appVM.acupunctureVM.on('selectedChain', chain => this._renderChainInfo(chain));
+      this.appVM.acupunctureVM.on('selectedAcupoint', pt => this._renderAcupointDetail(pt));
+      this.appVM.acupunctureVM.on('selectedRoleFilter', role => {
+        if (this.els.viewportLegendTherapyItems) {
+          this.els.viewportLegendTherapyItems.forEach(item => {
+            if (role !== 'all' && item.dataset.therapyRole === role) {
+              item.classList.add('active');
+            } else {
+              item.classList.remove('active');
+            }
+          });
+        }
+      });
+    }
+
+    // Ứng dụng chung
+    if (this.appVM) {
+      this.appVM.on('isLoading', loading => this._toggleLoading(loading));
+      this.appVM.on('error', err => this._showError(err));
+      this.appVM.on('dataLoaded', () => {
+        this._populateMovementDropdown();
+        this._populateChainDropdown();
+        if (this.appVM.acupointMapVM) {
+          this._renderAcupointMapList(this.appVM.acupointMapVM.state.activeAcupoints);
+        }
+      });
+
+      if (this.appVM.state.dataLoaded) {
+        this._populateMovementDropdown();
+        this._populateChainDropdown();
+        if (this.appVM.acupointMapVM) {
+          this._renderAcupointMapList(this.appVM.acupointMapVM.state.activeAcupoints);
+        }
+      }
+    }
+  }
+
+  _setupEventListeners() {
+    // Menu Điều Hướng Cấp Cao (Mục 1: Mô Hình 3D vs Mục 2: Video Thuyết Minh Bài Giảng)
+    if (this.els.brandLogo) {
+      this.els.brandLogo.addEventListener('click', (e) => {
+        e.preventDefault();
+        this.switchTopSection('section-3d-model');
+      });
+    }
+    if (this.els.navBtn3D) {
+      this.els.navBtn3D.addEventListener('click', () => this.switchTopSection('section-3d-model'));
+    }
+    if (this.els.navBtnVideo) {
+      this.els.navBtnVideo.addEventListener('click', () => this.switchTopSection('section-video-lectures'));
+    }
+    if (this.els.navBtnHelp) {
+      this.els.navBtnHelp.addEventListener('click', () => this.switchTopSection('section-help'));
+    }
+    if (this.els.btnHelpGo3D) {
+      this.els.btnHelpGo3D.addEventListener('click', () => this.switchTopSection('section-3d-model'));
+    }
+    if (this.els.btnHelpGoVideo) {
+      this.els.btnHelpGoVideo.addEventListener('click', () => this.switchTopSection('section-video-lectures'));
+    }
+
+    // Thanh Dropdown chọn 3 chế độ (trên cùng cột thông tin bên phải)
+    if (this.els.modeDropdownTrigger && this.els.modeDropdownWrapper) {
+      this.els.modeDropdownTrigger.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = this.els.modeDropdownWrapper.classList.toggle('drop-open');
+        this.els.modeDropdownTrigger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      });
+
+      document.addEventListener('click', (e) => {
+        if (this.els.modeDropdownWrapper && !this.els.modeDropdownWrapper.contains(e.target)) {
+          this.els.modeDropdownWrapper.classList.remove('drop-open');
+          if (this.els.modeDropdownTrigger) {
+            this.els.modeDropdownTrigger.setAttribute('aria-expanded', 'false');
+          }
+        }
+      });
+    }
+
+    const closeModeDropdown = () => {
+      if (this.els.modeDropdownWrapper) {
+        this.els.modeDropdownWrapper.classList.remove('drop-open');
+      }
+      if (this.els.modeDropdownTrigger) {
+        this.els.modeDropdownTrigger.setAttribute('aria-expanded', 'false');
+      }
+    };
+
+    // Chuyển Tab 3 Chế độ (trong Mục 1: Mô hình 3D)
+    if (this.els.tabModeKinematics) {
+      this.els.tabModeKinematics.addEventListener('click', () => {
+        this.switchTopSection('section-3d-model');
+        this._switchMode('kinematics');
+        closeModeDropdown();
+      });
+    }
+    if (this.els.tabModeAcupoints) {
+      this.els.tabModeAcupoints.addEventListener('click', () => {
+        this.switchTopSection('section-3d-model');
+        this._switchMode('acupoints');
+        closeModeDropdown();
+      });
+    }
+    if (this.els.tabModeTherapy) {
+      this.els.tabModeTherapy.addEventListener('click', () => {
+        this.switchTopSection('section-3d-model');
+        this._switchMode('therapy');
+        closeModeDropdown();
+      });
+    }
+    if (this.els.tabModeMovement && this.els.tabModeMovement !== this.els.tabModeKinematics) {
+      this.els.tabModeMovement.addEventListener('click', () => {
+        this._switchMode('kinematics');
+        closeModeDropdown();
+      });
+    }
+    if (this.els.tabModeAcupuncture && this.els.tabModeAcupuncture !== this.els.tabModeTherapy) {
+      this.els.tabModeAcupuncture.addEventListener('click', () => {
+        this._switchMode('therapy');
+        closeModeDropdown();
+      });
+    }
+
+    // Floating Viewport Legend Card (Chế độ 1: Bấm để lọc vai trò, bấm lại để chọn tất cả)
+    if (this.els.viewportLegendItems) {
+      this.els.viewportLegendItems.forEach(item => {
+        item.addEventListener('click', () => {
+          const role = item.dataset.role;
+          if (this.movementVM) this.movementVM.toggleFilterRole(role);
+        });
+      });
+    }
+
+    // Floating Viewport Legend Card (Chế độ 3: Bấm để lọc vai trò trị liệu)
+    if (this.els.viewportLegendTherapyItems) {
+      this.els.viewportLegendTherapyItems.forEach(item => {
+        item.addEventListener('click', () => {
+          const role = item.dataset.therapyRole;
+          if (this.appVM && this.appVM.acupunctureVM) {
+            this.appVM.acupunctureVM.toggleFilterRole(role);
+          }
+        });
+      });
+    }
+
+    // Danh sách cử động (Chế độ 1): chọn xong thì chuyển sang phần thông tin
+    this.els.movementList?.addEventListener('click', (e) => {
+      const id = e.target.closest('[data-movement]')?.dataset.movement;
+      if (id) this._openMovement(id);
+    });
+    this.els.btnChangeMovement?.addEventListener('click', () => this._showMovementBrowser(true));
+    this.els.phaseTrack?.addEventListener('click', (e) => {
+      const from = e.target.closest('[data-from]')?.dataset.from;
+      if (from === undefined) return;
+      this._stopMovementPlayback();
+      this.movementVM?.setProgress(Number(from) + 0.001); // Nhích qua ranh giới để chắc chắn vào pha mới
+    });
+
+    // Dropdown chọn cử động (Chế độ 1)
+    this.els.movementViews?.addEventListener('click', (e) => {
+      const view = e.target.closest('[data-view]')?.dataset.view;
+      if (view) this.sceneVM?.setCameraView(view);
+    });
+    this.els.movementPlayBtn?.addEventListener('click', () => this._toggleMovementPlayback());
+    this.els.movementProgress?.addEventListener('input', (e) => {
+      this._stopMovementPlayback();
+      this.movementVM?.setProgress(e.target.value / 100);
+    });
+
+    if (this.els.movementSelect) {
+      this.els.movementSelect.addEventListener('change', (e) => {
+        if (this.movementVM) this.movementVM.selectMovement(e.target.value);
+      });
+    }
+
+    // Thanh tìm kiếm mở rộng (Expandable Search) & Lọc Realtime cử động
+    this._setupRealtimeMovementSearch();
+
+    // Bấm vào Tag hiển thị vai trò để đặt lại bộ lọc về "Tất cả"
+    if (this.els.currentFilterBadge) {
+      this.els.currentFilterBadge.addEventListener('click', () => {
+        if (this.movementVM) {
+          this.movementVM.filterByRole('all');
+        }
+      });
+    }
+
+    // Chế độ 2: Tìm kiếm huyệt vị
+    if (this.els.searchAcupointInput) {
+      this.els.searchAcupointInput.addEventListener('input', (e) => {
+        if (this.appVM?.acupointMapVM) {
+          this.appVM.acupointMapVM.search(e.target.value);
+        }
+      });
+    }
+
+    // Chế độ 2: Lọc phân vùng huyệt vị (Region Pills)
+    if (this.els.regionPills) {
+      this.els.regionPills.forEach(pill => {
+        pill.addEventListener('click', () => {
+          const region = pill.dataset.region;
+          if (this.appVM?.acupointMapVM) {
+            this.appVM.acupointMapVM.filterByRegion(region);
+          }
+        });
+      });
+    }
+
+    // Chế độ 2: Đóng bảng chi tiết huyệt & Hiện lại tất cả huyệt
+    const closeMapDetail = () => {
+      if (this.els.mapAcupointDetailCard) this.els.mapAcupointDetailCard.style.display = 'none';
+      if (this.appVM?.acupointMapVM) this.appVM.acupointMapVM.selectAcupoint(null);
+      if (this.sceneVM) this.sceneVM.focusAcupoint(null);
+    };
+
+    if (this.els.btnCloseMapDetail) {
+      this.els.btnCloseMapDetail.addEventListener('click', closeMapDetail);
+    }
+    if (this.els.btnShowAllAcupointsM2) {
+      this.els.btnShowAllAcupointsM2.addEventListener('click', closeMapDetail);
+    }
+
+    // Chế độ 3: Đóng bảng chi tiết huyệt chuỗi & Hiện lại tất cả huyệt
+    const closeChainAcupoint = () => {
+      if (this.els.acupointDetailCard) this.els.acupointDetailCard.style.display = 'none';
+      if (this.appVM?.acupunctureVM) this.appVM.acupunctureVM.selectAcupoint(null);
+      if (this.sceneVM) this.sceneVM.focusAcupoint(null);
+    };
+
+    if (this.els.btnCloseChainAcupoint) {
+      this.els.btnCloseChainAcupoint.addEventListener('click', closeChainAcupoint);
+    }
+    if (this.els.btnShowAllAcupointsM3) {
+      this.els.btnShowAllAcupointsM3.addEventListener('click', closeChainAcupoint);
+    }
+
+    // Dropdown chọn Hội chứng đau cơ (Chế độ 3)
+    if (this.els.chainSelect) {
+      this.els.chainSelect.addEventListener('change', (e) => {
+        if (this.appVM.acupunctureVM) {
+          this.appVM.acupunctureVM.selectChain(e.target.value);
+        }
+      });
+    }
+
+    // Toggle & Slider Hệ Cơ
+    if (this.els.toggleMuscles) {
+      this.els.toggleMuscles.addEventListener('change', (e) => {
+        if (this.sceneVM) this.sceneVM.setShowMuscleLayer(e.target.checked);
+      });
+    }
+
+    if (this.els.sliderMuscleOpacity) {
+      const handleMuscleOpacity = (e) => {
+        const val = parseFloat(e.target.value);
+        if (this.els.valMuscleOpacity) this.els.valMuscleOpacity.textContent = `${Math.round(val)}%`;
+        this.els.sliderMuscleOpacity.style.setProperty('--progress', `${val}%`);
+        if (this.sceneVM) this.sceneVM.setMuscleOpacity(val / 100);
+      };
+      this.els.sliderMuscleOpacity.style.setProperty('--progress', `${this.els.sliderMuscleOpacity.value}%`);
+      this.els.sliderMuscleOpacity.addEventListener('input', handleMuscleOpacity);
+      this.els.sliderMuscleOpacity.addEventListener('change', handleMuscleOpacity);
+    }
+
+    // Toggle & Slider Hệ Thần Kinh
+    if (this.els.toggleNervous) {
+      this.els.toggleNervous.addEventListener('change', (e) => {
+        const checked = e.target.checked;
+        if (this.sceneVM) this.sceneVM.setShowNervousLayer(checked);
+      });
+    }
+
+    if (this.els.sliderNervousOpacity) {
+      const handleNervousOpacity = (e) => {
+        const val = parseFloat(e.target.value);
+        if (this.els.valNervousOpacity) this.els.valNervousOpacity.textContent = `${Math.round(val)}%`;
+        this.els.sliderNervousOpacity.style.setProperty('--progress', `${val}%`);
+        if (this.sceneVM) this.sceneVM.setNervousOpacity(val / 100);
+      };
+      this.els.sliderNervousOpacity.style.setProperty('--progress', `${this.els.sliderNervousOpacity.value}%`);
+      this.els.sliderNervousOpacity.addEventListener('input', handleNervousOpacity);
+      this.els.sliderNervousOpacity.addEventListener('change', handleNervousOpacity);
+    }
+
+    // Đặt lại góc nhìn đã được tinh giản theo yêu cầu
+
+    // Chế độ sáng chuẩn duy nhất (Dark theme đã được lược bỏ theo yêu cầu)
+
+    // Đóng bảng chi tiết cơ
+    if (this.els.btnCloseDetail) {
+      this.els.btnCloseDetail.addEventListener('click', () => {
+        if (this.els.muscleDetailCard) this.els.muscleDetailCard.style.display = 'none';
+        if (this.sceneVM) this.sceneVM.clearIsolation();
+      });
+    }
+
+    // === MỤC 2: VIDEO THUYẾT MINH BÀI GIẢNG LISTENERS ===
+    // Chuyển Tab trong khung Video (Tóm tắt / Micro-Shots / Transcript)
+    document.querySelectorAll('.vtab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.vtab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.vtab-content').forEach(c => c.style.display = 'none');
+        btn.classList.add('active');
+        const targetId = btn.getAttribute('data-vtab');
+        const targetEl = document.getElementById(targetId);
+        if (targetEl) targetEl.style.display = 'block';
+      });
+    });
+
+    // Tìm kiếm trong Playlist bài giảng theo chương
+    if (this.els.playlistSearchInput) {
+      this.els.playlistSearchInput.addEventListener('input', () => this._renderPlaylist());
+    }
+
+    // Ẩn danh sách chương để khung phát rộng hơn, lần sau mở lại vẫn giữ lựa chọn
+    this.els.btnToggleChapters?.addEventListener('click', () => {
+      this._showChapters(this.els.videoLayout.classList.contains('is-wide'));
+    });
+    try {
+      if (localStorage.getItem('an-danh-sach-chuong') === '1') this._showChapters(false);
+    } catch { /* trình duyệt chặn lưu trữ thì luôn hiện danh sách */ }
+    const player = this.els.html5VideoPlayer;
+    if (player) {
+      // Khi đang phát thì cập nhật theo từng khung hình để chữ sáng đúng lúc đọc
+      const follow = () => {
+        this._syncTranscript();
+        if (!player.paused && !player.ended) requestAnimationFrame(follow);
+      };
+      player.addEventListener('play', follow);
+      player.addEventListener('seeked', () => this._syncTranscript());
+      player.addEventListener('timeupdate', () => this._syncTranscript());
+    }
+  }
+
+  _switchMode(rawMode) {
+    if (!this.appVM) return;
+    let mode = rawMode;
+    if (mode === 'movement') mode = 'kinematics';
+    if (mode === 'acupuncture') mode = 'therapy';
+
+    this.appVM.setMode(mode);
+    document.body.dataset.activeMode = mode;
+    if (this._hidePortraitPopup) this._hidePortraitPopup();
+    this._updateStageTitle();
+    const panelBody = document.querySelector('.info-column-body');
+    if (panelBody) panelBody.scrollTop = 0;
+    if (this.els.portraitToggleLabel) {
+      this.els.portraitToggleLabel.textContent = {
+        kinematics: 'Chọn cử động, xem nhóm cơ',
+        acupoints: 'Tra cứu 90 huyệt đạo',
+        therapy: 'Chọn hội chứng, xem huyệt'
+      }[mode];
+    }
+    // Trình phát chỉ thuộc chế độ cử động; đổi chế độ thì đưa mô hình về giữa khung
+    const isMoving = mode === 'kinematics' && Boolean(this.movementVM?.state.selectedMovement?.keyframes);
+    if (mode !== 'kinematics') this._stopMovementPlayback();
+    if (this.els.movementPlayer) this.els.movementPlayer.style.display = isMoving ? 'flex' : 'none';
+    if (this.els.movementViews) this.els.movementViews.style.display = isMoving ? 'flex' : 'none';
+    this.sceneVM?.setCameraView(isMoving ? 'front' : 'home');
+
+    // Bỏ active tất cả các tab
+    if (this.els.tabModeKinematics) this.els.tabModeKinematics.classList.remove('active');
+    if (this.els.tabModeAcupoints) this.els.tabModeAcupoints.classList.remove('active');
+    if (this.els.tabModeTherapy) this.els.tabModeTherapy.classList.remove('active');
+
+    // Ẩn tất cả các container
+    if (this.els.mode1Container) this.els.mode1Container.style.display = 'none';
+    if (this.els.mode2Container) this.els.mode2Container.style.display = 'none';
+    if (this.els.mode3Container) this.els.mode3Container.style.display = 'none';
+
+    // Ẩn các bảng chi tiết
+    if (this.els.muscleDetailCard) this.els.muscleDetailCard.style.display = 'none';
+    if (this.els.acupointDetailCard) this.els.acupointDetailCard.style.display = 'none';
+    if (this.els.mapAcupointDetailCard) this.els.mapAcupointDetailCard.style.display = 'none';
+
+    if (mode === 'kinematics') {
+      if (this.els.tabModeKinematics) this.els.tabModeKinematics.classList.add('active');
+      if (this.els.modeDropdownLabel) this.els.modeDropdownLabel.textContent = 'Động học cử động';
+      if (this.els.mode1Container) this.els.mode1Container.style.display = 'flex';
+
+      // Hiện floating legend card Chế độ 1, ẩn Chế độ 2 & 3
+      if (this.els.viewportLegendCard) this.els.viewportLegendCard.style.display = 'flex';
+      if (this.els.viewportLegendAcupoints) this.els.viewportLegendAcupoints.style.display = 'none';
+      if (this.els.viewportLegendTherapy) this.els.viewportLegendTherapy.style.display = 'none';
+
+      // Ẩn điều khiển Hệ Thần Kinh ở Chế độ 1 theo yêu cầu người dùng
+      if (this.els.cardControlNervous) this.els.cardControlNervous.style.display = 'none';
+      if (this.els.toggleNervous) this.els.toggleNervous.checked = false;
+      if (this.els.toggleMuscles) this.els.toggleMuscles.checked = true;
+
+      // Phục hồi hệ cơ 100%
+      if (this.els.sliderMuscleOpacity) {
+        this.els.sliderMuscleOpacity.value = 100;
+        this.els.sliderMuscleOpacity.style.setProperty('--progress', '100%');
+      }
+      if (this.els.valMuscleOpacity) this.els.valMuscleOpacity.textContent = '100%';
+
+      if (this.sceneVM) {
+        this.sceneVM.setShowNervousLayer(false);
+        this.sceneVM.setShowMuscleLayer(true);
+        this.sceneVM.setMuscleOpacity(1.0);
+      }
+
+    } else if (mode === 'acupoints') {
+      if (this.els.tabModeAcupoints) this.els.tabModeAcupoints.classList.add('active');
+      if (this.els.modeDropdownLabel) this.els.modeDropdownLabel.textContent = 'Bản đồ huyệt đạo 3D';
+      if (this.els.mode2Container) this.els.mode2Container.style.display = 'flex';
+
+      // Hiện floating legend card Chế độ 2, ẩn Chế độ 1 & 3
+      if (this.els.viewportLegendCard) this.els.viewportLegendCard.style.display = 'none';
+      if (this.els.viewportLegendAcupoints) this.els.viewportLegendAcupoints.style.display = 'flex';
+      if (this.els.viewportLegendTherapy) this.els.viewportLegendTherapy.style.display = 'none';
+
+      // Hiện điều khiển Hệ Thần Kinh và kích hoạt hiển thị Hệ Thần Kinh + Hệ Cơ
+      if (this.els.cardControlNervous) this.els.cardControlNervous.style.display = 'flex';
+      if (this.els.toggleNervous) this.els.toggleNervous.checked = true;
+      if (this.els.toggleMuscles) this.els.toggleMuscles.checked = true;
+
+      // Mặc định Hệ Cơ chỉ có opaque = 10% khởi điểm, Hệ Thần Kinh 90%
+      if (this.els.sliderMuscleOpacity) {
+        this.els.sliderMuscleOpacity.value = 10;
+        this.els.sliderMuscleOpacity.style.setProperty('--progress', '10%');
+      }
+      if (this.els.valMuscleOpacity) this.els.valMuscleOpacity.textContent = '10%';
+      if (this.els.sliderNervousOpacity) {
+        this.els.sliderNervousOpacity.value = 90;
+        this.els.sliderNervousOpacity.style.setProperty('--progress', '90%');
+      }
+      if (this.els.valNervousOpacity) this.els.valNervousOpacity.textContent = '90%';
+
+      if (this.sceneVM) {
+        this.sceneVM.setShowMuscleLayer(true);
+        this.sceneVM.setShowNervousLayer(true);
+        this.sceneVM.setMuscleOpacity(0.10);
+        this.sceneVM.setNervousOpacity(0.90);
+      }
+
+      // Render danh sách 80 huyệt
+      if (this.appVM.acupointMapVM) {
+        this._renderAcupointMapList(this.appVM.acupointMapVM.state.activeAcupoints);
+      }
+
+    } else if (mode === 'therapy') {
+      if (this.els.tabModeTherapy) this.els.tabModeTherapy.classList.add('active');
+      if (this.els.modeDropdownLabel) this.els.modeDropdownLabel.textContent = 'Châm cứu trị liệu';
+      if (this.els.mode3Container) this.els.mode3Container.style.display = 'flex';
+
+      // Ẩn legend Chế độ 1 & 2, HIỆN floating legend card cho Chế độ 3
+      if (this.els.viewportLegendCard) this.els.viewportLegendCard.style.display = 'none';
+      if (this.els.viewportLegendAcupoints) this.els.viewportLegendAcupoints.style.display = 'none';
+      if (this.els.viewportLegendTherapy) this.els.viewportLegendTherapy.style.display = 'flex';
+
+      // Hiện điều khiển Hệ Thần Kinh nhưng mặc định tắt
+      if (this.els.cardControlNervous) this.els.cardControlNervous.style.display = 'flex';
+      if (this.els.toggleNervous) this.els.toggleNervous.checked = false;
+      if (this.els.toggleMuscles) this.els.toggleMuscles.checked = true;
+
+      // Phục hồi hệ cơ 100%
+      if (this.els.sliderMuscleOpacity) {
+        this.els.sliderMuscleOpacity.value = 100;
+        this.els.sliderMuscleOpacity.style.setProperty('--progress', '100%');
+      }
+      if (this.els.valMuscleOpacity) this.els.valMuscleOpacity.textContent = '100%';
+
+      if (this.sceneVM) {
+        this.sceneVM.setShowNervousLayer(false);
+        this.sceneVM.setShowMuscleLayer(true);
+        this.sceneVM.setMuscleOpacity(1.0);
+      }
+
+      // Tự động chọn chuỗi đầu tiên nếu chưa chọn
+      if (this.appVM.acupunctureVM && !this.appVM.acupunctureVM.state.selectedChainId) {
+        const chains = this.appVM.getChains();
+        if (chains && chains.length > 0) {
+          const firstId = chains[0].id;
+          if (this.els.chainSelect) this.els.chainSelect.value = firstId;
+          this.appVM.acupunctureVM.selectChain(firstId);
+        }
+      }
+    }
+  }
+
+  // ============================================================
+  // TIÊU ĐỀ KHUNG 3D & DANH SÁCH CỬ ĐỘNG
+  // ============================================================
+  /** Bỏ phần tiếng Anh trong ngoặc ở cuối tên */
+  _shortName(name) {
+    return (name || '').replace(/\s*\([^()]*\)\s*$/, '');
+  }
+
+  _updateStageTitle() {
+    if (!this.els.stageTitle) return;
+    const mode = this.appVM?.state.activeMode;
+    const titles = {
+      acupoints: '90 huyệt đạo toàn thân',
+      therapy: this._shortName(this.appVM?.acupunctureVM?.state.selectedChain?.name_vi) || 'Chọn một hội chứng'
+    };
+    this.els.stageTitle.textContent = titles[mode]
+      || this._shortName(this.movementVM?.state.selectedMovement?.name_vi) || 'Chọn một cử động';
+  }
+
+  _showMovementBrowser(isOpen) {
+    if (this.els.movementBrowser) this.els.movementBrowser.style.display = isOpen ? 'block' : 'none';
+    if (this.els.movementInfo) this.els.movementInfo.style.display = isOpen ? 'none' : 'block';
+    const card = document.getElementById('muscles-card');
+    if (card) card.style.display = isOpen ? 'none' : 'block';
+    const body = document.querySelector('.info-column-body');
+    if (body) body.scrollTop = 0;
+    if (isOpen) this._markCurrentMovement();
+  }
+
+  _openMovement(id) {
+    if (id !== this.movementVM?.state.selectedMovementId) this.movementVM?.selectMovement(id);
+    this._showMovementBrowser(false);
+    if (document.body.classList.contains('layout-portrait')) this._setPortraitView('canvas');
+  }
+
+  _markCurrentMovement() {
+    const current = this.movementVM?.state.selectedMovementId;
+    this.els.movementList?.querySelectorAll('[data-movement]').forEach(btn => {
+      btn.setAttribute('aria-current', btn.dataset.movement === current ? 'true' : 'false');
+    });
+  }
+
+  /** Dựng danh sách từ các nhóm của dropdown để hai nơi luôn cùng dữ liệu */
+  _renderMovementList() {
+    if (!this.els.movementList) return;
+    this.els.movementList.innerHTML = '';
+    this.els.movementSelect.querySelectorAll('optgroup').forEach(group => {
+      const title = document.createElement('h3');
+      title.textContent = group.label;
+      this.els.movementList.appendChild(title);
+      group.querySelectorAll('option').forEach(opt => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.movement = opt.value;
+        btn.textContent = this._shortName(this.appVM.getMovements().find(m => m.id === opt.value)?.name_vi);
+        this.els.movementList.appendChild(btn);
+      });
+    });
+    this._markCurrentMovement();
+  }
+
+  // ============================================================
+  // ĐỔ DỮ LIỆU DROPDOWNS
+  // ============================================================
+  _populateMovementDropdown(filterQuery = '') {
+    if (!this.els.movementSelect || !this.appVM) return;
+
+    let movements = this.appVM.getMovements();
+    const q = (filterQuery || '').trim().toLowerCase();
+    if (q) {
+      movements = movements.filter(m => {
+        const vi = (m.name_vi || '').toLowerCase();
+        const en = (m.name_en || '').toLowerCase();
+        return vi.includes(q) || en.includes(q);
+      });
+    }
+
+    this.els.movementSelect.innerHTML = '<option value="">— Chọn chuyển động mẫu —</option>';
+
+    const groupPresets = document.createElement('optgroup');
+    groupPresets.label = 'Toàn thân và Đạo Dẫn';
+
+    const groupLeg = document.createElement('optgroup');
+    groupLeg.label = 'Chi dưới và khung chậu';
+
+    const groupShoulder = document.createElement('optgroup');
+    groupShoulder.label = 'Khớp vai và đai vai';
+
+    const groupElbow = document.createElement('optgroup');
+    groupElbow.label = 'Khuỷu và cẳng tay';
+
+    const presetIds = ['overhead_reach', 'trunk_rotation', 'walking_gait', 'forward_bending', 'archer_pull', 'daodan_archer_pull', 'daodan_hand_behind_back'];
+    const legIds = ['squat', 'lunges', 'deadlift', 'hip_thrust'];
+
+    movements.forEach(m => {
+      const opt = document.createElement('option');
+      opt.value = m.id;
+      opt.textContent = `${m.name_vi} (${m.name_en || ''})`;
+
+      if (presetIds.includes(m.id)) {
+        groupPresets.appendChild(opt);
+      } else if (legIds.includes(m.id) || m.id.startsWith('leg_') || m.id.startsWith('hip_')) {
+        groupLeg.appendChild(opt);
+      } else if (m.id.startsWith('shoulder_') || m.id.startsWith('scapular_')) {
+        groupShoulder.appendChild(opt);
+      } else if (m.id.startsWith('elbow_')) {
+        groupElbow.appendChild(opt);
+      } else {
+        groupPresets.appendChild(opt);
+      }
+    });
+
+    if (groupPresets.children.length > 0) this.els.movementSelect.appendChild(groupPresets);
+    if (groupLeg.children.length > 0) this.els.movementSelect.appendChild(groupLeg);
+    if (groupShoulder.children.length > 0) this.els.movementSelect.appendChild(groupShoulder);
+    if (groupElbow.children.length > 0) this.els.movementSelect.appendChild(groupElbow);
+    if (!q) this._renderMovementList();
+  }
+
+  _populateChainDropdown() {
+    if (!this.els.chainSelect || !this.appVM) return;
+
+    const chains = this.appVM.getChains();
+    this.els.chainSelect.innerHTML = '<option value="">— Chọn bệnh lý cân cơ / điểm đau —</option>';
+
+    chains.forEach(chain => {
+      const opt = document.createElement('option');
+      opt.value = chain.id;
+      opt.textContent = `${chain.name_vi}`;
+      this.els.chainSelect.appendChild(opt);
+    });
+  }
+
+  // ============================================================
+  // RENDER THÔNG TIN CHẾ ĐỘ 1: CỬ ĐỘNG
+  // ============================================================
+  _renderMovementInfo(movement) {
+    if (!this.els.movementInfo) return;
+    this._stopMovementPlayback();
+    this._updateStageTitle();
+
+    if (!movement) {
+      this._showMovementBrowser(true);
+      if (this.els.movementPlayer) this.els.movementPlayer.style.display = 'none';
+      if (this.els.movementViews) this.els.movementViews.style.display = 'none';
+      if (this.els.movementSelect) this.els.movementSelect.value = '';
+      return;
+    }
+
+    if (this.els.movementSelect && movement.id) {
+      this.els.movementSelect.value = movement.id;
+    }
+
+    this._showMovementBrowser(false);
+
+    if (this.els.movementDesc) {
+      this.els.movementDesc.textContent = movement.description_vi || movement.description || '';
+    }
+
+    if (this.els.movementPlane) {
+      this.els.movementPlane.textContent = `${movement.plane_vi || 'Mặt phẳng giải phẫu'}`;
+    }
+
+    if (this.els.movementRom) {
+      this.els.movementRom.textContent = movement.range_of_motion || 'Sinh lý';
+    }
+
+    if (this.els.movementPhases) {
+      this.els.movementPhases.innerHTML = '';
+      if (movement.phases && movement.phases.length > 0) {
+        movement.phases.forEach((phase) => {
+          const div = document.createElement('div');
+          div.className = 'phase-item';
+          div.innerHTML = `<strong>${phase.range}</strong> <span>${phase.primary}</span>`;
+          if (phase.from !== undefined) {
+            div.dataset.from = phase.from;
+            div.dataset.to = phase.to;
+          }
+          this.els.movementPhases.appendChild(div);
+        });
+      }
+    }
+
+    if (this.els.phaseTrack) {
+      this.els.phaseTrack.innerHTML = '';
+      (movement.phases || []).filter(p => p.from !== undefined).forEach(phase => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'phase-segment';
+        btn.style.flexGrow = phase.to - phase.from;
+        btn.dataset.from = phase.from;
+        btn.dataset.to = phase.to;
+        btn.title = phase.range;
+        const label = document.createElement('span');
+        label.textContent = phase.range;
+        btn.appendChild(label);
+        this.els.phaseTrack.appendChild(btn);
+      });
+    }
+
+    if (this.els.movementPlayer) {
+      const hasKeyframes = Boolean(movement.keyframes);
+      this.els.movementPlayer.style.display = hasKeyframes ? 'flex' : 'none';
+      if (this.els.movementViews) this.els.movementViews.style.display = hasKeyframes ? 'flex' : 'none';
+      if (hasKeyframes) {
+        this.sceneVM?.setCameraView('front');
+        this._syncMovementProgress(0);
+        this._toggleMovementPlayback();
+      }
+    }
+  }
+
+  // ============================================================
+  // TRÌNH PHÁT CỬ ĐỘNG (chỉ hiện với cử động có keyframes)
+  // ============================================================
+  _toggleMovementPlayback() {
+    if (this._playbackId) {
+      this._stopMovementPlayback();
+      return;
+    }
+    const { duration_ms: durationMs = 7000, loop = false } = this.movementVM.state.selectedMovement || {};
+    let progress = this.movementVM.state.movementProgress;
+    if (progress >= 1) progress = 0;
+    let last = performance.now();
+    this._setPlayButton(true);
+
+    const step = (now) => {
+      progress += (now - last) / durationMs;
+      progress = loop ? progress % 1 : Math.min(1, progress);
+      last = now;
+      this.movementVM.setProgress(progress);
+      if (progress >= 1) {
+        this._stopMovementPlayback();
+      } else {
+        this._playbackId = requestAnimationFrame(step);
+      }
+    };
+    this._playbackId = requestAnimationFrame(step);
+  }
+
+  _stopMovementPlayback() {
+    if (this._playbackId) cancelAnimationFrame(this._playbackId);
+    this._playbackId = null;
+    this._setPlayButton(false);
+  }
+
+  _setPlayButton(isPlaying) {
+    if (!this.els.movementPlayBtn) return;
+    const label = isPlaying ? 'Tạm dừng' : 'Phát';
+    this.els.movementPlayBtn.classList.toggle('is-playing', isPlaying);
+    this.els.movementPlayBtn.setAttribute('aria-label', label);
+    this.els.movementPlayBtn.title = label;
+  }
+
+  _syncMovementProgress(progress) {
+    const percent = Math.round(progress * 100);
+    if (this.els.movementProgress) {
+      this.els.movementProgress.value = percent;
+      this.els.movementProgress.style.setProperty('--progress', `${percent}%`);
+    }
+    [this.els.movementPhases, this.els.phaseTrack].forEach(box => box?.querySelectorAll('[data-from]').forEach(el => {
+      const from = Number(el.dataset.from);
+      const to = Number(el.dataset.to);
+      el.classList.toggle('is-current', progress >= from && (progress < to || to === 1));
+    }));
+    if (this.els.playerPhase) this.els.playerPhase.textContent = this.movementVM?.getCurrentPhase()?.range || '';
+
+    // Danh sách cơ đổi theo pha: chỉ dựng lại khi bước sang pha khác
+    const phase = this.movementVM?.getCurrentPhase();
+    if (phase && phase !== this._listedPhase) this._renderMuscleList(this.movementVM.state.activeMuscles);
+  }
+
+  _renderMuscleList(muscles) {
+    if (!this.els.muscleList) return;
+
+    if (!muscles || muscles.length === 0) {
+      this.els.muscleList.innerHTML = '<li class="muscle-placeholder">Chọn một cử động để xem vai trò từng nhóm cơ</li>';
+      return;
+    }
+
+    this.els.muscleList.innerHTML = '';
+
+    const phase = this.movementVM?.state.filterRole === 'all' ? this.movementVM.getCurrentPhase() : null;
+    this._listedPhase = phase;
+    if (phase?.roles) muscles = muscles.map(m => ({ ...m, role: phase.roles[m.id] || m.role }));
+
+    const roleMeta = {
+      agonist: {
+        title: 'Chủ vận',
+        color: '#ef4444',
+        label: 'Chủ vận',
+        badgeClass: 'role-agonist'
+      },
+      antagonist: {
+        title: 'Đối vận',
+        color: '#0ea5e9',
+        label: 'Đối vận',
+        badgeClass: 'role-antagonist'
+      },
+      synergist: {
+        title: 'Hiệp đồng, liên đới',
+        color: '#f59e0b',
+        label: 'Hiệp đồng',
+        badgeClass: 'role-synergist'
+      },
+      stabilizer: {
+        title: 'Ổn định',
+        color: '#10b981',
+        label: 'Ổn định',
+        badgeClass: 'role-stabilizer'
+      }
+    };
+
+    const currentFilter = this.movementVM ? this.movementVM.state.filterRole : 'all';
+
+    const createMuscleItem = (muscle) => {
+      const li = document.createElement('li');
+      li.className = `muscle-item role-${muscle.role}`;
+      const isWorking = Boolean(phase?.focus?.includes(muscle.id));
+      if (phase?.focus) li.classList.add(isWorking ? 'is-working' : 'is-resting');
+      const meta = roleMeta[muscle.role] || { label: muscle.role, badgeClass: '' };
+
+      li.innerHTML = `
+        <div class="muscle-item-row-top">
+          <span class="muscle-item-name">${muscle.name_vi || muscle.id}</span>
+          <span class="role-badge ${meta.badgeClass}">${meta.label}</span>
+        </div>
+        <div class="muscle-item-row-bottom">
+          <span class="muscle-item-latin">${muscle.name_latin || ''}</span>
+          ${isWorking ? '<span class="muscle-item-working">Đang làm việc</span>' : ''}
+        </div>
+      `;
+
+      li.addEventListener('click', () => {
+        if (this.movementVM) this.movementVM.selectMuscleForDetail(muscle.id);
+        if (this.sceneVM) this.sceneVM.isolateMuscle(muscle.id);
+      });
+
+      return li;
+    };
+
+    if (!currentFilter || currentFilter === 'all') {
+      // Khi chọn "Tất cả": sắp xếp theo category headers (Chủ vận -> Đối vận -> Hiệp đồng -> Ổn định)
+      const roles = ['agonist', 'antagonist', 'synergist', 'stabilizer'];
+      roles.forEach(roleKey => {
+        const groupMuscles = muscles.filter(m => m.role === roleKey);
+        if (groupMuscles.length === 0) return;
+
+        const catBlock = document.createElement('div');
+        catBlock.className = 'muscle-category-block';
+
+        const catHeader = document.createElement('div');
+        catHeader.className = 'muscle-category-header';
+        catHeader.style.setProperty('--category-color', roleMeta[roleKey].color);
+        catHeader.innerHTML = `
+          <span class="muscle-category-title">${roleMeta[roleKey].title}</span>
+          <span class="muscle-category-count">${groupMuscles.length}</span>
+        `;
+        catBlock.appendChild(catHeader);
+
+        const groupList = document.createElement('ul');
+        groupList.className = 'muscle-group-sublist';
+        groupMuscles.forEach(muscle => {
+          groupList.appendChild(createMuscleItem(muscle));
+        });
+        catBlock.appendChild(groupList);
+
+        this.els.muscleList.appendChild(catBlock);
+      });
+    } else {
+      // Khi áp dụng filter: chỉ hiển thị các nhóm cơ có liên quan đến filter được chọn
+      const filteredGroup = muscles.filter(m => m.role === currentFilter);
+      if (filteredGroup.length === 0) {
+        this.els.muscleList.innerHTML = `<li class="muscle-placeholder">Không có nhóm cơ nào thuộc vai trò này trong cử động hiện tại</li>`;
+        return;
+      }
+
+      const catBlock = document.createElement('div');
+      catBlock.className = 'muscle-category-block';
+
+      const catHeader = document.createElement('div');
+      catHeader.className = 'muscle-category-header';
+      catHeader.style.setProperty('--category-color', roleMeta[currentFilter]?.color || 'var(--cyan)');
+      catHeader.innerHTML = `
+        <span class="muscle-category-title">${roleMeta[currentFilter]?.title || currentFilter}</span>
+        <span class="muscle-category-count">${filteredGroup.length}</span>
+      `;
+      catBlock.appendChild(catHeader);
+
+      const groupList = document.createElement('ul');
+      groupList.className = 'muscle-group-sublist';
+      filteredGroup.forEach(muscle => {
+        groupList.appendChild(createMuscleItem(muscle));
+      });
+      catBlock.appendChild(groupList);
+
+      this.els.muscleList.appendChild(catBlock);
+    }
+  }
+
+  _updateFilterButtons(currentRole) {
+    const role = currentRole || 'all';
+    const roleMap = {
+      all: { name: 'Tất cả', color: '#C92A2A', bg: 'var(--bg-pure-white)', border: '#C92A2A' },
+      agonist: { name: 'Chủ vận', color: '#ef4444', bg: 'rgba(239, 68, 68, 0.06)', border: '#ef4444' },
+      antagonist: { name: 'Đối vận', color: '#0284c7', bg: 'rgba(2, 132, 199, 0.06)', border: '#0284c7' },
+      synergist: { name: 'Hiệp đồng', color: '#d97706', bg: 'rgba(245, 158, 11, 0.06)', border: '#d97706' },
+      stabilizer: { name: 'Ổn định', color: '#10b981', bg: 'rgba(16, 185, 129, 0.06)', border: '#10b981' }
+    };
+    const info = roleMap[role] || roleMap.all;
+
+    // Cập nhật tag hiển thị vai trò trong card Các nhóm cơ tham gia (khớp thiết kế tinh giản)
+    const badge = this.els.currentFilterBadge || document.getElementById('current-filter-badge');
+    if (badge) {
+      badge.textContent = role === 'all' ? 'Tất cả' : `${info.name}, bỏ lọc`;
+      badge.setAttribute('data-role', role);
+      badge.title = role === 'all' 
+        ? 'Bấm vào các nhãn màu phía trên mô hình để lọc vai trò' 
+        : `Đang lọc: ${info.name}. Bấm vào đây hoặc chọn lại trong Chú giải để xem Tất cả`;
+    }
+
+    // Cập nhật các mục trong Floating Legend Card góc trên-phải 3D Viewport
+    if (this.els.viewportLegendItems) {
+      this.els.viewportLegendItems.forEach(item => {
+        if (role !== 'all' && item.dataset.role === role) {
+          item.classList.add('active');
+        } else {
+          item.classList.remove('active');
+        }
+      });
+    }
+
+    // Re-render muscle list với active filter
+    if (this.movementVM) {
+      this._renderMuscleList(this.movementVM.state.activeMuscles);
+    }
+  }
+
+  // ============================================================
+  // HỆ THỐNG THANH TÌM KIẾM MỞ RỘNG (EXPANDABLE SEARCH) & REALTIME FILTER
+  // ============================================================
+  _setupRealtimeMovementSearch() {
+    const input = this.els.searchInput;
+    const box = this.els.movementSearchBox;
+    const clearBtn = this.els.btnClearSearch;
+    const dropdown = this.els.searchResultsDropdown;
+    const countEl = this.els.searchResultsCount;
+    const listEl = this.els.searchResultsList;
+
+    if (!input || !box || !dropdown || !listEl) return;
+
+    let focusedIndex = -1;
+
+    // Helper: chuẩn hóa chuỗi bỏ dấu tiếng Việt để tìm kiếm siêu nhạy
+    const normalize = (str) => {
+      return (str || '')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/đ/g, 'd')
+        .replace(/Đ/g, 'D')
+        .toLowerCase()
+        .trim();
+    };
+
+    // Helper: bôi đậm từ khóa khớp trong text
+    const highlightMatch = (text, query) => {
+      if (!query || !text) return text || '';
+      const normText = normalize(text);
+      const normQ = normalize(query);
+      const idx = normText.indexOf(normQ);
+      if (idx === -1) return text;
+      const before = text.slice(0, idx);
+      const match = text.slice(idx, idx + query.length);
+      const after = text.slice(idx + query.length);
+      return `${before}<mark class="search-match">${match}</mark>${after}`;
+    };
+
+    const renderResults = (query) => {
+      const q = (query || '').trim();
+      if (!q) {
+        box.classList.remove('is-expanded');
+        dropdown.style.display = 'none';
+        if (clearBtn) clearBtn.style.display = 'none';
+        this._populateMovementDropdown('');
+        return;
+      }
+
+      if (clearBtn) clearBtn.style.display = 'inline-flex';
+      box.classList.add('is-expanded');
+
+      const normQ = normalize(q);
+      const movements = this.appVM ? this.appVM.getMovements() : [];
+
+      // Tìm kiếm đa chiều: tên tiếng Việt, tên tiếng Anh, mô tả, và danh sách cơ
+      const matches = [];
+      movements.forEach(m => {
+        const normVi = normalize(m.name_vi);
+        const normEn = normalize(m.name_en);
+        const normDesc = normalize(m.description_vi);
+
+        let score = 0;
+        let matchedMuscleName = '';
+
+        if (normVi.startsWith(normQ)) score = 100;
+        else if (normVi.includes(normQ)) score = 80;
+        else if (normEn.includes(normQ)) score = 60;
+        else {
+          const muscles = m.muscles || [];
+          for (const mRole of muscles) {
+            const mId = mRole.muscleId || mRole.id;
+            const detail = this.appVM?.muscleData?.[mId] || {};
+            const normMVi = normalize(detail.name_vi || mId);
+            const normMLatin = normalize(detail.name_latin || '');
+            if (normMVi.includes(normQ) || normMLatin.includes(normQ)) {
+              score = 40;
+              matchedMuscleName = detail.name_vi || mId;
+              break;
+            }
+          }
+          if (score === 0 && normDesc.includes(normQ)) {
+            score = 20;
+          }
+        }
+
+        if (score > 0) {
+          matches.push({ movement: m, score, matchedMuscleName });
+        }
+      });
+
+      // Sắp xếp theo mức độ khớp
+      matches.sort((a, b) => b.score - a.score);
+
+      // Cập nhật cả native select để đồng bộ dữ liệu
+      this._populateMovementDropdown(q);
+
+      dropdown.style.display = 'block';
+      focusedIndex = -1;
+
+      if (matches.length === 0) {
+        if (countEl) countEl.textContent = '0 kết quả';
+        listEl.innerHTML = `<li class="search-no-results">Không tìm thấy cử động hoặc nhóm cơ phù hợp với <em>"${q}"</em></li>`;
+        return;
+      }
+
+      if (countEl) countEl.textContent = `${matches.length} cử động phù hợp`;
+      listEl.innerHTML = '';
+
+      const presetIds = ['overhead_reach', 'trunk_rotation', 'walking_gait', 'forward_bending', 'archer_pull', 'daodan_archer_pull', 'daodan_hand_behind_back'];
+
+      matches.forEach(({ movement: m, matchedMuscleName }, index) => {
+        const li = document.createElement('li');
+        li.className = 'search-result-item';
+        li.dataset.index = index;
+        li.dataset.id = m.id;
+
+        const isPreset = presetIds.includes(m.id);
+        const badgeLabel = isPreset ? 'Chuỗi Đạo Dẫn' : (m.plane_vi || 'Cử Động 3D');
+        const badgeClass = isPreset ? 'result-badge badge-preset' : 'result-badge';
+
+        const highlightedTitle = highlightMatch(m.name_vi, q);
+
+        li.innerHTML = `
+          <div class="result-title">${highlightedTitle}</div>
+          <div class="result-meta">
+            <span class="${badgeClass}">${badgeLabel}</span>
+            <span>${m.name_en || ''}</span>
+            ${matchedMuscleName ? `<span class="result-matched-muscle">• Cơ: ${highlightMatch(matchedMuscleName, q)}</span>` : ''}
+          </div>
+        `;
+
+        li.addEventListener('click', () => {
+          this._selectSearchResult(m);
+        });
+
+        listEl.appendChild(li);
+      });
+    };
+
+    input.addEventListener('input', (e) => {
+      renderResults(e.target.value);
+    });
+
+    input.addEventListener('focus', () => {
+      if (input.value.trim()) {
+        renderResults(input.value);
+      }
+    });
+
+    input.addEventListener('keydown', (e) => {
+      const items = listEl.querySelectorAll('.search-result-item');
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        if (items.length > 0) {
+          focusedIndex = (focusedIndex + 1) % items.length;
+          this._highlightDropdownItem(items, focusedIndex);
+        }
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (items.length > 0) {
+          focusedIndex = (focusedIndex - 1 + items.length) % items.length;
+          this._highlightDropdownItem(items, focusedIndex);
+        }
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        if (items.length > 0) {
+          const targetIndex = focusedIndex >= 0 ? focusedIndex : 0;
+          const targetId = items[targetIndex]?.dataset.id;
+          if (targetId && this.appVM) {
+            const m = this.appVM.getMovements().find(x => x.id === targetId);
+            if (m) this._selectSearchResult(m);
+          }
+        }
+      } else if (e.key === 'Escape') {
+        dropdown.style.display = 'none';
+        box.classList.remove('is-expanded');
+      }
+    });
+
+    if (clearBtn) {
+      clearBtn.addEventListener('click', () => {
+        input.value = '';
+        clearBtn.style.display = 'none';
+        dropdown.style.display = 'none';
+        box.classList.remove('is-expanded');
+        this._populateMovementDropdown('');
+        input.focus();
+      });
+    }
+
+    // Đóng dropdown khi click ra ngoài ô tìm kiếm
+    document.addEventListener('click', (e) => {
+      if (!box.contains(e.target)) {
+        dropdown.style.display = 'none';
+        box.classList.remove('is-expanded');
+      }
+    });
+  }
+
+  _highlightDropdownItem(items, index) {
+    items.forEach((it, idx) => {
+      if (idx === index) {
+        it.classList.add('is-focused');
+        it.scrollIntoView({ block: 'nearest' });
+      } else {
+        it.classList.remove('is-focused');
+      }
+    });
+  }
+
+  _selectSearchResult(movement) {
+    if (!movement) return;
+    // Trả lại danh sách đầy đủ cho lần mở sau
+    if (this.els.searchInput) this.els.searchInput.value = '';
+    if (this.els.btnClearSearch) this.els.btnClearSearch.style.display = 'none';
+    this._populateMovementDropdown('');
+    this._openMovement(movement.id);
+    if (this.els.movementSelect) this.els.movementSelect.value = movement.id;
+    if (this.els.searchResultsDropdown) this.els.searchResultsDropdown.style.display = 'none';
+    if (this.els.movementSearchBox) this.els.movementSearchBox.classList.remove('is-expanded');
+  }
+
+  // ============================================================
+  // RENDER THÔNG TIN CHẾ ĐỘ 2: BẢN ĐỒ 90 HUYỆT ĐẠO TOÀN THÂN
+  // ============================================================
+  _renderAcupointMapList(points) {
+    if (!this.els.acupointMapList) return;
+
+    const count = points ? points.length : 0;
+    if (this.els.lblActiveAcupointCount) {
+      this.els.lblActiveAcupointCount.textContent = count;
+    }
+
+    if (!points || points.length === 0) {
+      this.els.acupointMapList.innerHTML = '<div class="acupoint-placeholder" style="padding: 16px; text-align: center; color: var(--muted); font-size: 0.8rem;">Không tìm thấy huyệt vị phù hợp với từ khóa hoặc phân vùng</div>';
+      return;
+    }
+
+    this.els.acupointMapList.innerHTML = '';
+    const selectedCode = this.appVM?.acupointMapVM?.state.selectedAcupoint?.code;
+
+    points.forEach(pt => {
+      const isExpanded = (pt.code === selectedCode);
+      const item = document.createElement('div');
+      item.className = 'acupoint-map-item' + (isExpanded ? ' is-expanded active' : '');
+      item.dataset.code = pt.code;
+      item.innerHTML = `
+        <div class="acupoint-item-header" role="button" tabindex="0" aria-expanded="${isExpanded}">
+          <div class="acupoint-item-main">
+            <span class="acupoint-item-code">${pt.code}</span>
+            <div class="acupoint-item-titles">
+              <div class="acupoint-item-title-row">
+                <span class="acupoint-item-name">${pt.name_vi}</span>
+                ${pt.name_han_viet ? `<span class="acupoint-item-han">(${pt.name_han_viet})</span>` : ''}
+              </div>
+              <div class="acupoint-item-meridian">${pt.meridian_vi || ''}</div>
+            </div>
+          </div>
+          <div class="acupoint-item-meta">
+            <span class="acupoint-region-tag">${pt.region_vi || pt.region || ''}</span>
+            <span class="acupoint-chevron">${''}</span>
+          </div>
+        </div>
+        <div class="acupoint-item-body">
+          <div class="acupoint-detail-grid">
+            <div class="acupoint-detail-field">
+              <span class="field-label">Định vị giải phẫu</span>
+              <span class="field-value">${pt.location_vi || 'Đang cập nhật'}</span>
+            </div>
+            <div class="acupoint-detail-field">
+              <span class="field-label">Độ sâu, hướng kim</span>
+              <span class="field-value">${pt.depth_mm || ''}${pt.direction_vi ? ` • Hướng kim: ${pt.direction_vi}` : ''}</span>
+            </div>
+            <div class="acupoint-detail-field">
+              <span class="field-label">Cảm giác đắc khí</span>
+              <span class="field-value">${pt.deqi_vi || 'Tê, tức, nặng, căng lan theo kinh lạc (Đắc khí).'}</span>
+            </div>
+            <div class="acupoint-detail-field">
+              <span class="field-label">Tác dụng, chỉ định</span>
+              <span class="field-value">${pt.indications_vi || 'Điều hòa khí huyết, thư cân hoạt lạc.'}</span>
+            </div>
+          </div>
+          ${pt.safety_vi ? `
+            <div class="acupoint-safety-box">
+              <div class="safety-label">Lưu ý an toàn</div>
+              <div class="safety-text">${pt.safety_vi}</div>
+            </div>
+          ` : ''}
+          <div class="acupoint-card-actions">
+            <button type="button" class="btn-focus-3d" data-code="${pt.code}">
+              Xem trên mô hình
+            </button>
+            <button type="button" class="btn-collapse-item" data-code="${pt.code}">
+              Thu gọn
+            </button>
+          </div>
+        </div>
+      `;
+
+      const header = item.querySelector('.acupoint-item-header');
+      if (header) {
+        header.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (this.appVM?.acupointMapVM) {
+            this.appVM.acupointMapVM.selectAcupoint(pt.code);
+          }
+        });
+        header.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            header.click();
+          }
+        });
+      }
+
+      const btnFocus = item.querySelector('.btn-focus-3d');
+      if (btnFocus) {
+        btnFocus.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (this.sceneVM) this.sceneVM.focusAcupoint(pt.code);
+          if (document.body.classList.contains('layout-portrait')) {
+            this._setPortraitView('canvas');
+            this._showPortraitAcupointPopup(pt);
+          }
+        });
+      }
+
+      const btnCollapse = item.querySelector('.btn-collapse-item');
+      if (btnCollapse) {
+        btnCollapse.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (this.appVM?.acupointMapVM) {
+            this.appVM.acupointMapVM.selectAcupoint(null);
+          }
+        });
+      }
+
+      this.els.acupointMapList.appendChild(item);
+    });
+  }
+
+  _renderMapAcupointDetail(pt) {
+    if (this.els.mapAcupointDetailCard) {
+      this.els.mapAcupointDetailCard.style.display = 'none';
+    }
+
+    if (document.body.classList.contains('layout-portrait') && document.body.dataset.portraitView === 'canvas') {
+      if (pt) {
+        this._showPortraitAcupointPopup(pt);
+      } else {
+        this._hidePortraitPopup();
+      }
+    }
+
+    if (!this.els.acupointMapList) return;
+
+    const items = this.els.acupointMapList.querySelectorAll('.acupoint-map-item');
+    if (!pt) {
+      items.forEach(el => {
+        el.classList.remove('is-expanded', 'active');
+        const header = el.querySelector('.acupoint-item-header');
+        if (header) header.setAttribute('aria-expanded', 'false');
+        const body = el.querySelector('.acupoint-item-body');
+        if (body) body.style.display = 'none';
+      });
+      return;
+    }
+
+    items.forEach(el => {
+      const isMatch = (el.dataset.code === pt.code);
+      const header = el.querySelector('.acupoint-item-header');
+      const body = el.querySelector('.acupoint-item-body');
+
+      if (isMatch) {
+        el.classList.add('is-expanded', 'active');
+        if (header) header.setAttribute('aria-expanded', 'true');
+        if (body) body.style.display = 'block';
+        el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      } else {
+        el.classList.remove('is-expanded', 'active');
+        if (header) header.setAttribute('aria-expanded', 'false');
+        if (body) body.style.display = 'none';
+      }
+    });
+  }
+
+  _updateRegionPills(currentRegion) {
+    const region = currentRegion || 'all';
+    if (this.els.regionPills) {
+      this.els.regionPills.forEach(pill => {
+        if (pill.dataset.region === region) {
+          pill.classList.add('active');
+        } else {
+          pill.classList.remove('active');
+        }
+      });
+    }
+  }
+
+  // ============================================================
+  // RENDER THÔNG TIN CHẾ ĐỘ 3: TRỊ LIỆU & CHUỖI KINH CÂN
+  // ============================================================
+  _renderChainInfo(chain) {
+    this._updateStageTitle();
+    if (chain && this.els.chainSelect) this.els.chainSelect.value = chain.id;
+    if (!this.els.chainInfo || !this.els.chainAcupointSection) return;
+
+    if (!chain) {
+      this.els.chainInfo.style.display = 'none';
+      this.els.chainAcupointSection.style.display = 'none';
+      if (this.els.acupointDetailCard) this.els.acupointDetailCard.style.display = 'none';
+      return;
+    }
+
+    this.els.chainInfo.style.display = 'block';
+    this.els.chainAcupointSection.style.display = 'block';
+
+    if (this.els.chainMyofascial) this.els.chainMyofascial.textContent = chain.myofascial_chain_vi || '';
+    if (this.els.chainMeridian) this.els.chainMeridian.textContent = chain.meridian_chain_vi || '';
+    if (this.els.chainBiomechanics) this.els.chainBiomechanics.textContent = chain.biomechanics_vi || '';
+    if (this.els.chainProtocol) this.els.chainProtocol.textContent = chain.treatment_protocol_vi || '';
+
+    // Render danh sách huyệt vị tương tác dạng accordion mở rộng xuống dưới
+    if (this.els.chainAcupointsList) {
+      this.els.chainAcupointsList.innerHTML = '';
+      const pts = chain.acupoints || [];
+      const selectedPt = this.appVM.acupunctureVM?.state.selectedAcupoint;
+
+      pts.forEach(pt => {
+        const isExpanded = (selectedPt && selectedPt.code === pt.code);
+        const item = document.createElement('div');
+        item.className = 'acupoint-chain-item' + (isExpanded ? ' is-expanded active' : '');
+        item.dataset.code = pt.code;
+        item.innerHTML = `
+          <div class="acupoint-item-header" role="button" tabindex="0" aria-expanded="${isExpanded}">
+            <div class="acupoint-item-main">
+              <span class="acupoint-item-code">${pt.code}</span>
+              <div class="acupoint-item-titles">
+                <div class="acupoint-item-title-row">
+                  <span class="acupoint-item-name">${pt.name_vi}</span>
+                  ${pt.name_han ? `<span class="acupoint-item-han">(${pt.name_han})</span>` : ''}
+                </div>
+                <div class="acupoint-item-meridian">${pt.depth_mm || ''}</div>
+              </div>
+            </div>
+            <div class="acupoint-item-meta">
+              <span class="acupoint-chevron">${''}</span>
+            </div>
+          </div>
+          <div class="acupoint-item-body">
+            <div class="acupoint-detail-grid">
+              <div class="acupoint-detail-field">
+                <span class="field-label">Định vị giải phẫu</span>
+                <span class="field-value">${pt.location_vi || 'Đang cập nhật'}</span>
+              </div>
+              <div class="acupoint-detail-field">
+                <span class="field-label">Độ sâu, hướng kim</span>
+                <span class="field-value">${pt.depth_mm || ''}${pt.direction_vi ? ` • Hướng kim: ${pt.direction_vi}` : ''}</span>
+              </div>
+              <div class="acupoint-detail-field">
+                <span class="field-label">Cảm giác đắc khí</span>
+                <span class="field-value">${pt.deqi_vi || 'Tê, tức, nặng, căng lan theo kinh lạc (Đắc khí).'}</span>
+              </div>
+            </div>
+            ${pt.safety_vi ? `
+              <div class="acupoint-safety-box">
+                <div class="safety-label">Lưu ý an toàn</div>
+                <div class="safety-text">${pt.safety_vi}</div>
+              </div>
+            ` : ''}
+            <div class="acupoint-card-actions">
+              <button type="button" class="btn-focus-3d" data-code="${pt.code}">
+                Xem trên mô hình
+              </button>
+              <button type="button" class="btn-collapse-item" data-code="${pt.code}">
+                Thu gọn
+              </button>
+            </div>
+          </div>
+        `;
+
+        const header = item.querySelector('.acupoint-item-header');
+        if (header) {
+          header.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (this.appVM?.acupunctureVM) {
+              const currentCode = this.appVM.acupunctureVM.state.selectedAcupoint?.code;
+              this.appVM.acupunctureVM.selectAcupoint(currentCode === pt.code ? null : pt.code);
+            }
+          });
+          header.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              header.click();
+            }
+          });
+        }
+
+        const btnFocus = item.querySelector('.btn-focus-3d');
+        if (btnFocus) {
+          btnFocus.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (this.sceneVM) this.sceneVM.focusAcupoint(pt.code);
+            if (document.body.classList.contains('layout-portrait')) {
+              this._setPortraitView('canvas');
+              this._showPortraitAcupointPopup(pt);
+            }
+          });
+        }
+
+        const btnCollapse = item.querySelector('.btn-collapse-item');
+        if (btnCollapse) {
+          btnCollapse.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (this.appVM?.acupunctureVM) {
+              this.appVM.acupunctureVM.selectAcupoint(null);
+            }
+          });
+        }
+
+        this.els.chainAcupointsList.appendChild(item);
+      });
+    }
+  }
+
+  _renderAcupointDetail(pt) {
+    if (this.els.acupointDetailCard) {
+      this.els.acupointDetailCard.style.display = 'none';
+    }
+
+    if (document.body.classList.contains('layout-portrait') && document.body.dataset.portraitView === 'canvas') {
+      if (pt) {
+        this._showPortraitAcupointPopup(pt);
+      } else {
+        this._hidePortraitPopup();
+      }
+    }
+
+    if (!this.els.chainAcupointsList) return;
+
+    const items = this.els.chainAcupointsList.querySelectorAll('.acupoint-chain-item');
+    if (!pt) {
+      items.forEach(el => {
+        el.classList.remove('is-expanded', 'active');
+        const header = el.querySelector('.acupoint-item-header');
+        if (header) header.setAttribute('aria-expanded', 'false');
+        const body = el.querySelector('.acupoint-item-body');
+        if (body) body.style.display = 'none';
+      });
+      return;
+    }
+
+    items.forEach(el => {
+      const isMatch = (el.dataset.code === pt.code);
+      const header = el.querySelector('.acupoint-item-header');
+      const body = el.querySelector('.acupoint-item-body');
+
+      if (isMatch) {
+        el.classList.add('is-expanded', 'active');
+        if (header) header.setAttribute('aria-expanded', 'true');
+        if (body) body.style.display = 'block';
+        el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      } else {
+        el.classList.remove('is-expanded', 'active');
+        if (header) header.setAttribute('aria-expanded', 'false');
+        if (body) body.style.display = 'none';
+      }
+    });
+  }
+
+  // ============================================================
+  // CHI TIẾT CƠ (BẢNG CLICK CƠ)
+  // ============================================================
+  _renderMuscleDetail(muscle) {
+    if (document.body.classList.contains('layout-portrait') && document.body.dataset.portraitView === 'canvas') {
+      if (muscle) {
+        this._showPortraitMusclePopup(muscle);
+      } else {
+        this._hidePortraitPopup();
+      }
+    }
+
+    if (!this.els.muscleDetailCard) return;
+
+    if (!muscle) {
+      this.els.muscleDetailCard.style.display = 'none';
+      return;
+    }
+
+    this.els.muscleDetailCard.style.display = 'block';
+    if (this.els.detailMuscleName) this.els.detailMuscleName.textContent = muscle.name_vi || muscle.id;
+    if (this.els.detailMuscleLatin) this.els.detailMuscleLatin.textContent = muscle.name_latin || '';
+    if (this.els.detailOrigin) this.els.detailOrigin.textContent = muscle.origin_vi || 'Chưa cập nhật';
+    if (this.els.detailInsertion) this.els.detailInsertion.textContent = muscle.insertion_vi || 'Chưa cập nhật';
+    if (this.els.detailAction) this.els.detailAction.textContent = muscle.action_vi || 'Chưa cập nhật';
+    if (this.els.detailInnervation) this.els.detailInnervation.textContent = muscle.innervation_vi || 'Chưa cập nhật';
+    if (this.els.detailBlood) this.els.detailBlood.textContent = muscle.blood_supply_vi || 'Chưa cập nhật';
+
+    if (this.els.detailAcupoints) {
+      this.els.detailAcupoints.innerHTML = '';
+      if (muscle.acupoints && muscle.acupoints.length > 0) {
+        muscle.acupoints.forEach(ref => {
+          // MovementViewModel trả về object huyệt đầy đủ, muscles.json chỉ chứa mã
+          const code = typeof ref === 'string' ? ref : ref.code;
+          const pt = typeof ref === 'string' ? this.appVM.getAcupoint(ref) : ref;
+          const li = document.createElement('li');
+          li.className = 'acupoint-item';
+          li.innerHTML = `
+            <span class="acupoint-code">${code}</span>
+            <div>
+              <span class="acupoint-name">${pt ? pt.name_vi : ''}</span>
+              <p class="acupoint-location">${pt ? pt.location_vi : ''}</p>
+            </div>
+          `;
+          this.els.detailAcupoints.appendChild(li);
+        });
+      } else {
+        this.els.detailAcupoints.innerHTML = '<li class="acupoint-item">Không có huyệt vị trực tiếp trên thân cơ</li>';
+      }
+    }
+  }
+
+  _toggleLoading(loading) {
+    if (this.els.loadingOverlay) {
+      this.els.loadingOverlay.style.display = loading ? 'flex' : 'none';
+    }
+  }
+
+  _showError(err) {
+    if (!err) return;
+    alert(err);
+  }
+
+  // ============================================================
+  // MỤC 1 & MỤC 2: ĐIỀU HƯỚNG CẤP CAO & QUẢN LÝ VIDEO BÀI GIẢNG
+  // ============================================================
+
+  /**
+   * Chuyển đổi giữa Mục 1 (Mô hình 3D Hệ Đạo Dẫn) và Mục 2 (Video Thuyết Minh Bài Giảng)
+   */
+  switchTopSection(targetSectionId) {
+    document.body.dataset.section = targetSectionId;
+    if (targetSectionId === 'section-3d-model') {
+      if (this.els.navBtn3D) this.els.navBtn3D.classList.add('active', 'is-active');
+      if (this.els.navBtnVideo) this.els.navBtnVideo.classList.remove('active', 'is-active');
+      if (this.els.navBtnHelp) this.els.navBtnHelp.classList.remove('active', 'is-active');
+      if (this.els.section3DModel) this.els.section3DModel.style.display = 'grid';
+      if (this.els.sectionVideoLectures) this.els.sectionVideoLectures.style.display = 'none';
+      if (this.els.sectionHelp) this.els.sectionHelp.style.display = 'none';
+
+      // 1. Tự động tạm dừng phát video để tiết kiệm băng thông và CPU khi người dùng quay lại mô hình 3D
+      if (this.els.html5VideoPlayer && !this.els.html5VideoPlayer.paused) {
+        this.els.html5VideoPlayer.pause();
+      }
+
+      // 2. Kích hoạt lại Three.js Render Loop
+      if (this.sceneVM) {
+        this.sceneVM.setRendering(true);
+      }
+
+      // 3. Kích hoạt tính toán lại viewport Three.js sau khi hiện lại canvas
+      if (window.dispatchEvent) {
+        window.dispatchEvent(new Event('resize'));
+      }
+    } else if (targetSectionId === 'section-video-lectures') {
+      if (this.els.navBtn3D) this.els.navBtn3D.classList.remove('active', 'is-active');
+      if (this.els.navBtnVideo) this.els.navBtnVideo.classList.add('active', 'is-active');
+      if (this.els.navBtnHelp) this.els.navBtnHelp.classList.remove('active', 'is-active');
+      if (this.els.section3DModel) this.els.section3DModel.style.display = 'none';
+      if (this.els.sectionVideoLectures) this.els.sectionVideoLectures.style.display = 'grid';
+      if (this.els.sectionHelp) this.els.sectionHelp.style.display = 'none';
+
+      // 1. TẠM DỪNG HOÀN TOÀN Three.js Render Loop: giải phóng 100% GPU/CPU cho việc giải mã video
+      if (this.sceneVM) {
+        this.sceneVM.setRendering(false);
+      }
+    } else if (targetSectionId === 'section-help') {
+      if (this.els.navBtn3D) this.els.navBtn3D.classList.remove('active', 'is-active');
+      if (this.els.navBtnVideo) this.els.navBtnVideo.classList.remove('active', 'is-active');
+      if (this.els.navBtnHelp) this.els.navBtnHelp.classList.add('active', 'is-active');
+      if (this.els.section3DModel) this.els.section3DModel.style.display = 'none';
+      if (this.els.sectionVideoLectures) this.els.sectionVideoLectures.style.display = 'none';
+      if (this.els.sectionHelp) this.els.sectionHelp.style.display = 'block';
+
+      // 1. Tự động tạm dừng phát video
+      if (this.els.html5VideoPlayer && !this.els.html5VideoPlayer.paused) {
+        this.els.html5VideoPlayer.pause();
+      }
+
+      // 2. Tạm dừng Three.js Render Loop khi đang ở trang Trợ giúp để tiết kiệm tài nguyên
+      if (this.sceneVM) {
+        this.sceneVM.setRendering(false);
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }
+
+  /**
+   * Nạp các chương, video con (lectures.json) và lời giảng có mốc thời gian (transcripts.json)
+   */
+  async _initLectures() {
+    try {
+      const read = (name) => fetch(`./data/${name}.json?v=32.6`).then(r => r.json());
+      const [data, transcripts] = await Promise.all([
+        read('lectures'),
+        read('transcripts').catch(() => ({})) // Thiếu lời giảng thì vẫn xem được video
+      ]);
+      this.transcripts = transcripts;
+      this.chapters = data.chapters;
+      this.videos = data.chapters.flatMap(chapter => chapter.videos.map(video => ({ ...video, chapter })));
+      const wanted = this.videos.find(v => v.id === data.default_video);
+      // Video mặc định chưa có file thì mở video đầu tiên xem được
+      const first = wanted?.video_src ? wanted : (this.videos.find(v => v.video_src) || wanted || this.videos[0]);
+      this.openChapters = new Set([first.chapter.id]);
+      this.selectVideo(first.id);
+    } catch (e) {
+      console.warn('Chưa nạp được danh mục bài giảng:', e);
+    }
+  }
+
+  _el(tag, className, text) {
+    const el = document.createElement(tag);
+    if (className) el.className = className;
+    if (text !== undefined) el.textContent = text;
+    return el;
+  }
+
+  /**
+   * Danh sách chương ở cột phải: bấm thẻ chương để mở danh sách video con.
+   * Khi đang tìm, chỉ hiện các video khớp và mở sẵn chương của chúng.
+   */
+  _renderPlaylist() {
+    const list = this.els.playlistItemsList;
+    if (!list || !this.chapters) return;
+    const query = (this.els.playlistSearchInput?.value || '').toLowerCase().trim();
+    const matches = (chapter, video) => [
+      chapter.chapter, chapter.title, video.id, video.title, video.summary, video.transcript,
+      ...(this.transcripts[video.id] || []).map(line => line.text)
+    ].some(text => text && text.toLowerCase().includes(query));
+
+    list.replaceChildren();
+    this.chapters.forEach(chapter => {
+      const videos = query ? chapter.videos.filter(v => matches(chapter, v)) : chapter.videos;
+      if (videos.length === 0) return;
+      const isOpen = Boolean(query) || this.openChapters.has(chapter.id);
+      const ready = chapter.videos.filter(v => v.video_src).length;
+
+      const box = this._el('section', 'chapter');
+      const head = this._el('button', 'chapter-head');
+      head.type = 'button';
+      head.dataset.chapter = chapter.id;
+      head.setAttribute('aria-expanded', isOpen);
+      head.setAttribute('aria-controls', `chapter-videos-${chapter.id}`);
+      const count = ready ? `${ready} video` : 'Chưa có video';
+      head.append(
+        this._el('span', 'chapter-meta', `${chapter.chapter} · ${count}`),
+        this._el('span', 'chapter-title', chapter.title)
+      );
+
+      const items = this._el('ul', 'chapter-videos');
+      items.id = `chapter-videos-${chapter.id}`;
+      items.hidden = !isOpen;
+      videos.forEach(video => {
+        const btn = this._el('button', 'video-item');
+        btn.type = 'button';
+        btn.dataset.video = video.id;
+        btn.classList.toggle('is-pending', !video.video_src);
+        if (video.id === this.currentVideo?.id) btn.setAttribute('aria-current', 'true');
+        btn.append(
+          this._el('span', 'video-item-code', video.id),
+          this._el('span', 'video-item-title', video.title),
+          this._el('span', 'video-item-time', video.video_src ? video.duration : video.coming ? 'Sắp có' : 'Chưa có')
+        );
+        btn.addEventListener('click', () => {
+          this.selectVideo(video.id, true);
+          // Trên điện thoại danh sách nằm dưới khung phát, nên đưa khung phát trở lại màn hình
+          this.els.videoScreenContainer?.scrollIntoView({ block: 'nearest' });
+        });
+        const li = this._el('li');
+        li.append(btn);
+        items.append(li);
+      });
+
+      head.addEventListener('click', () => {
+        const open = items.hidden;
+        items.hidden = !open;
+        head.setAttribute('aria-expanded', open);
+        if (open) this.openChapters.add(chapter.id);
+        else this.openChapters.delete(chapter.id);
+      });
+      box.append(head, items);
+      list.append(box);
+    });
+    if (!list.children.length) list.append(this._el('p', 'playlist-empty', 'Không tìm thấy video phù hợp.'));
+  }
+
+  /**
+   * Mở một video con: khung phát, lời giảng, tóm tắt và phân đoạn
+   */
+  selectVideo(id, autoPlay = false) {
+    const video = this.videos?.find(v => v.id === id);
+    if (!video) return;
+    this.currentVideo = video;
+    this.openChapters.add(video.chapter.id);
+    this._renderPlaylist();
+
+    const hasVideo = Boolean(video.video_src);
+    if (this.els.videoActiveBadge) this.els.videoActiveBadge.textContent = `${video.chapter.chapter} · ${video.chapter.title}`;
+    if (this.els.videoActiveTitle) this.els.videoActiveTitle.textContent = video.title;
+    if (this.els.videoActiveDuration) this.els.videoActiveDuration.textContent = video.duration;
+    if (this.els.videoDurationRow) this.els.videoDurationRow.hidden = !hasVideo;
+    if (this.els.placeholderHeading) this.els.placeholderHeading.textContent = video.title;
+    if (this.els.videoPlaceholderScreen) this.els.videoPlaceholderScreen.style.display = hasVideo ? 'none' : 'flex';
+
+    const player = this.els.html5VideoPlayer;
+    if (player) {
+      player.style.display = hasVideo ? 'block' : 'none';
+      if (hasVideo) {
+        player.src = video.video_src;
+        if (autoPlay) player.play().catch(() => {}); // Trình duyệt chặn tự phát thì người dùng bấm nút phát
+      } else {
+        player.pause();
+        player.removeAttribute('src');
+        player.load();
+      }
+    }
+
+    if (this.els.vtabSummaryText) this.els.vtabSummaryText.textContent = video.summary;
+    this._renderMicroShots(video);
+    this._renderTranscript(video);
+  }
+
+  _showChapters(show) {
+    this.els.videoLayout.classList.toggle('is-wide', !show);
+    this.els.btnToggleChapters.setAttribute('aria-expanded', String(show));
+    const label = show ? 'Ẩn danh sách chương' : 'Hiện danh sách chương';
+    this.els.btnToggleChapters.setAttribute('aria-label', label);
+    this.els.btnToggleChapters.title = label;
+    try {
+      localStorage.setItem('an-danh-sach-chuong', show ? '0' : '1');
+    } catch { /* không lưu được thì thôi */ }
+  }
+
+  _seekVideo(seconds) {
+    const player = this.els.html5VideoPlayer;
+    if (!player || !this.currentVideo?.video_src) return;
+    player.currentTime = seconds;
+    player.play().catch(() => {});
+  }
+
+  /**
+   * Tab "Phân đoạn": bấm vào một đoạn để tua tới đó. Video không chia đoạn thì ẩn tab.
+   */
+  _renderMicroShots(video) {
+    const shots = video.micro_shots || [];
+    if (this.els.vtabBtnShots) {
+      this.els.vtabBtnShots.hidden = shots.length === 0;
+      if (shots.length === 0 && this.els.vtabBtnShots.classList.contains('active')) {
+        document.querySelector('[data-vtab="tab-vsummary"]')?.click();
+      }
+    }
+    this.els.vtabShotsList?.replaceChildren(...shots.map(shot => {
+      const item = this._el('div', 'vshot-item');
+      const details = this._el('div', 'vshot-details');
+      details.append(this._el('span', 'vshot-name', shot.shot), this._el('p', 'vshot-desc', shot.desc));
+      if (video.video_src && shot.start !== undefined) {
+        const play = this._el('button', 'vshot-play-btn', 'Xem đoạn này');
+        play.type = 'button';
+        play.addEventListener('click', () => {
+          this._seekVideo(shot.start);
+          this.els.videoScreenContainer?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+        details.append(play);
+      }
+      item.append(this._el('span', 'vshot-time-badge', shot.time || ''), details);
+      return item;
+    }));
+  }
+
+  _formatSecondsToMMSS(sec) {
+    if (isNaN(sec) || sec < 0) return '00:00';
+    return `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(Math.floor(sec % 60)).padStart(2, '0')}`;
+  }
+
+  /**
+   * Lời giảng dưới video: mỗi câu một dòng, bấm vào câu để tua tới đó
+   */
+  _renderTranscript(video) {
+    const list = this.els.liveTranscriptList;
+    if (!list) return;
+    const lines = video.video_src ? (this.transcripts[video.id] || []) : [];
+    this._line = -1;
+    this._lines = lines.map(line => {
+      const el = this._el('button', 'live-line');
+      el.type = 'button';
+      const text = this._el('span', 'live-line-text');
+      const words = line.text.split(/\s+/).map((word, i) => {
+        const span = this._el('span', '', word);
+        text.append(i ? ' ' : '', span);
+        return span;
+      });
+      el.append(this._el('span', 'live-line-time', this._formatSecondsToMMSS(line.start)), text);
+      el.addEventListener('click', () => this._seekVideo(line.start));
+      return { ...line, el, spans: words, spoken: 0 };
+    });
+    list.replaceChildren(...this._lines.map(line => line.el));
+    if (!lines.length && video.transcript) list.append(this._el('p', 'live-plain', video.transcript));
+    list.scrollTop = 0;
+    if (this.els.liveTranscript) this.els.liveTranscript.hidden = !list.children.length;
+    if (this.els.liveFollowLabel) this.els.liveFollowLabel.hidden = !lines.length;
+    this._syncTranscript();
+  }
+
+  /**
+   * Làm nổi câu đang đọc và tô dần từng chữ theo giọng
+   */
+  _syncTranscript() {
+    const player = this.els.html5VideoPlayer;
+    if (!player || !this._lines?.length) return;
+    const now = player.currentTime;
+    let at = -1;
+    while (at + 1 < this._lines.length && this._lines[at + 1].start <= now) at++;
+
+    if (at !== this._line) {
+      const last = this._lines[this._line];
+      if (last) {
+        last.el.classList.remove('is-active');
+        last.el.removeAttribute('aria-current');
+        last.spans.forEach(span => span.classList.remove('is-spoken'));
+        last.spoken = 0;
+      }
+      this._line = at;
+      const next = this._lines[at];
+      if (next) {
+        next.el.classList.add('is-active');
+        next.el.setAttribute('aria-current', 'true');
+        if (this.els.chkRtAutoScroll?.checked) {
+          // Chỉ cuộn trong khung lời giảng, không kéo cả trang đi
+          const list = this.els.liveTranscriptList;
+          const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          list.scrollTo({ top: next.el.offsetTop - (list.clientHeight - next.el.offsetHeight) / 2, behavior: calm ? 'auto' : 'smooth' });
+        }
+      }
+    }
+
+    const line = this._lines[at];
+    if (!line) return;
+    let spoken = 0;
+    while (spoken < line.words.length && line.words[spoken] <= now) spoken++;
+    if (spoken !== line.spoken) {
+      line.spans.forEach((span, i) => span.classList.toggle('is-spoken', i < spoken));
+      line.spoken = spoken;
+    }
+  }
+
+  // ============================================================
+  // MOBILE PORTRAIT & COMPACT LANDSCAPE UX CONTROLLER
+  // ============================================================
+  _initPortraitLayout() {
+    const mq = window.matchMedia('(max-width: 820px) and (orientation: portrait)');
+    const applyOrientationClass = () => {
+      const isPortrait = mq.matches;
+      document.body.classList.toggle('layout-portrait', isPortrait);
+      document.body.classList.toggle('layout-landscape', !isPortrait);
+      document.body.dataset.activeMode = this.appVM?.state?.activeMode || 'kinematics';
+      if (!isPortrait) {
+        this._setPortraitPopupOpen(false);
+      }
+    };
+
+    applyOrientationClass();
+    if (mq.addEventListener) {
+      mq.addEventListener('change', applyOrientationClass);
+    } else if (mq.addListener) {
+      mq.addListener(applyOrientationClass);
+    }
+    window.addEventListener('resize', applyOrientationClass);
+
+    this._setPortraitView('canvas');
+    this._setPortraitPopupOpen(false);
+
+    // Toggle ẩn/hiện toàn màn hình bảng điều khiển (nút tròn mũi tên kép đỏ-trắng)
+    if (this.els.portraitPanelToggleBtn) {
+      this.els.portraitPanelToggleBtn.addEventListener('click', () => {
+        const isExpanded = (document.body.dataset.portraitView === 'panel');
+        this._setPortraitView(isExpanded ? 'canvas' : 'panel');
+      });
+    }
+
+    // Nút đóng popup 1/3 dưới ở Portrait
+    if (this.els.portraitPopupClose) {
+      this.els.portraitPopupClose.addEventListener('click', () => {
+        this._hidePortraitPopup();
+        const activeMode = this.appVM?.state?.activeMode;
+        if (activeMode === 'acupoints' && this.appVM?.acupointMapVM) {
+          this.appVM.acupointMapVM.selectAcupoint(null);
+        } else if (activeMode === 'therapy' && this.appVM?.acupunctureVM) {
+          this.appVM.acupunctureVM.selectAcupoint(null);
+        } else if (this.appVM?.movementVM) {
+          this.appVM.movementVM.selectMuscleForDetail(null);
+        }
+      });
+    }
+
+    // Thu gọn / mở rộng bảng Chú giải khi bấm vào tiêu đề trên màn hình nhỏ
+    document.querySelectorAll('.viewport-legend-card .viewport-legend-header').forEach(header => {
+      header.addEventListener('click', () => {
+        if (window.innerWidth <= 960) {
+          const card = header.closest('.viewport-legend-card');
+          if (card) card.classList.toggle('is-legend-collapsed');
+        }
+      });
+    });
+
+    // Chạm ra vùng trống trên 3D sẽ đóng popup ở Portrait
+    if (this.els.threeContainer) {
+      this.els.threeContainer.addEventListener('canvas:empty-tap', () => {
+        if (document.body.classList.contains('layout-portrait')) {
+          this._hidePortraitPopup();
+        }
+      });
+    }
+  }
+
+  _setPortraitView(viewName) {
+    const isPanel = (viewName === 'panel');
+    document.body.dataset.portraitView = isPanel ? 'panel' : 'canvas';
+    if (this.els.portraitPanelToggleBtn) {
+      this.els.portraitPanelToggleBtn.setAttribute('aria-expanded', isPanel ? 'true' : 'false');
+      this.els.portraitPanelToggleBtn.setAttribute('aria-label', isPanel ? 'Thu gọn bảng điều khiển' : 'Mở bảng điều khiển');
+    }
+    if (isPanel) {
+      this._setPortraitPopupOpen(false);
+    }
+  }
+
+  _setPortraitPopupOpen(isOpen) {
+    document.body.dataset.portraitPopup = isOpen ? 'open' : 'closed';
+    if (this.els.portraitPopup) {
+      this.els.portraitPopup.classList.toggle('open', isOpen);
+      this.els.portraitPopup.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
+    }
+  }
+
+  _hidePortraitPopup() {
+    this._setPortraitPopupOpen(false);
+  }
+
+  _showPortraitAcupointPopup(pt) {
+    if (!pt || !this.els.portraitPopup) return;
+    if (this.els.portraitPopupBadge) {
+      this.els.portraitPopupBadge.textContent = pt.code || '';
+      this.els.portraitPopupBadge.style.display = pt.code ? 'inline-block' : 'none';
+    }
+    if (this.els.portraitPopupTitle) {
+      const han = pt.name_han_viet || pt.name_han || '';
+      this.els.portraitPopupTitle.textContent = `${pt.name_vi || ''}${han ? ` (${han})` : ''}`;
+    }
+    if (this.els.portraitPopupSub) {
+      this.els.portraitPopupSub.textContent = pt.meridian_vi || pt.region_vi || '';
+    }
+    if (this.els.portraitPopupContent) {
+      this.els.portraitPopupContent.innerHTML = `
+        <div class="acupoint-detail-field"><span class="field-label">Định vị giải phẫu</span> <span class="field-value">${pt.location_vi || 'Đang cập nhật'}</span></div>
+        <div class="acupoint-detail-field"><span class="field-label">Độ sâu, hướng kim</span> <span class="field-value">${pt.depth_mm || ''}${pt.direction_vi ? ` • ${pt.direction_vi}` : ''}</span></div>
+        <div class="acupoint-detail-field"><span class="field-label">Cảm giác đắc khí</span> <span class="field-value">${pt.deqi_vi || 'Tê, tức, nặng, căng lan theo kinh lạc.'}</span></div>
+        ${pt.indications_vi ? `<div class="acupoint-detail-field"><span class="field-label">Chỉ định</span> <span class="field-value">${pt.indications_vi}</span></div>` : ''}
+        ${pt.safety_vi ? `
+          <div class="acupoint-safety-box">
+            <div class="safety-label">Lưu ý an toàn</div>
+            <div class="safety-text">${pt.safety_vi}</div>
+          </div>
+        ` : ''}
+      `;
+    }
+    this._setPortraitPopupOpen(true);
+  }
+
+  _showPortraitMusclePopup(muscle) {
+    if (!muscle || !this.els.portraitPopup) return;
+    if (this.els.portraitPopupBadge) {
+      this.els.portraitPopupBadge.style.display = 'none';
+    }
+    if (this.els.portraitPopupTitle) {
+      this.els.portraitPopupTitle.textContent = muscle.name_vi || muscle.id || 'Cơ giải phẫu';
+    }
+    if (this.els.portraitPopupSub) {
+      this.els.portraitPopupSub.textContent = muscle.name_latin || '';
+    }
+    if (this.els.portraitPopupContent) {
+      const acupointTags = (muscle.acupoints || []).map(ref => {
+        const code = typeof ref === 'string' ? ref : ref.code;
+        const pt = typeof ref === 'string' ? this.appVM?.getAcupoint(ref) : ref;
+        return `<span class="acupoint-item-code">${code}${pt ? ` ${pt.name_vi}` : ''}</span>`;
+      }).join('');
+
+      this.els.portraitPopupContent.innerHTML = `
+        <div class="acupoint-detail-field"><span class="field-label">Nguyên ủy</span> <span class="field-value">${muscle.origin_vi || 'Chưa cập nhật'}</span></div>
+        <div class="acupoint-detail-field"><span class="field-label">Bám tận</span> <span class="field-value">${muscle.insertion_vi || 'Chưa cập nhật'}</span></div>
+        <div class="acupoint-detail-field"><span class="field-label">Động tác</span> <span class="field-value">${muscle.action_vi || 'Chưa cập nhật'}</span></div>
+        <div class="acupoint-detail-field"><span class="field-label">Thần kinh chi phối</span> <span class="field-value">${muscle.innervation_vi || 'Chưa cập nhật'}</span></div>
+        ${acupointTags ? `<div class="acupoint-detail-field"><span class="field-label">Huyệt liên quan</span> ${acupointTags}</div>` : ''}
+      `;
+    }
+    this._setPortraitPopupOpen(true);
+  }
+}
+
+

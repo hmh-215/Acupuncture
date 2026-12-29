@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yếu lược châm cứu hệ đạo dẫn — Mô hình 3D & Video Bài Giảng</title>
+  
+  <!-- Google Fonts: Be Vietnam Pro (UI), Newsreader (Latin giải phẫu) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Newsreader:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/css/theme.css?v=32.6">
+  <link rel="stylesheet" href="assets/css/layout-portrait.css?v=32.6">
+  <link rel="icon" href="data:,">
+
+  <!-- Three.js via ES Module importmap (Local Bundle 100% Offline & Tốc độ cao) -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./assets/libs/three/build/three.module.js",
+      "three/addons/": "./assets/libs/three/examples/jsm/",
+      "fflate": "./assets/libs/three/examples/jsm/libs/fflate.module.js"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div id="app-container">
+
+  <!-- ===================== TOP HEADER & NAVIGATION BAR (UNIFIED ANATOMY THEME) ===================== -->
+  <header class="rail" id="top-nav-bar">
+    <a href="#section-3d-model" class="brand" id="brand-logo">
+      <span class="brand-sub">Yếu lược châm cứu</span>
+      <span class="brand-title">Hệ Đạo Dẫn</span>
+    </a>
+    <nav class="rail-nav" aria-label="Điều hướng chính">
+      <button type="button" id="tab-mode-kinematics" class="rail-item mode-tab active" data-mode="kinematics">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14.5" cy="4" r="2"/><path d="M5 9.5 9 7l4 1.5 2.5 4H19M13 8.500l-2.500 5.500 4 3L14 21.500M10.500 14 8.500 17.500H4.500"/></svg>
+        <span class="rail-text"><span class="rail-label" data-short="Cử động"><span>Động học cử động</span></span><span class="rail-desc">Nhóm cơ theo từng pha</span></span>
+      </button>
+      <button type="button" id="tab-mode-acupoints" class="rail-item mode-tab" data-mode="acupoints">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4" r="2"/><path d="M12 8v7M6 9.500l6-1 6 1M12 15l-3 6.500M12 15l3 6.500"/><circle cx="6" cy="9.500" r="1.300" fill="currentColor"/><circle cx="12" cy="13" r="1.300" fill="currentColor"/><circle cx="15" cy="21" r="1.300" fill="currentColor"/></svg>
+        <span class="rail-text"><span class="rail-label" data-short="Huyệt đạo"><span>Bản đồ huyệt đạo</span></span><span class="rail-desc">90 huyệt toàn thân</span></span>
+      </button>
+      <button type="button" id="tab-mode-therapy" class="rail-item mode-tab" data-mode="therapy">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 4 9 15M17 3l4 4M9 15l-5.500 5.500"/><path d="M4 11c2-1.500 4-1.500 5.500 0M13 19.500c1.500-2 1.500-4 0-5.500"/></svg>
+        <span class="rail-text"><span class="rail-label" data-short="Trị liệu"><span>Châm cứu trị liệu</span></span><span class="rail-desc">13 hội chứng cân cơ</span></span>
+      </button>
+      <button type="button" id="nav-btn-video" class="rail-item nav-tab-btn" data-section="section-video-lectures">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.500"/><path d="m10.500 9.500 4 2.500-4 2.500z" fill="currentColor"/></svg>
+        <span class="rail-text"><span class="rail-label" data-short="Video"><span>Video bài giảng</span></span><span class="rail-desc">Kèm lời giảng</span></span>
+      </button>
+      <button type="button" id="nav-btn-help" class="rail-item nav-tab-btn" data-section="section-help">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.500 9.500a2.500 2.500 0 1 1 3.500 2.300c-.700.300-1 .800-1 1.700M12 16.800v.100"/></svg>
+        <span class="rail-text"><span class="rail-label" data-short="Trợ giúp"><span>Trợ giúp</span></span><span class="rail-desc">Cách điều khiển mô hình</span></span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- ===================== SECTION 1: MÔ HÌNH 3D HỆ ĐẠO DẪN ===================== -->
+  <main class="app-layout" id="section-3d-model">
+
+    <!-- LEFT: 3D Viewport -->
+    <section class="viewport-column">
+      <div class="stage-head">
+        <h1 class="stage-title" id="stage-title">Chọn một cử động</h1>
+        <!-- Chú giải chế độ 1: bấm để lọc vai trò cơ -->
+        <div id="viewport-legend-card" class="viewport-legend-card" role="group" aria-label="Lọc theo vai trò cơ">
+          <button type="button" class="viewport-legend-item" data-role="agonist" title="Chỉ xem cơ chủ vận (Agonist). Bấm lại để xem tất cả"><span class="viewport-legend-dot dot-agonist"></span>Chủ vận</button>
+          <button type="button" class="viewport-legend-item" data-role="antagonist" title="Chỉ xem cơ đối vận (Antagonist). Bấm lại để xem tất cả"><span class="viewport-legend-dot dot-antagonist"></span>Đối vận</button>
+          <button type="button" class="viewport-legend-item" data-role="synergist" title="Chỉ xem cơ hiệp đồng (Synergist). Bấm lại để xem tất cả"><span class="viewport-legend-dot dot-synergist"></span>Hiệp đồng</button>
+          <button type="button" class="viewport-legend-item" data-role="stabilizer" title="Chỉ xem cơ ổn định (Stabilizer). Bấm lại để xem tất cả"><span class="viewport-legend-dot dot-stabilizer"></span>Ổn định</button>
+        </div>
+        <!-- Chú giải chế độ 2 -->
+        <div id="viewport-legend-acupoints" class="viewport-legend-card" style="display:none;">
+          <span class="legend-note"><span class="viewport-legend-dot dot-acupoint-marker"></span>Huyệt vị</span>
+          <span class="legend-note"><span class="viewport-legend-dot dot-nervous"></span>Hệ thần kinh</span>
+          <span class="legend-note"><span class="viewport-legend-dot dot-ghost"></span>Hệ cơ làm mờ</span>
+        </div>
+        <!-- Chú giải chế độ 3: bấm để lọc vai trò trị liệu -->
+        <div id="viewport-legend-therapy" class="viewport-legend-card" role="group" aria-label="Lọc theo vai trò trị liệu" style="display:none;">
+          <button type="button" class="viewport-legend-item legend-item-therapy" data-therapy-role="pain" title="Vùng phát sinh co cứng và đau nguyên phát, chứa điểm kích hoạt (Trigger Point)"><span class="viewport-legend-dot dot-pain"></span>Cơ đau chính</button>
+          <button type="button" class="viewport-legend-item legend-item-therapy" data-therapy-role="chain" title="Các cơ cùng chuỗi cân mạc (Kinh Cân) chịu tải trọng bù trừ"><span class="viewport-legend-dot dot-chain"></span>Cơ liên đới</button>
+          <button type="button" class="viewport-legend-item legend-item-therapy" data-therapy-role="antagonist_tight" title="Cơ đối kháng co ngắn mạn tính làm mất cân bằng tư thế"><span class="viewport-legend-dot dot-antagonist-tight"></span>Cơ co rút đối ứng</button>
+          <button type="button" class="viewport-legend-item legend-item-therapy" data-therapy-role="acupoint" title="Huyệt vị theo mã WHO"><span class="viewport-legend-dot dot-acupoint-marker"></span>Huyệt đặc trị</button>
+        </div>
+      </div>
+
+      <div id="three-container" class="three-container">
+        <div id="loading-overlay" class="loading-overlay">
+          <div class="spinner"></div>
+          <p>Đang tải hệ cơ</p>
+        </div>
+        <div id="hover-tooltip" class="hover-tooltip" style="display:none;"></div>
+      </div>
+
+      <!-- Thanh điều khiển dưới mô hình -->
+      <div class="dock">
+        <div id="movement-player" class="movement-player" style="display:none;">
+          <button type="button" id="movement-play-btn" class="movement-play-btn" aria-label="Phát">
+            <svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            <svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+          </button>
+          <div class="player-main">
+            <div class="player-phase" id="player-phase"></div>
+            <input type="range" id="movement-progress" class="slider" min="0" max="100" value="0" aria-label="Tiến trình cử động">
+            <div id="phase-track" class="phase-track" role="group" aria-label="Các pha của cử động"></div>
+          </div>
+        </div>
+        <div class="dock-tools">
+          <div id="movement-views" class="movement-views" style="display:none;">
+            <button type="button" class="movement-view-btn" data-view="front">Nhìn trước</button>
+            <button type="button" class="movement-view-btn" data-view="back">Nhìn sau</button>
+          </div>
+          <div class="layer-control-card" id="card-control-muscle">
+            <label class="toggle-label"><input type="checkbox" id="toggle-muscles" checked><span>Hệ cơ</span></label>
+            <input type="range" id="slider-muscle-opacity" min="5" max="100" value="100" class="slider" aria-label="Độ đậm của hệ cơ">
+            <span id="val-muscle-opacity" class="slider-num">100%</span>
+          </div>
+          <div class="layer-control-card" id="card-control-nervous">
+            <label class="toggle-label"><input type="checkbox" id="toggle-nervous"><span>Hệ thần kinh</span></label>
+            <input type="range" id="slider-nervous-opacity" min="5" max="100" value="90" class="slider" aria-label="Độ đậm của hệ thần kinh">
+            <span id="val-nervous-opacity" class="slider-num">90%</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT: Info Panels -->
+    <aside class="info-column">
+
+      <!-- SCROLLABLE BODY OF RIGHT PANEL -->
+      <div class="info-column-body">
+
+        <!-- ==================== CHẾ ĐỘ 1: ĐỘNG HỌC CỬ ĐỘNG ==================== -->
+        <div id="mode-1-container">
+          <!-- Movement Selector Card -->
+          <div class="card" id="movement-card">
+            <div id="movement-browser" class="movement-browser">
+              <h2 class="card-title">Chọn cử động</h2>
+              <div class="search-box expandable-search" id="movement-search-box">
+              <div class="search-input-wrapper">
+                <input type="text" id="search-input" placeholder="Tìm theo cử động hoặc tên cơ" aria-label="Tìm cử động" class="search-input" autocomplete="off" spellcheck="false">
+                <button type="button" id="btn-clear-search" class="search-clear-btn" title="Xóa tìm kiếm" aria-label="Xóa tìm kiếm" style="display:none;">✕</button>
+              </div>
+              <div id="search-results-dropdown" class="search-results-dropdown" style="display:none;">
+                <div class="search-results-header">
+                  <span class="search-results-count" id="search-results-count">0 kết quả</span>
+                  <span class="search-results-hint">Nhấn vào để chọn</span>
+                </div>
+                <ul class="search-results-list" id="search-results-list">
+                  <!-- Populated dynamically -->
+                </ul>
+              </div>
+            </div>
+            <select id="movement-select" hidden aria-hidden="true">
+                <option value="">— Chọn chuyển động mẫu —</option>
+              </select>
+              <div id="movement-list" class="movement-list"></div>
+            </div>
+            <div id="movement-info" class="movement-info" style="display:none;">
+              <button type="button" id="btn-change-movement" class="btn btn-back">Đổi cử động khác</button>
+              <p id="movement-desc" class="movement-desc"></p>
+              <dl class="movement-meta">
+                <div><dt>Mặt phẳng</dt><dd id="movement-plane"></dd></div>
+                <div><dt>Biên độ</dt><dd id="movement-rom"></dd></div>
+              </dl>
+              <h2 class="card-title">Chu kỳ chuyển động</h2>
+              <div id="movement-phases" class="phases-container"></div>
+            </div>
+          </div>
+
+          <!-- Active Muscles List -->
+          <div class="card" id="muscles-card">
+            <div class="card-title-row">
+              <h2 class="card-title">Nhóm cơ tham gia</h2>
+              <button type="button" class="filter-status-tag" id="current-filter-badge" data-role="all" title="Bấm vào Chú giải phân vai cơ trên mô hình 3D để lọc vai trò (hoặc bấm vào đây để đặt lại Tất cả)">Tất cả</button>
+            </div>
+            <ul id="muscle-list" class="muscle-list">
+              <li class="muscle-placeholder">Chọn một cử động để xem vai trò từng nhóm cơ</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- ==================== CHẾ ĐỘ 2: BẢN ĐỒ HUYỆT ĐẠO 3D ==================== -->
+        <div id="mode-2-container" style="display:none;">
+          <div class="card" id="acupoint-map-card">
+            <div class="card-header-with-badge">
+              <h2 class="card-title">Tra cứu huyệt đạo</h2>
+            </div>
+
+            <!-- Search Input -->
+            <div class="search-box">
+              <input type="text" id="search-acupoint-input" placeholder="Tên huyệt, mã LI-4, đau đầu..." aria-label="Tìm huyệt" class="search-input">
+            </div>
+
+            <!-- Region Filter Bar -->
+            <div class="region-filter-bar" id="acupoint-region-filters">
+              <button class="region-pill active" data-region="all">Tất cả (90)</button>
+              <button class="region-pill" data-region="head_neck">Đầu, mặt, cổ (20)</button>
+              <button class="region-pill" data-region="lower_limb">Chi dưới (25)</button>
+              <button class="region-pill" data-region="upper_limb">Chi trên (18)</button>
+              <button class="region-pill" data-region="chest_abdomen">Ngực, bụng (8)</button>
+              <button class="region-pill" data-region="back_lumbar">Lưng, cùng (19)</button>
+            </div>
+
+            <!-- Status / Active Count -->
+            <div class="acupoints-count-status">
+              <span>Đang hiện <strong id="lbl-active-acupoint-count">90</strong> huyệt trên mô hình</span>
+            </div>
+
+            <!-- Interactive Acupoint List -->
+            <div class="acupoints-scroll-list" id="acupoint-map-list">
+              <!-- Populated dynamically by UIView.js -->
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== CHẾ ĐỘ 3: CHÂM CỨU TRỊ LIỆU & CHUỖI KINH CÂN ==================== -->
+        <div id="mode-3-container" style="display:none;">
+          <div class="card" id="acupuncture-card">
+            <h2 class="card-title">Chọn vùng đau, hội chứng</h2>
+            <select id="chain-select" aria-label="Chọn hội chứng" class="select-input">
+              <option value="">— Chọn bệnh lý cân cơ / điểm đau —</option>
+            </select>
+
+            <!-- Chain Information -->
+            <div id="chain-info" class="chain-info-box" style="display:none;">
+              <div class="chain-field">
+                <div class="chain-field-title">Chuỗi cơ cân và kinh cân</div>
+                <p id="chain-myofascial"></p>
+                <p id="chain-meridian"></p>
+              </div>
+              <div class="chain-field">
+                <div class="chain-field-title">Cơ chế cơ sinh học</div>
+                <p id="chain-biomechanics"></p>
+              </div>
+              <div class="chain-field">
+                <div class="chain-field-title">Phác đồ thủ pháp Đạo Dẫn</div>
+                <p id="chain-protocol"></p>
+              </div>
+            </div>
+
+            <!-- Acupoints Interactive List -->
+            <div id="chain-acupoint-section" class="acupoint-section" style="display:none;">
+              <h3 class="section-title">Huyệt vị đặc trị</h3>
+              <div id="chain-acupoints-list" class="acupoint-interactive-list"></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Muscle Detail Panel (shown when clicking a muscle) -->
+        <div class="card" id="muscle-detail-card" style="display:none;">
+          <div class="card-header">
+            <h2 class="card-title" id="detail-muscle-name">—</h2>
+            <button id="btn-close-detail" class="btn-icon" title="Đóng" aria-label="Đóng">✕</button>
+          </div>
+          <p id="detail-muscle-latin" class="detail-latin"></p>
+          <div class="detail-grid">
+            <div class="detail-row">
+              <strong>Nguyên ủy:</strong>
+              <span id="detail-origin"></span>
+            </div>
+            <div class="detail-row">
+              <strong>Bám tận:</strong>
+              <span id="detail-insertion"></span>
+            </div>
+            <div class="detail-row">
+              <strong>Tác dụng:</strong>
+              <span id="detail-action"></span>
+            </div>
+            <div class="detail-row">
+              <strong>Thần kinh:</strong>
+              <span id="detail-innervation"></span>
+            </div>
+            <div class="detail-row">
+              <strong>Mạch máu:</strong>
+              <span id="detail-blood"></span>
+            </div>
+          </div>
+          <!-- Related Acupoints -->
+          <div class="acupoint-section">
+            <h3 class="section-title">Huyệt vị liên quan</h3>
+            <ul id="detail-acupoints" class="acupoint-list"></ul>
+          </div>
+        </div>
+    </aside>
+
+    <!-- MOBILE PORTRAIT PANEL TOGGLE BUTTON (Double Chevron Circle - Chỉ hiển thị ở Portrait Mobile) -->
+    <button type="button" id="portrait-panel-toggle" class="portrait-panel-toggle" aria-label="Mở bảng điều khiển" aria-expanded="false">
+      <span class="icon-expand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg><span id="portrait-toggle-label">Chọn cử động, xem nhóm cơ</span></span>
+      <span class="icon-collapse"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><span>Xem mô hình 3D</span></span>
+    </button>
+
+    <!-- MOBILE PORTRAIT FOCUSED 1/3 BOTTOM POPUP (Chi tiết cơ hoặc huyệt khi chạm trực tiếp trên 3D ở Portrait) -->
+    <aside id="portrait-detail-popup" class="portrait-detail-popup organ-drawer panel" aria-hidden="true">
+      <div class="drawer-header">
+        <div>
+          <span id="portrait-popup-badge" class="detail-badge-code" style="display:none;"></span>
+          <h2 id="portrait-popup-title" class="organ-title">Chi tiết giải phẫu</h2>
+          <div id="portrait-popup-sub" class="drawer-latin latin"></div>
+        </div>
+        <button type="button" id="portrait-popup-close" class="drawer-close-btn" title="Đóng" aria-label="Đóng">✕</button>
+      </div>
+      <div id="portrait-popup-content" class="drawer-scroll-body"></div>
+    </aside>
+  </main>
+
+  <!-- ===================== SECTION 2: VIDEO THUYẾT MINH BÀI GIẢNG ===================== -->
+  <main class="video-lectures-layout" id="section-video-lectures" style="display: none;">
+    <!-- LEFT: Video Player Column -->
+    <section class="video-player-column">
+      <div class="video-player-card">
+        <!-- Active Chapter Title Header -->
+        <div class="video-header-bar">
+          <div class="video-chapter-badge" id="video-active-badge"></div>
+          <h2 class="video-active-title" id="video-active-title"></h2>
+          <div class="video-active-meta">
+            <span id="video-duration-row">Thời lượng <strong id="video-active-duration"></strong></span>
+          </div>
+        </div>
+
+        <!-- 16:9 Video Canvas / Player Area -->
+        <div class="video-screen-container" id="video-screen-container">
+          <!-- Video Element (Trình phát HTML5 chính thức) -->
+          <video id="html5-video-player" class="native-video-player" playsinline controls preload="metadata" style="display: none; width: 100%; height: 100%; background: #000;"></video>
+
+          <!-- Hiển thị khi bài giảng chưa có video -->
+          <div class="video-placeholder-screen" id="video-placeholder-screen">
+            <p class="video-placeholder-tag">Bài này chưa có video</p>
+            <h3 class="video-placeholder-heading" id="placeholder-heading"></h3>
+            <p class="video-placeholder-sub">Bạn vẫn đọc được phần tóm tắt ở bên dưới.</p>
+          </div>
+        </div>
+
+        <!-- Lời giảng chạy theo video -->
+        <div class="live-transcript" id="live-transcript">
+          <div class="live-transcript-bar">
+            <h3 class="live-transcript-heading">Lời giảng</h3>
+            <label class="vtool-checkbox-label" id="live-follow-label">
+              <input type="checkbox" id="chk-rt-autoscroll" checked>
+              <span>Cuộn theo video</span>
+            </label>
+          </div>
+          <div class="live-transcript-list" id="live-transcript-list" tabindex="0" aria-label="Lời giảng, bấm vào câu để tua video"></div>
+        </div>
+
+        <!-- Video Lecture Tabs: Summary, Micro-Shots, Transcript -->
+        <div class="video-tabs-card">
+          <div class="video-tab-nav">
+            <button class="vtab-btn active" data-vtab="tab-vsummary">Tóm tắt</button>
+            <button class="vtab-btn" data-vtab="tab-vshots" id="vtab-btn-shots">Phân đoạn</button>
+          </div>
+
+          <!-- Content Tab 1: Summary -->
+          <div class="vtab-content active" id="tab-vsummary">
+            <div class="vtab-text-block">
+              <h4 class="vtab-subheading">Nội dung cốt lõi</h4>
+              <p id="vtab-summary-text" class="vtab-body-text"></p>
+              <div class="vtab-callout-box">
+                <strong>Ứng dụng tham khảo</strong>
+                <p id="vtab-clinical-note">Hiểu rõ cơ chế co cơ giúp tối ưu hóa góc châm, độ sâu và kỹ thuật đắc khí nhằm hóa giải vòng xoắn co cứng cơ mạn tính.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Content Tab 2: Micro-Shots -->
+          <div class="vtab-content" id="tab-vshots" style="display: none;">
+            <div class="vtab-shots-list" id="vtab-shots-list">
+              <!-- Rendered dynamically from lectures.json -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT: Các chương, bấm để mở danh sách video con -->
+    <aside class="video-playlist-column" id="video-playlist-column">
+      <div class="playlist-card">
+        <div class="playlist-head">
+          <button type="button" class="btn-toggle-chapters" id="btn-toggle-chapters" aria-controls="playlist-items-list" aria-expanded="true" aria-label="Ẩn danh sách chương" title="Ẩn danh sách chương">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M15.2 2H8a6 6 0 0 0-6 6v8a6 6 0 0 0 6 6h7.2zM16.8 2.06A6 6 0 0 1 22 8v8a6 6 0 0 1-5.2 5.94z"/><path class="toggle-chevron" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="m7.4 8.8 3.2 3.2-3.2 3.2"/></svg>
+          </button>
+          <h3 class="playlist-heading">Các chương</h3>
+        </div>
+        <input type="text" id="playlist-search-input" placeholder="Tìm video hoặc lời giảng" aria-label="Tìm video hoặc lời giảng" class="playlist-search-input">
+        <div class="playlist-items-list" id="playlist-items-list"></div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- ===================== SECTION 3: TRỢ GIÚP (HƯỚNG DẪN THAO TÁC) ===================== -->
+  <main class="help-section-layout" id="section-help" style="display: none;">
+    <div class="help-container">
+      
+      <!-- Header Banner -->
+      <header class="help-header">
+        <h1 class="help-title">Cách điều khiển mô hình 3D</h1>
+        <p class="help-subtitle">Dùng chuột hoặc cảm ứng để xoay, phóng to và tra cứu cơ, huyệt ngay trên mô hình.</p>
+      </header>
+
+      <!-- Grid of Help Guides (Rút gọn 2 cột đồng bộ anatomy-theme) -->
+      <div class="help-grid">
+
+        <!-- Card 1: Điều khiển góc nhìn 3D -->
+        <article class="help-card layer-card">
+          <div class="help-card-header">
+            <h2 class="help-card-title">Góc nhìn</h2>
+          </div>
+          <ul class="help-feature-list">
+            <li>
+              <div class="help-key-badge">Xoay 360°</div>
+              <div class="help-feature-text">Giữ và kéo <strong>chuột trái</strong>, hoặc <strong>vuốt 1 ngón tay</strong> trên màn hình.</div>
+            </li>
+            <li>
+              <div class="help-key-badge">Thu, phóng</div>
+              <div class="help-feature-text">Cuộn <strong>con lăn chuột</strong>, hoặc <strong>chụm / mở 2 ngón tay</strong>.</div>
+            </li>
+            <li>
+              <div class="help-key-badge">Dời tâm nhìn</div>
+              <div class="help-feature-text">Giữ và kéo <strong>chuột phải</strong> (hoặc <code>Shift</code> + chuột trái), hoặc <strong>kéo 2 ngón tay</strong>.</div>
+            </li>
+            <li>
+              <div class="help-key-badge">Xem chi tiết</div>
+              <div class="help-feature-text">Rê chuột hoặc <strong>chạm trực tiếp</strong> vào bắp cơ hoặc điểm huyệt trên 3D để xem hồ sơ giải phẫu và độ sâu châm kim.</div>
+            </li>
+          </ul>
+        </article>
+
+        <!-- Card 2: Chế độ, Bảng điều khiển & Điện thoại -->
+        <article class="help-card layer-card">
+          <div class="help-card-header">
+            <h2 class="help-card-title">Chế độ, bộ lọc và điện thoại</h2>
+          </div>
+          <ul class="help-feature-list">
+            <li>
+              <div class="help-key-badge badge-mode">Đổi chế độ</div>
+              <div class="help-feature-text">Dùng thanh đỏ (bên trái trên máy tính, dưới cùng trên điện thoại) để chuyển giữa <strong>Động học cử động</strong>, <strong>Bản đồ huyệt đạo</strong> và <strong>Châm cứu trị liệu</strong>.</div>
+            </li>
+            <li>
+              <div class="help-key-badge">Lọc</div>
+              <div class="help-feature-text">Bấm các nhãn màu <strong>Chủ vận, Đối vận, Hiệp đồng, Ổn định</strong> phía trên mô hình để lọc nhóm cơ; bấm từng huyệt trong danh sách để mở thông tin.</div>
+            </li>
+            <li>
+              <div class="help-key-badge">Trên điện thoại</div>
+              <div class="help-feature-text">Nút phát nằm ngay dưới mô hình. Bấm thanh trắng chữ đỏ ở dưới để mở danh sách và thông tin, hoặc chạm vào cơ, huyệt trên mô hình để xem nhanh.</div>
+            </li>
+            <li>
+              <div class="help-key-badge">Xem chuyển động</div>
+              <div class="help-feature-text">Bấm nút phát dưới mô hình, kéo thanh tiến trình, hoặc bấm vào một <strong>pha</strong> để nhảy thẳng tới đoạn đó.</div>
+            </li>
+          </ul>
+        </article>
+
+      </div>
+
+      <!-- Quick Action Navigation Bar at Bottom of Help -->
+      <div class="help-footer-actions">
+        <button type="button" class="btn btn-primary help-btn-action" id="btn-help-go-3d">Mở mô hình 3D</button>
+        <button type="button" class="btn btn-secondary help-btn-action" id="btn-help-go-video">Xem video bài giảng</button>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ===================== BOTTOM MEDICAL DISCLAIMER & FOOTER BAR ===================== -->
+  <footer class="disclaimer" aria-label="Lưu ý miễn trừ trách nhiệm y khoa">
+    <p>Nội dung chỉ mang tính chất tham khảo, <strong>không phải chỉ thị của bác sĩ hay chuyên gia</strong>.</p>
+    <details>
+      <summary>Lưu ý đầy đủ, nguồn</summary>
+      <p>Ứng dụng 3D phục vụ mục đích <em>giáo dục, đào tạo &amp; tham khảo trực quan</em> về giải phẫu cơ sinh học, chuỗi kinh cân và định vị huyệt đạo WHO, chỉ mang tính chất tham khảo, <strong>không phải chỉ thị của bác sĩ hay chuyên gia</strong> và không thay thế cho chẩn đoán hay chỉ định y khoa chính thức. Mô hình 3D: <a href="https://z-anatomy.com" target="_blank" rel="noopener">Z-Anatomy</a> (CC BY-SA 4.0) • Dữ liệu: Giáo trình ĐHYHN, Netter, TA2 &amp; Yếu Lược Châm Cứu Hệ Đạo Dẫn.</p>
+    </details>
+  </footer>
+
+  </div><!-- /#app-container -->
+
+  <!-- App Entry Point (v32.6) -->
+  <script type="module" src="app.js?v=32.6"></script>
+</body>
+</html>
