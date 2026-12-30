@@ -952,11 +952,10 @@ export class SceneView {
                 this.muscleMeshMap.get(mappedId).push(child);
               }
 
-              const subId = this._mapSubMuscleId(child.name);
-              if (subId) {
+              this._mapSubMuscleIds(child.name).forEach(subId => {
                 if (!this.muscleMeshMap.has(subId)) this.muscleMeshMap.set(subId, []);
                 this.muscleMeshMap.get(subId).push(child);
-              }
+              });
             }
           });
 
@@ -1243,12 +1242,40 @@ export class SceneView {
 
   /**
    * Một số cơ có các phần làm việc ngược vai nhau (ngực lớn: phần đòn gập vai, phần ức sườn hạ tay).
-   * Trả về mã phụ để tô màu riêng từng phần, không thay đổi mã chính của mesh.
+   * Mục Trị liệu cũng cần gọi tên từng cơ riêng (cơ thon, cơ sấp tròn...).
+   * Trả về các mã phụ để tô màu riêng, không thay đổi mã chính của mesh.
    */
-  _mapSubMuscleId(name) {
+  _mapSubMuscleIds(name) {
     const n = (name || '').toLowerCase().replace(/_/g, ' ');
-    if (!n.includes('pectoralis major')) return null;
-    return n.includes('clavicular head') ? 'pectoralis_major_clavicular' : 'pectoralis_major_sternocostal';
+    if (n.includes('pectoralis major')) {
+      return [n.includes('clavicular head') ? 'pectoralis_major_clavicular' : 'pectoralis_major_sternocostal'];
+    }
+    if (n.includes('plantar aponeurosis')) return ['plantar_fascia'];
+    if (/sheath|bursa|fascia[lr]?$|retinaculum/.test(n)) return [];
+
+    const ids = [];
+    if (n.includes('pectoralis minor')) ids.push('pectoralis_minor');
+    if (n.includes('extensor carpi radialis brevis')) ids.push('extensor_carpi_radialis_brevis');
+    if (n.includes('extensor carpi radialis longus')) ids.push('extensor_carpi_radialis_longus');
+    if (/^extensor digitorum[lr]?$/.test(n)) ids.push('extensor_digitorum');
+    if (n.includes('pronator teres')) ids.push('pronator_teres');
+    if (n.includes('flexor carpi radialis')) ids.push('flexor_carpi_radialis');
+    if (n.includes('flexor carpi ulnaris')) ids.push('flexor_carpi_ulnaris');
+    if (n.includes('palmaris longus')) ids.push('palmaris_longus');
+    if (n.includes('flexor digitorum superficialis') || n.includes('flexor digitorum profundus')) ids.push('finger_flexors');
+    if (n.includes('tensor fasciae latae')) ids.push('tensor_fasciae_latae');
+    if (n.includes('vastus lateralis')) ids.push('vastus_lateralis');
+    if (n.includes('vastus medialis')) ids.push('vastus_medialis');
+    if (n.includes('gracilis')) ids.push('gracilis');
+    if (n.includes('sartorius')) ids.push('sartorius');
+    if (n.includes('adductor magnus')) ids.push('adductor_magnus');
+    if (n.includes('fibularis longus')) ids.push('peroneus_longus');
+    if (n.includes('tibialis posterior')) ids.push('tibialis_posterior');
+    if (n.includes('soleus')) ids.push('soleus');
+    if (n.includes('semitendinosus')) ids.push('semitendinosus', 'hamstrings');
+    if (n.includes('semimembranosus')) ids.push('semimembranosus', 'hamstrings');
+    if (n.includes('biceps femoris')) ids.push('hamstrings');
+    return ids;
   }
 
   _updateLoadingText(text) {

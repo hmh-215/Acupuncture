@@ -1,7 +1,7 @@
 import { Observable } from './Observable.js?v=12.0';
 import { SceneViewModel } from './SceneViewModel.js?v=30.0';
 import { MovementViewModel } from './MovementViewModel.js?v=30.0';
-import { AcupointMapViewModel } from './AcupointMapViewModel.js?v=30.0';
+import { AcupointMapViewModel } from './AcupointMapViewModel.js?v=34.0';
 import { AcupunctureViewModel } from './AcupunctureViewModel.js?v=30.0';
 
 /**
@@ -44,9 +44,9 @@ export class AppViewModel extends Observable {
       const [muscles, movements, acupoints, bones, chains, registry] = await Promise.all([
         fetch('./data/muscles.json?v=30.0').then(r => r.json()),
         fetch('./data/movements.json?v=30.0').then(r => r.json()),
-        fetch('./data/acupoints.json?v=33.1').then(r => r.json()),
+        fetch('./data/acupoints.json?v=34.0').then(r => r.json()),
         fetch('./data/bone-mapping.json?v=30.0').then(r => r.json()),
-        fetch('./data/acupuncture-chains.json?v=33.2').then(r => r.json()),
+        fetch('./data/acupuncture-chains.json?v=34.0').then(r => r.json()),
         fetch('./data/mesh-joint-registry.json?v=30.0').then(r => r.json()).catch(() => ({}))
       ]);
       
@@ -54,6 +54,10 @@ export class AppViewModel extends Observable {
       this.movementData = movements;
       this.acupointData = acupoints;
       this.boneMapping = bones;
+      // Hội chứng chỉ ghi mã huyệt; tên, vị trí, cảnh báo lấy chung một nguồn từ acupoints.json
+      Object.values(chains).forEach(chain => {
+        chain.acupoints = (chain.acupoints || []).map(code => acupoints[code]).filter(Boolean);
+      });
       this.chainsData = chains;
       this.meshJointRegistry = registry || {};
       

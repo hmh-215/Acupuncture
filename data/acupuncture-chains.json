@@ -38,68 +38,31 @@
       }
     ],
     "acupoints": [
+      "GB-21",
+      "GB-20",
+      "SI-11",
+      "BL-11"
+    ],
+    "guideline_codes": [
+      "GB-20",
+      "GB-21",
+      "GV-14",
+      "BL-10",
+      "LI-10",
+      "LI-4",
+      "LU-7",
+      "SI-3",
+      "TE-5",
+      "BL-11"
+    ],
+    "guideline_vi": "Hội chứng cổ vai cánh tay: Phong Trì (GB-20), Kiên Tỉnh (GB-21), Đại Chùy (GV-14), Thiên Trụ (BL-10), Thủ Tam Lý (LI-10), Hợp Cốc (LI-4), Liệt Khuyết (LU-7), Hậu Khê (SI-3), Ngoại Quan (TE-5), Giáp Tích C4 đến C7 và A thị huyệt. Thể can thận hư thêm Đại Trữ (BL-11), Thái Khê (KI-3), Huyền Chung (GB-39).",
+    "sources": [
       {
-        "code": "GB-21",
-        "name_vi": "Kiên Tỉnh",
-        "name_han": "肩井",
-        "position_3d": {
-          "x": -0.88,
-          "y": 14.78,
-          "z": -0.6
-        },
-        "location_vi": "Điểm giữa đường nối mỏm gai đốt sống C7 (Đại Chùy) và mỏm cùng vai, ngay trên gờ cao nhất của Cơ Thang.",
-        "depth_mm": "10 - 20 mm",
-        "direction_vi": "CẤM châm sâu hướng vào trong ngực.",
-        "deqi_vi": "Cảm giác tê tức nặng vùng vai, lan truyền xuống góc trên xương bả vai và mặt ngoài cánh tay.",
-        "safety_vi": "CẢNH BÁO AN TOÀN TUYỆT ĐỐI: Dưới đáy huyệt là đỉnh màng phổi (Cupula pleurae). Châm thẳng quá sâu > 25mm có nguy cơ đâm thủng màng phổi gây TRÀN KHÍ MÀNG PHỔI CẤP. Cấm dùng cho phụ nữ có thai (kích thích co bóp tử cung)."
-      },
-      {
-        "code": "GB-20",
-        "name_vi": "Phong Trì",
-        "name_han": "風池",
-        "position_3d": {
-          "x": -0.34,
-          "y": 16.0,
-          "z": -0.7
-        },
-        "location_vi": "Hõm dưới xương chẩm, bờ ngoài Cơ Thang, bờ trong Cơ Ức đòn chũm.",
-        "depth_mm": "15 - 25 mm",
-        "direction_vi": "Mũi kim hướng về phía hốc mắt đối diện hoặc chóp mũi.",
-        "deqi_vi": "Tê tức sâu đáy sọ, lan lên đỉnh đầu hoặc thái dương.",
-        "safety_vi": "CẢNH BÁO AN TOÀN: Cấm châm chếch lên trên quá sâu vì có thể xuyên qua màng chẩm đội chạm hành tủy và bó mạch đốt sống gây đột quỵ."
-      },
-      {
-        "code": "SI-11",
-        "name_vi": "Thiên Tông",
-        "name_han": "天宗",
-        "position_3d": {
-          "x": -1.05,
-          "y": 13.88,
-          "z": -1.21
-        },
-        "location_vi": "Tại hố dưới gai xương bả vai, trong cơ Dưới gai, tạo thành tam giác đều với hai góc của gai vai.",
-        "depth_mm": "12 - 20 mm",
-        "direction_vi": "Châm thẳng hoặc xiên, kim chạm bản xương bả vai (thấu cốt pháp).",
-        "deqi_vi": "Tức buốt mạnh tại chỗ lan tỏa khắp mặt sau xương bả vai và mặt sau cánh tay.",
-        "safety_vi": "An toàn cao do có xương bả vai che chắn, điểm vàng giải tỏa Trigger Point của cơ Dưới gai."
-      },
-      {
-        "code": "BL-11",
-        "name_vi": "Đại Trữ",
-        "name_han": "大杼",
-        "position_3d": {
-          "x": -0.37,
-          "y": 14.62,
-          "z": -1.01
-        },
-        "location_vi": "Dưới mỏm gai đốt sống D1 (ngực 1) đo ngang ra 1.5 thốn.",
-        "depth_mm": "10 - 15 mm",
-        "direction_vi": "Châm xiên chếch 45° hướng về phía cột sống, cấm châm thẳng sâu.",
-        "deqi_vi": "Căng tức vùng liên bả vai.",
-        "safety_vi": "Dưới cơ là màng phổi thành ngực, cấm châm thẳng sâu tránh tràn khí màng phổi."
+        "label": "Quyết định 5013/QĐ-BYT (2020), bài “Hội chứng cổ vai cánh tay”",
+        "url": "https://luatvietnam.vn/y-te/quyet-dinh-5013-qd-byt-huong-dan-chan-doan-va-dieu-tri-benh-theo-y-hoc-co-truyen-194863-d1.html"
       }
     ],
-    "treatment_protocol_vi": "Áp dụng kỹ thuật Châm Phân Thứ (châm nhiều hướng trong khối xơ hóa Cơ Thang) kết hợp Tọa Châm tại Kiên Tỉnh để giải phóng áp lực chèn ép nhánh rễ thần kinh phụ (N. accessorius, CN XI)."
+    "technique_vi": "Châm Phân Thứ vùng cơ thang kết hợp Tỏa châm tại Kiên Tỉnh. Tỏa châm là kỹ thuật khóa, giữ vững một điểm, không phải châm sâu."
   },
   "rotator_cuff_impingement": {
     "id": "rotator_cuff_impingement",
@@ -136,68 +99,32 @@
       }
     ],
     "acupoints": [
+      "LI-15",
+      "TE-14",
+      "SI-9",
+      "LI-11"
+    ],
+    "guideline_codes": [
+      "TE-14",
+      "LI-15",
+      "SI-9",
+      "SI-11",
+      "LI-14",
+      "LI-11",
+      "LI-4",
+      "LU-1",
+      "BL-11",
+      "BL-12",
+      "GB-20"
+    ],
+    "guideline_vi": "Viêm quanh khớp vai: Kiên Liêu (TE-14), Kiên Ngung (LI-15), Kiên Trinh (SI-9), Thiên Tông (SI-11), Tý Nhu (LI-14), Khúc Trì (LI-11), Hợp Cốc (LI-4), Trung Phủ (LU-1), Đại Trữ (BL-11), Phong Môn (BL-12), Phong Trì (GB-20) và A thị huyệt.",
+    "sources": [
       {
-        "code": "LI-15",
-        "name_vi": "Kiên Ngung",
-        "name_han": "肩髃",
-        "position_3d": {
-          "x": -1.86,
-          "y": 14.42,
-          "z": -0.06
-        },
-        "location_vi": "Tại hõm trước - ngoài mỏm cùng vai khi cánh tay giạng 90°.",
-        "depth_mm": "15 - 25 mm",
-        "direction_vi": "Châm thẳng chếch nhẹ xuống dưới hướng vào khớp vai.",
-        "deqi_vi": "Đắc khí căng nặng toàn bộ khớp ổ chảo - cánh tay, lan truyền xuống cánh tay.",
-        "safety_vi": "Tránh chọc mạnh vào sụn khớp màng hoạt dịch; châm vào bao khớp giải áp dịch ứ trệ."
-      },
-      {
-        "code": "TE-14",
-        "name_vi": "Kiên Liêu",
-        "name_han": "肩髎",
-        "position_3d": {
-          "x": -1.94,
-          "y": 14.32,
-          "z": -0.74
-        },
-        "location_vi": "Tại hõm sau - ngoài mỏm cùng vai khi cánh tay giạng 90°.",
-        "depth_mm": "15 - 25 mm",
-        "direction_vi": "Châm thẳng hoặc hướng kim vào khe khớp vai.",
-        "deqi_vi": "Cảm giác tê nặng sâu trong chóp xoay sau.",
-        "safety_vi": "An toàn đối với thần kinh nách khi xác định đúng hõm xương."
-      },
-      {
-        "code": "SI-9",
-        "name_vi": "Kiên Trinh",
-        "name_han": "肩貞",
-        "position_3d": {
-          "x": -1.65,
-          "y": 12.7,
-          "z": -0.65
-        },
-        "location_vi": "Phía sau khớp vai, từ nếp gấp nách sau đo thẳng lên 1 thốn.",
-        "depth_mm": "15 - 25 mm",
-        "direction_vi": "Châm thẳng vào bờ sau cơ delta và cơ tròn lớn.",
-        "deqi_vi": "Tê tức lan tỏa ra mặt sau khớp vai.",
-        "safety_vi": "Tránh châm quá sâu hướng vào hõm nách vì có bó mạch thần kinh nách."
-      },
-      {
-        "code": "LI-11",
-        "name_vi": "Khúc Trì",
-        "name_han": "曲池",
-        "position_3d": {
-          "x": -2.62,
-          "y": 11.45,
-          "z": -0.16
-        },
-        "location_vi": "Tại điểm giữa nếp gấp khuỷu tay và lồi cầu ngoài xương cánh tay khi co khuỷu vuông góc.",
-        "depth_mm": "15 - 25 mm",
-        "direction_vi": "Châm thẳng.",
-        "deqi_vi": "Tê tức lan xuống cẳng tay và bàn tay.",
-        "safety_vi": "Huyệt Hợp thuộc Kim, giải nhiệt kháng viêm gân chóp xoay đặc hiệu."
+        "label": "Quyết định 2730/QĐ-BYT (2026), bài “Viêm quanh khớp vai”",
+        "url": "https://luatvietnam.vn/y-te/quyet-dinh-2730-qd-byt-2026-huong-dan-chan-doan-va-dieu-tri-benh-theo-y-hoc-co-truyen-445612-d1.html"
       }
     ],
-    "treatment_protocol_vi": "Sử dụng kỹ thuật Thấu Thích Pháp (Châm Kiên Ngung thấu Tí Nhu hoặc Kiên Liêu thấu Cực Tuyền) kết hợp Động Châm: lưu kim và yêu cầu bệnh nhân chủ động nâng xoay vai nhẹ nhàng để giải dính bao khớp."
+    "technique_vi": "Châm Kiên Ngung thấu Tý Nhu, kết hợp Động châm: người bệnh chủ động nâng, xoay vai nhẹ nhàng theo hướng dẫn của thầy thuốc."
   },
   "sciatica_piriformis_syndrome": {
     "id": "sciatica_piriformis_syndrome",
@@ -234,68 +161,34 @@
       }
     ],
     "acupoints": [
+      "GB-30",
+      "BL-54",
+      "BL-40",
+      "BL-60"
+    ],
+    "guideline_codes": [
+      "GB-30",
+      "BL-54",
+      "BL-40",
+      "BL-60",
+      "BL-23",
+      "BL-25",
+      "BL-36",
+      "BL-37",
+      "BL-57",
+      "GB-31",
+      "GB-34",
+      "GB-39",
+      "GB-40"
+    ],
+    "guideline_vi": "Đau thần kinh tọa. Đau theo kinh Bàng Quang (kiểu rễ S1): Giáp Tích L4 đến S1, Thận Du (BL-23), Đại Trường Du (BL-25), Trật Biên (BL-54), Thừa Phù (BL-36), Ân Môn (BL-37), Ủy Trung (BL-40), Thừa Sơn (BL-57), Côn Lôn (BL-60). Đau theo kinh Đởm (kiểu rễ L5): Giáp Tích L4 đến S1, BL-23, BL-25, Hoàn Khiêu (GB-30), Phong Thị (GB-31), Dương Lăng Tuyền (GB-34), Huyền Chung (GB-39), Khâu Khư (GB-40).",
+    "sources": [
       {
-        "code": "GB-30",
-        "name_vi": "Hoàn Khiêu",
-        "name_han": "環跳",
-        "position_3d": {
-          "x": -1.17,
-          "y": 9,
-          "z": -0.8
-        },
-        "location_vi": "Nằm nghiêng co chân, điểm nối 1/3 ngoài và 2/3 trong của đường nối từ mấu chuyển lớn xương đùi đến mỏm gai đốt sống cùng 4.",
-        "depth_mm": "50 - 75 mm (Kim dài số 3-4 thốn)",
-        "direction_vi": "Châm thẳng hơi chếch vào trong và xuống dưới, xuyên qua cơ mông lớn chạm đến bờ cơ hình lê.",
-        "deqi_vi": "Điện giật phóng thẳng một luồng tê buốt dọc mặt sau đùi xuống tận gót chân (dấu hiệu đắc khí vào bao dây thần kinh tọa).",
-        "safety_vi": "Cần châm kim dài đủ sâu mới tới khối cơ hình lê; khi bệnh nhân có cảm giác điện giật phải dừng đẩy kim và vê nhẹ, không chọc giật liên tục."
-      },
-      {
-        "code": "BL-54",
-        "name_vi": "Trật Biên",
-        "name_han": "秩邊",
-        "position_3d": {
-          "x": -0.7,
-          "y": 9.1,
-          "z": -1.12
-        },
-        "location_vi": "Ngang mỏm gai đốt sống cùng 4 (S4) đo ngang ra 3 thốn.",
-        "depth_mm": "40 - 60 mm",
-        "direction_vi": "Châm thẳng hoặc hơi nghiêng ra ngoài.",
-        "deqi_vi": "Cảm giác tê nặng sâu vùng chậu lan xuống đùi sau.",
-        "safety_vi": "An toàn cao vùng cơ mông dày."
-      },
-      {
-        "code": "BL-40",
-        "name_vi": "Ủy Trung",
-        "name_han": "委中",
-        "position_3d": {
-          "x": -0.72,
-          "y": 4.95,
-          "z": -0.77
-        },
-        "location_vi": "Chính giữa nếp gấp khoeo chân, giữa gân cơ nhị đầu đùi và gân cơ bán mạc.",
-        "depth_mm": "15 - 25 mm",
-        "direction_vi": "Châm thẳng, hoặc chích nặn máu tĩnh mạch khoeo bằng kim tam lăng.",
-        "deqi_vi": "Tức buốt toàn khoeo chân lan xuống bắp chân.",
-        "safety_vi": "Tránh đâm xuyên thẳng vào động mạch khoeo (nằm sâu hơn) và tĩnh mạch khoeo; khi châm sờ mạch đập để tránh."
-      },
-      {
-        "code": "BL-60",
-        "name_vi": "Côn Lôn",
-        "name_han": "崑崙",
-        "position_3d": {
-          "x": -1.11,
-          "y": 1.13,
-          "z": -0.54
-        },
-        "location_vi": "Hõm giữa đỉnh mắt cá ngoài và bờ ngoài gân gót (Achilles).",
-        "depth_mm": "10 - 15 mm",
-        "direction_vi": "Châm thẳng hướng về phía mắt cá trong (thấu Thái Khê).",
-        "deqi_vi": "Tê buốt vùng gót chân và mắt cá ngoài.",
-        "safety_vi": "Huyệt kỵ thai phụ; có tác dụng dẫn khí từ đầu lưng dồn xuống chân giải áp thần kinh."
+        "label": "Quyết định 5013/QĐ-BYT (2020), bài “Đau thần kinh tọa”",
+        "url": "https://luatvietnam.vn/y-te/quyet-dinh-5013-qd-byt-huong-dan-chan-doan-va-dieu-tri-benh-theo-y-hoc-co-truyen-194863-d1.html"
       }
     ],
-    "treatment_protocol_vi": "Áp dụng kỹ thuật Tọa Châm kim sâu 60mm tại Hoàn Khiêu kết hợp Ôn Châm (gắn ngải cứu lên đốc kim) để trừ hàn thấp kinh lạc, giãn mềm cơ hình lê giải phóng dây thần kinh tọa."
+    "technique_vi": "Ôn châm tại Hoàn Khiêu, kết hợp Tỏa châm. Tỏa châm là kỹ thuật khóa, giữ vững một điểm, không phải châm sâu."
   },
   "lumbar_erector_spinae_strain": {
     "id": "lumbar_erector_spinae_strain",
@@ -330,60 +223,40 @@
       }
     ],
     "acupoints": [
+      "BL-23",
+      "BL-25",
+      "EX-B2"
+    ],
+    "guideline_codes": [
+      "BL-23",
+      "BL-25",
+      "EX-B2",
+      "BL-31",
+      "BL-32",
+      "GV-2",
+      "GV-3",
+      "GB-30",
+      "BL-40",
+      "GB-34",
+      "BL-60"
+    ],
+    "guideline_vi": "Đau cột sống thắt lưng. Tại chỗ: A thị huyệt, Giáp Tích vùng thắt lưng, Thượng Liêu (BL-31), Thứ Liêu (BL-32), Thận Du (BL-23), Đại Trường Du (BL-25), Yêu Du (GV-2), Yêu Dương Quan (GV-3). Toàn thân: Hoàn Khiêu (GB-30), Ủy Trung (BL-40), Dương Lăng Tuyền (GB-34), Côn Lôn (BL-60).",
+    "sources": [
       {
-        "code": "BL-23",
-        "name_vi": "Thận Du",
-        "name_han": "腎兪",
-        "position_3d": {
-          "x": -0.34,
-          "y": 10.92,
-          "z": -0.84
-        },
-        "location_vi": "Dưới mỏm gai đốt sống thắt lưng 2 (L2) đo ngang ra 1.5 thốn, trong khối Cơ Dựng Sống.",
-        "depth_mm": "20 - 30 mm",
-        "direction_vi": "Châm thẳng hoặc hơi nghiêng về phía thân đốt sống.",
-        "deqi_vi": "Tê tức nặng sâu vùng thắt lưng, cảm giác ấm lan tỏa.",
-        "safety_vi": "CẤM châm xiên quá sâu ra ngoài vì có nguy cơ đâm vào nhu mô thận hoặc cực dưới của thận."
-      },
-      {
-        "code": "BL-25",
-        "name_vi": "Đại Trường Du",
-        "name_han": "大腸兪",
-        "position_3d": {
-          "x": -0.36,
-          "y": 10.37,
-          "z": -0.86
-        },
-        "location_vi": "Dưới mỏm gai đốt sống thắt lưng 4 (L4, ngang mào chậu) đo ngang ra 1.5 thốn.",
-        "depth_mm": "25 - 35 mm",
-        "direction_vi": "Châm thẳng.",
-        "deqi_vi": "Tê tức sâu lan xuống hông và mông.",
-        "safety_vi": "Huyệt cốt lõi giải phóng co cứng cơ dựng sống đoạn L4-L5."
-      },
-      {
-        "code": "EX-B2",
-        "name_vi": "Hoa Đà Giáp Tích (L2-L5)",
-        "name_han": "華佗夾脊",
-        "position_3d": {
-          "x": -0.25,
-          "y": 9.0,
-          "z": -0.62
-        },
-        "location_vi": "Dưới mỗi mỏm gai đốt sống thắt lưng đo ngang ra 0.5 thốn, ngay sát rãnh gian mỏm gai.",
-        "depth_mm": "20 - 30 mm",
-        "direction_vi": "Châm thẳng hoặc hơi nghiêng nhẹ hướng vào thân đốt sống.",
-        "deqi_vi": "Căng tức sâu từng phân đoạn rễ thần kinh tủy sống.",
-        "safety_vi": "Tác động chọn lọc vào nhánh sau thần kinh gai sống (Dorsal ramus), giải phóng hạch giao cảm."
+        "label": "Quyết định 5013/QĐ-BYT (2020), bài “Đau cột sống thắt lưng”",
+        "url": "https://luatvietnam.vn/y-te/quyet-dinh-5013-qd-byt-huong-dan-chan-doan-va-dieu-tri-benh-theo-y-hoc-co-truyen-194863-d1.html"
       }
     ],
-    "treatment_protocol_vi": "Châm tả nhóm huyệt Hoa Đà Giáp Tích đoạn L3-L5 kết hợp cứu ngải tại Thận Du, kết hợp châm viễn đạo Ủy Trung (BL-40) để dỡ bỏ co cứng cơ thắt lưng theo nguyên lý 'Yêu bối Ủy Trung cầu'."
+    "technique_vi": "Phối hợp Giáp Tích thắt lưng, cứu Thận Du và huyệt ở xa Ủy Trung (BL-40), theo câu 'Yêu bối Ủy Trung cầu'."
   },
   "carpal_tunnel_flexor_strain": {
     "id": "carpal_tunnel_flexor_strain",
     "name_vi": "Hội chứng Ống Cổ Tay & Co Cứng Gân Gập Cẳng Tay",
     "name_en": "Carpal Tunnel Syndrome & Forearm Flexor Hypertonicity",
     "pain_muscles": [
-      "brachioradialis"
+      "finger_flexors",
+      "flexor_carpi_radialis",
+      "palmaris_longus"
     ],
     "myofascial_chain_vi": "Chuỗi Cánh Tay Trước Nông & Sâu (Front Arm Lines)",
     "meridian_chain_vi": "Kinh Cân Thái Âm Phế, Quyết Âm Tâm Bào & Thiếu Âm Tâm",
@@ -406,53 +279,26 @@
       }
     ],
     "acupoints": [
+      "PC-7",
+      "PC-6",
+      "LI-4"
+    ],
+    "guideline_codes": [
+      "PC-7",
+      "PC-8",
+      "EX-UE9",
+      "LI-4",
+      "PC-6",
+      "LI-5"
+    ],
+    "guideline_vi": "Hội chứng ống cổ tay: Đại Lăng (PC-7), Lao Cung (PC-8), Bát Tà (EX-UE9), Hợp Cốc (LI-4), Nội Quan (PC-6), Dương Khê (LI-5).",
+    "sources": [
       {
-        "code": "PC-7",
-        "name_vi": "Đại Lăng",
-        "name_han": "大陵",
-        "position_3d": {
-          "x": -2.72,
-          "y": 8.83,
-          "z": 0.41
-        },
-        "location_vi": "Chính giữa nếp gấp xa nhất cổ tay, giữa gân cơ gan tay lớn và gân cơ gấp chung nông các ngón.",
-        "depth_mm": "8 - 12 mm",
-        "direction_vi": "Châm thẳng hoặc luồn kim dưới dây chằng vòng cổ tay hướng vào ống cổ tay.",
-        "deqi_vi": "Tê buốt lan tỏa theo 3 ngón tay cái, trỏ, giữa (vùng chi phối thần kinh giữa).",
-        "safety_vi": "Không chọc trực tiếp làm tổn thương thân thần kinh giữa; khi bệnh nhân thấy luồng điện giật mạnh lập tức rút nhẹ kim 1mm."
-      },
-      {
-        "code": "PC-6",
-        "name_vi": "Nội Quan",
-        "name_han": "內關",
-        "position_3d": {
-          "x": -2.54,
-          "y": 9.36,
-          "z": 0.29
-        },
-        "location_vi": "Từ nếp gấp cổ tay đo lên 2 thốn, giữa hai gân cơ gan tay dài và gấp cổ tay quay.",
-        "depth_mm": "10 - 15 mm",
-        "direction_vi": "Châm thẳng hoặc thấu Ngoại Quan (TE-5).",
-        "deqi_vi": "Căng tức cẳng tay, lan lên ngực sườn hoặc xuống bàn tay.",
-        "safety_vi": "Huyệt Lạc của Tâm Bào, điều hòa nhịp tim và thư giãn gân mạc cẳng tay."
-      },
-      {
-        "code": "LI-4",
-        "name_vi": "Hợp Cốc",
-        "name_han": "合谷",
-        "position_3d": {
-          "x": -2.87,
-          "y": 8.48,
-          "z": 0.1
-        },
-        "location_vi": "Trên mu bàn tay, giữa xương bàn ngón 1 và 2, tại điểm lồi cao nhất của cơ gian cốt mu tay 1 khi khép ngón cái sát ngón trỏ.",
-        "depth_mm": "12 - 20 mm",
-        "direction_vi": "Châm thẳng hoặc hơi nghiêng về phía lòng bàn tay (thấu Lao Cung).",
-        "deqi_vi": "Tê tức căng mạnh cả mu tay và ngón trỏ.",
-        "safety_vi": "TUYỆT ĐỐI CẤM CHÂM CHO PHỤ NỮ MANG THAI (gây co bóp tử cung mạnh, trụy thai)."
+        "label": "Quyết định 2730/QĐ-BYT (2026), bài “Hội chứng ống cổ tay”",
+        "url": "https://luatvietnam.vn/y-te/quyet-dinh-2730-qd-byt-2026-huong-dan-chan-doan-va-dieu-tri-benh-theo-y-hoc-co-truyen-445612-d1.html"
       }
     ],
-    "treatment_protocol_vi": "Áp dụng kỹ thuật Luồn Kim Dưới Mạc (thấu thích pháp qua ống cổ tay) kết hợp bấm huyệt mở khoang cân mạc cẳng tay trước."
+    "technique_vi": "Bấm huyệt làm mềm cân mạc cẳng tay trước."
   },
   "knee_quadriceps_patellofemoral": {
     "id": "knee_quadriceps_patellofemoral",
@@ -482,68 +328,30 @@
       }
     ],
     "acupoints": [
+      "ST-34",
+      "ST-35",
+      "ST-36",
+      "SP-10"
+    ],
+    "guideline_codes": [
+      "ST-35",
+      "GB-34",
+      "ST-34",
+      "EX-LE4",
+      "SP-9",
+      "SP-10",
+      "BL-40",
+      "ST-40",
+      "ST-36"
+    ],
+    "guideline_vi": "Chưa thấy bài riêng cho đau trước gối. Bài gần nhất là thoái hóa khớp gối: A thị huyệt, Độc Tỵ (ST-35), Tất Nhãn, Dương Lăng Tuyền (GB-34), Lương Khâu (ST-34), Âm Lăng Tuyền (SP-9), Huyết Hải (SP-10), Ủy Trung (BL-40), Phong Long (ST-40), Túc Tam Lý (ST-36).",
+    "sources": [
       {
-        "code": "ST-34",
-        "name_vi": "Lương Khâu",
-        "name_han": "梁丘",
-        "position_3d": {
-          "x": -1.25,
-          "y": 5.6,
-          "z": 0.25
-        },
-        "location_vi": "Bờ trên ngoài xương bánh chè đo thẳng lên 2 thốn, trong rãnh giữa cơ thẳng đùi và cơ rộng ngoài.",
-        "depth_mm": "15 - 25 mm",
-        "direction_vi": "Châm thẳng.",
-        "deqi_vi": "Tê tức mạnh tại chỗ lan xuống khớp gối.",
-        "safety_vi": "Huyệt Khích của kinh Vị, đặc trị giảm đau cấp tính gân cơ tứ đầu đùi."
-      },
-      {
-        "code": "ST-35",
-        "name_vi": "Độc Tỵ",
-        "name_han": "犢鼻",
-        "position_3d": {
-          "x": -1.25,
-          "y": 4.8,
-          "z": 0.28
-        },
-        "location_vi": "Gập gối vuông góc, tại hõm dưới ngoài xương bánh chè (ngoài dây chằng bánh chè).",
-        "depth_mm": "15 - 25 mm",
-        "direction_vi": "Châm xiên hướng mũi kim vào giữa khớp gối.",
-        "deqi_vi": "Tê tức toàn bộ bao khớp gối.",
-        "safety_vi": "Tránh chọc mạnh vào sụn chêm ngoài; giải áp dịch bao hoạt dịch dưới bánh chè."
-      },
-      {
-        "code": "ST-36",
-        "name_vi": "Túc Tam Lý",
-        "name_han": "足三里",
-        "position_3d": {
-          "x": -0.98,
-          "y": 3.95,
-          "z": 0.0
-        },
-        "location_vi": "Dưới Độc Tỵ đo thẳng xuống 3 thốn, cách mào chày 1 khoát ngón tay về phía ngoài (trong Cơ Chày Trước).",
-        "depth_mm": "20 - 30 mm",
-        "direction_vi": "Châm thẳng.",
-        "deqi_vi": "Căng tức sâu tê rần lan xuống mu bàn chân.",
-        "safety_vi": "Huyệt Cường tráng toàn thân, tăng tuần hoàn nuôi dưỡng sụn khớp gối."
-      },
-      {
-        "code": "SP-10",
-        "name_vi": "Huyết Hải",
-        "name_han": "血海",
-        "position_3d": {
-          "x": -0.85,
-          "y": 5.6,
-          "z": 0.25
-        },
-        "location_vi": "Bờ trên trong xương bánh chè đo lên 2 thốn, trong khối cơ rộng trong.",
-        "depth_mm": "15 - 25 mm",
-        "direction_vi": "Châm thẳng.",
-        "deqi_vi": "Tê tức vùng đùi trong.",
-        "safety_vi": "Hoạt huyết hóa ứ, giãn mềm cơ rộng trong."
+        "label": "Quyết định 5013/QĐ-BYT (2020), bài “Thoái hóa khớp gối”",
+        "url": "https://luatvietnam.vn/y-te/quyet-dinh-5013-qd-byt-huong-dan-chan-doan-va-dieu-tri-benh-theo-y-hoc-co-truyen-194863-d1.html"
       }
     ],
-    "treatment_protocol_vi": "Áp dụng kỹ thuật Châm Hạc Đỉnh thấu Độc Tỵ kết hợp điện châm tần số thưa - dày (Dense-Disperse) để giải cơ tứ đầu đùi và kích thích tiết dịch hoạt dịch khớp gối."
+    "technique_vi": "Điện châm tần số thưa, dày để thư giãn cơ tứ đầu đùi."
   },
   "daodan_hand_behind_back_up": {
     "id": "daodan_hand_behind_back_up",
@@ -556,7 +364,7 @@
     ],
     "myofascial_chain_vi": "Chuỗi Cơ Cân Cánh Tay Nông Trước (SFAL) & Chuỗi Cơ Cân Cánh Tay Sâu Sau (DBAL)",
     "meridian_chain_vi": "Kinh Cân Thủ Thái Âm Phế, Thủ Dương Minh Đại Trường & Thủ Thái Dương Tiểu Trường",
-    "biomechanics_vi": "Trích từ Chương 3 'Yếu Lược Châm Cứu Hệ Đạo Dẫn': Vị trí đau ở mặt trước vai thực chất là nạn nhân; nguyên nhân do co cứng cơ ngực lớn và cơ dưới vai khóa chặt xương bả vai ở thế xoay trong và gù ngực (mất thế ngửa D4-D8). Khi cố với tay lên gáy, mấu chuyển cánh tay va chạm vào mỏm cùng vai gây rách vi thể gân chóp xoay.",
+    "biomechanics_vi": "Diễn giải theo Chương 3 'Yếu Lược Châm Cứu Hệ Đạo Dẫn': Vị trí đau ở mặt trước vai thực chất là nạn nhân; nguyên nhân do co cứng cơ ngực lớn và cơ dưới vai khóa chặt xương bả vai ở thế xoay trong và gù ngực (mất thế ngửa D4-D8). Khi cố với tay lên gáy, mấu chuyển cánh tay va chạm vào mỏm cùng vai gây rách vi thể gân chóp xoay.",
     "chain_muscles": [
       {
         "muscleId": "rhomboid_major",
@@ -580,68 +388,19 @@
       }
     ],
     "acupoints": [
+      "SI-9",
+      "SI-10",
+      "LU-1",
+      "BL-13"
+    ],
+    "guideline_codes": [],
+    "guideline_vi": "",
+    "sources": [
       {
-        "code": "SI-9",
-        "name_vi": "Kiên Trinh",
-        "name_han": "肩貞",
-        "position_3d": {
-          "x": -1.55,
-          "y": 13.2,
-          "z": -0.55
-        },
-        "location_vi": "Phía sau dưới khớp vai, từ nếp gấp nách sau đo thẳng lên 1 thốn, bờ sau cơ Delta.",
-        "depth_mm": "15 - 25 mm",
-        "direction_vi": "Châm thẳng hoặc hơi xiên lên trên.",
-        "deqi_vi": "Tê tức mạnh lan khắp vùng bả vai và mặt sau ngoài cánh tay.",
-        "safety_vi": "Giải phóng điểm kẹt bám gân cơ tròn bé và cơ dưới vai; an toàn cao."
-      },
-      {
-        "code": "SI-10",
-        "name_vi": "Nhu Du",
-        "name_han": "臑俞",
-        "position_3d": {
-          "x": -1.6,
-          "y": 13.9,
-          "z": -0.6
-        },
-        "location_vi": "Khi tay buông xuôi, thẳng trên nếp nách sau đo lên, ngay dưới gờ gai xương bả vai.",
-        "depth_mm": "15 - 20 mm",
-        "direction_vi": "Châm thẳng.",
-        "deqi_vi": "Căng tức sâu khớp ổ chảo - cánh tay sau.",
-        "safety_vi": "Điểm vàng giải phóng bao khớp vai sau trong kỹ thuật Tỏa Châm làm vững đai vai."
-      },
-      {
-        "code": "LU-1",
-        "name_vi": "Trung Phủ",
-        "name_han": "中府",
-        "position_3d": {
-          "x": -1.35,
-          "y": 13.95,
-          "z": 0.38
-        },
-        "location_vi": "Ở khoang gian sườn 1, dưới huyệt Vân Môn 1 thốn, cách đường giữa ngực 6 thốn.",
-        "depth_mm": "10 - 15 mm",
-        "direction_vi": "Châm xiên hướng ra ngoài hoặc chếch lên trên, TUYỆT ĐỐI CẤM châm thẳng sâu vào trong ngực.",
-        "deqi_vi": "Tê tức lan ra mặt trước ngoài cánh tay dọc kinh Phế.",
-        "safety_vi": "CẢNH BÁO AN TOÀN: Dưới huyệt là nhu mô phổi. Châm thẳng sâu > 20mm có nguy cơ thủng màng phổi gây TRÀN KHÍ MÀNG PHỔI."
-      },
-      {
-        "code": "BL-13",
-        "name_vi": "Phế Du",
-        "name_han": "肺俞",
-        "position_3d": {
-          "x": -0.37,
-          "y": 14.21,
-          "z": -1.16
-        },
-        "location_vi": "Dưới mỏm gai đốt sống ngực D3 đo ngang ra 1.5 thốn.",
-        "depth_mm": "10 - 15 mm",
-        "direction_vi": "Châm xiên 45° hướng về phía cột sống.",
-        "deqi_vi": "Tức nhẹ vùng liên bả vai.",
-        "safety_vi": "Cấm châm thẳng sâu tránh thủng màng phổi. Giúp mở thế ngửa cột sống ngực D4-D8."
+        "label": "Yếu Lược Châm Cứu Hệ Đạo Dẫn, Ngô Tiến Hưởng (phần vận động; sách không nêu tên huyệt)"
       }
     ],
-    "treatment_protocol_vi": "Áp dụng Phác đồ Đạo Dẫn 4 bước: (1) Tỏa châm SI-10 làm vững đai vai; (2) Giải phóng cơ ngực lớn tại LU-1; (3) Khơi thông cột sống ngực tại BL-13; (4) Động châm SI-9 kết hợp hướng dẫn bệnh nhân tự xoay cánh tay ra sau chạm gáy để bẻ gãy điểm Cân Kết."
+    "technique_vi": "Phần do nhóm biên soạn diễn giải; sách không nêu huyệt và trình tự này. Đang chờ thầy Ngô Tiến Hưởng xác nhận. Tỏa châm SI-10 làm vững đai vai; giải phóng cơ ngực lớn tại LU-1; vùng cột sống ngực tại BL-13; Động châm SI-9 kết hợp tự xoay cánh tay ra sau chạm gáy."
   },
   "daodan_archer_pull_chest_open": {
     "id": "daodan_archer_pull_chest_open",
@@ -654,7 +413,7 @@
     ],
     "myofascial_chain_vi": "Chuỗi Cơ Cân Cánh Tay Trước Sâu (Deep Front Arm Line - DFAL)",
     "meridian_chain_vi": "Kinh Cân Thủ Thái Âm Phế & Thủ Dương Minh Đại Trường",
-    "biomechanics_vi": "Trích từ Chương 3 & 4 'Yếu Lược Châm Cứu Hệ Đạo Dẫn': Thói quen ngồi gù lưng khép vai tạo phản xạ co rút mạn tính ở dải cân mạc từ cơ ngực bé qua cơ nhị đầu đến bờ quay cẳng tay. Thế Bắn Cung mở rộng lồng ngực tối đa, kết hợp Động Châm giúp tái phân bố trương lực cơ từ tầng vỏ nông vào tầng lõi sâu.",
+    "biomechanics_vi": "Diễn giải theo Chương 3 & 4 'Yếu Lược Châm Cứu Hệ Đạo Dẫn': Thói quen ngồi gù lưng khép vai tạo phản xạ co rút mạn tính ở dải cân mạc từ cơ ngực bé qua cơ nhị đầu đến bờ quay cẳng tay. Thế Bắn Cung mở rộng lồng ngực tối đa, kết hợp Động Châm giúp tái phân bố trương lực cơ từ tầng vỏ nông vào tầng lõi sâu.",
     "chain_muscles": [
       {
         "muscleId": "deltoid_posterior",
@@ -678,68 +437,19 @@
       }
     ],
     "acupoints": [
+      "LU-5",
+      "LI-4",
+      "BL-43",
+      "LU-1"
+    ],
+    "guideline_codes": [],
+    "guideline_vi": "",
+    "sources": [
       {
-        "code": "LU-5",
-        "name_vi": "Xích Trạch",
-        "name_han": "尺澤",
-        "position_3d": {
-          "x": -2.32,
-          "y": 11.4,
-          "z": -0.22
-        },
-        "location_vi": "Trên nếp gấp khuỷu tay, tại bờ ngoài gân cơ nhị đầu cánh tay.",
-        "depth_mm": "15 - 25 mm",
-        "direction_vi": "Châm thẳng.",
-        "deqi_vi": "Tê tức dọc bờ ngoài cẳng tay xuống ngón tay cái.",
-        "safety_vi": "Huyệt Hợp - Thủy của kinh Phế, giải tỏa co rút cơ nhị đầu và gân cơ cánh tay quay."
-      },
-      {
-        "code": "LI-4",
-        "name_vi": "Hợp Cốc",
-        "name_han": "合谷",
-        "position_3d": {
-          "x": -2.87,
-          "y": 8.48,
-          "z": 0.1
-        },
-        "location_vi": "Tại điểm giữa bờ ngoài xương bàn ngón tay thứ 2 (ngón trỏ), trong cơ gian cốt mu tay thứ nhất.",
-        "depth_mm": "15 - 25 mm",
-        "direction_vi": "Châm thẳng hướng về huyệt Lao Cung.",
-        "deqi_vi": "Tê tức mạnh lan khắp mu bàn tay và dọc mặt ngoài cẳng tay.",
-        "safety_vi": "CẤM CHÂM CHO PHỤ NỮ CÓ THAI (kích thích gây tăng co bóp tử cung dẫn đến sảy thai)."
-      },
-      {
-        "code": "BL-43",
-        "name_vi": "Cao Hoang",
-        "name_han": "膏肓",
-        "position_3d": {
-          "x": -0.76,
-          "y": 13.96,
-          "z": -1.24
-        },
-        "location_vi": "Dưới mỏm gai đốt sống ngực D4 đo ngang ra 3 thốn (bờ trong xương bả vai).",
-        "depth_mm": "10 - 15 mm",
-        "direction_vi": "Châm xiên hướng về phía xương bả vai.",
-        "deqi_vi": "Căng tức sâu ngực sau và liên bả vai.",
-        "safety_vi": "Châm xiên cẩn thận tránh tràn khí màng phổi; huyệt bồi bổ hư lao và buông lỏng cơ trám."
-      },
-      {
-        "code": "LU-1",
-        "name_vi": "Trung Phủ",
-        "name_han": "中府",
-        "position_3d": {
-          "x": -1.35,
-          "y": 13.95,
-          "z": 0.38
-        },
-        "location_vi": "Khoang gian sườn 1, dưới mỏm quạ ngoài 1 thốn.",
-        "depth_mm": "10 - 15 mm",
-        "direction_vi": "Châm xiên hướng ra ngoài cánh tay.",
-        "deqi_vi": "Tê tức lồng ngực trước lan xuống mặt trong cánh tay.",
-        "safety_vi": "Tránh châm thẳng sâu vào phổi. Điểm mấu chốt mở giằng giữ cơ ngực bé."
+        "label": "Yếu Lược Châm Cứu Hệ Đạo Dẫn, Ngô Tiến Hưởng (phần vận động; sách không nêu tên huyệt)"
       }
     ],
-    "treatment_protocol_vi": "Kỹ thuật Động Châm Hệ Đạo Dẫn: Lưu kim tại LU-5 và LI-4, hướng dẫn bệnh nhân đứng thế trung bình tấn và thực hiện động tác kéo giương cung từ từ 5 - 10 lần. Sức căng cân mạc kết hợp kim dẫn động sẽ giải tỏa toàn bộ co thắt chuỗi mặt trước cánh tay."
+    "technique_vi": "Phần do nhóm biên soạn diễn giải; sách không nêu huyệt và trình tự này. Đang chờ thầy Ngô Tiến Hưởng xác nhận. Động châm tại LU-5 và LI-4, kết hợp động tác kéo giương cung chậm theo hướng dẫn của thầy thuốc."
   },
   "lateral_epicondylitis_tennis_elbow": {
     "id": "lateral_epicondylitis_tennis_elbow",
@@ -776,67 +486,30 @@
       }
     ],
     "acupoints": [
+      "LI-11",
+      "LI-10",
+      "TE-5",
+      "LI-4"
+    ],
+    "guideline_codes": [
+      "LI-11",
+      "TE-5",
+      "LI-4",
+      "PC-3",
+      "LI-12",
+      "LU-5",
+      "LI-10",
+      "LI-13",
+      "TE-10"
+    ],
+    "guideline_vi": "Viêm điểm bám gân lồi cầu ngoài: Khúc Trì (LI-11), Thủ Tam Lý (LI-10), Hợp Cốc (LI-4), Ngoại Quan (TE-5), Khúc Trạch (PC-3), Xích Trạch (LU-5), Trửu Liêu (LI-12), Thủ Ngũ Lý (LI-13), Thiên Tỉnh (TE-10) và A thị huyệt.",
+    "sources": [
       {
-        "code": "LI-11",
-        "name_vi": "Khúc Trì",
-        "name_han": "曲池",
-        "position_3d": {
-          "x": -2.62,
-          "y": 11.45,
-          "z": -0.16
-        },
-        "location_vi": "Đầu ngoài nếp gấp khuỷu tay khi gập góc 90°, bờ ngoài cơ cánh tay quay.",
-        "depth_mm": "20 - 30 mm",
-        "direction_vi": "Châm thẳng hoặc hướng kim về phía Thiếu Hải (HT-3).",
-        "deqi_vi": "Cảm giác tê tức buốt mạnh lan tỏa dọc cơ cẳng tay ngoài xuống cổ tay.",
-        "safety_vi": "Tránh châm quá sâu chếch vào trong chạm nhánh thần kinh quay."
-      },
-      {
-        "code": "LI-10",
-        "name_vi": "Thủ Tam Lý",
-        "name_han": "手三里",
-        "position_3d": {
-          "x": -2.55,
-          "y": 10.3,
-          "z": 0.2
-        },
-        "location_vi": "Dưới Khúc Trì 2 thốn trên bờ ngoài cẳng tay, điểm bụng cơ duỗi cổ tay quay.",
-        "depth_mm": "15 - 25 mm",
-        "direction_vi": "Châm thẳng.",
-        "deqi_vi": "Đắc khí căng nặng toàn bộ khối cơ duỗi cẳng tay.",
-        "safety_vi": "Điểm kích hoạt Trigger Point vàng để giải phóng áp lực lồi cầu ngoài."
-      },
-      {
-        "code": "TE-5",
-        "name_vi": "Ngoại Quan",
-        "name_han": "外關",
-        "position_3d": {
-          "x": -2.59,
-          "y": 9.56,
-          "z": -0.26
-        },
-        "location_vi": "Mặt sau cẳng tay, trên lằn chỉ cổ tay 2 thốn, giữa xương quay và xương trụ.",
-        "depth_mm": "15 - 20 mm",
-        "direction_vi": "Châm thẳng hoặc xiên nhẹ lên trên.",
-        "deqi_vi": "Tê tức sâu truyền lên khuỷu tay hoặc xuống mu bàn tay.",
-        "safety_vi": "Thấu huyệt Ngoại Quan sang Nội Quan (PC-6) tăng hiệu quả thông kinh lạc."
-      },
-      {
-        "code": "LI-4",
-        "name_vi": "Hợp Cốc",
-        "name_han": "合谷",
-        "position_3d": {
-          "x": -2.87,
-          "y": 8.48,
-          "z": 0.1
-        },
-        "location_vi": "Chính giữa bờ ngoài xương bàn ngón 2, trên cơ gian cốt mu tay 1.",
-        "depth_mm": "12 - 20 mm",
-        "direction_vi": "Châm thẳng hướng về phía lòng bàn tay.",
-        "deqi_vi": "Tê buốt truyền ngược lên cẳng tay theo kinh Đại Trường.",
-        "safety_vi": "CẤM châm phụ nữ có thai (kích thích co bóp tử cung gây sảy thai)."
+        "label": "Quyết định 2730/QĐ-BYT (2026), bài “Viêm điểm bám gân lồi cầu ngoài xương cánh tay”",
+        "url": "https://luatvietnam.vn/y-te/quyet-dinh-2730-qd-byt-2026-huong-dan-chan-doan-va-dieu-tri-benh-theo-y-hoc-co-truyen-445612-d1.html"
       }
-    ]
+    ],
+    "technique_vi": ""
   },
   "medial_epicondylitis_golfers_elbow": {
     "id": "medial_epicondylitis_golfers_elbow",
@@ -873,67 +546,15 @@
       }
     ],
     "acupoints": [
-      {
-        "code": "HT-3",
-        "name_vi": "Thiếu Hải",
-        "name_han": "少海",
-        "position_3d": {
-          "x": -2.05,
-          "y": 11.0,
-          "z": -0.2
-        },
-        "location_vi": "Đầu trong nếp gấp khuỷu tay khi gập khuỷu, giữa mỏm trên lồi cầu trong và gân cơ nhị đầu.",
-        "depth_mm": "15 - 25 mm",
-        "direction_vi": "Châm thẳng hoặc hướng nhẹ ra ngoài.",
-        "deqi_vi": "Tê tức sâu tại chỗ lan ra mặt trong cẳng tay theo đường đi kinh Tâm.",
-        "safety_vi": "Tránh châm quá sâu về phía sau chạm động mạch cánh tay hoặc thần kinh giữa."
-      },
-      {
-        "code": "PC-3",
-        "name_vi": "Khúc Trạch",
-        "name_han": "曲澤",
-        "position_3d": {
-          "x": -2.02,
-          "y": 11.4,
-          "z": -0.19
-        },
-        "location_vi": "Trên nếp gấp khuỷu tay, ngay bờ trong gân cơ nhị đầu cánh tay.",
-        "depth_mm": "15 - 25 mm",
-        "direction_vi": "Châm thẳng.",
-        "deqi_vi": "Tê tức truyền xuống giữa cẳng tay vào lòng bàn tay.",
-        "safety_vi": "Cạnh động mạch cánh tay, dùng ngón tay đẩy động mạch sang một bên trước khi châm."
-      },
-      {
-        "code": "PC-6",
-        "name_vi": "Nội Quan",
-        "name_han": "內關",
-        "position_3d": {
-          "x": -2.54,
-          "y": 9.36,
-          "z": 0.29
-        },
-        "location_vi": "Mặt trước cẳng tay, trên nếp gấp cổ tay 2 thốn, giữa hai gân cơ gan tay lớn và gập cổ tay quay.",
-        "depth_mm": "15 - 20 mm",
-        "direction_vi": "Châm thẳng vuông góc.",
-        "deqi_vi": "Tê rần như điện giật nhẹ lan xuống ngón 2, 3 (thần kinh giữa).",
-        "safety_vi": "Định vị chính xác giữa 2 gân, không kích thích mạnh tránh gây tổn thương thân thần kinh giữa."
-      },
-      {
-        "code": "SI-8",
-        "name_vi": "Tiểu Hải",
-        "name_han": "小海",
-        "position_3d": {
-          "x": -2.15,
-          "y": 10.9,
-          "z": -0.3
-        },
-        "location_vi": "Trong rãnh thần kinh trụ, giữa mỏm khuỷu và mỏm trên lồi cầu trong xương cánh tay.",
-        "depth_mm": "8 - 15 mm",
-        "direction_vi": "Châm chếch kim lên trên hoặc xuống dưới 0.5 thốn.",
-        "deqi_vi": "Cảm giác tê buốt dọc bờ trụ cẳng tay xuống ngón út (ngón 5).",
-        "safety_vi": "Huyệt nằm ngay trên dây thần kinh trụ, chỉ vê kim nhẹ nhàng, tránh châm trực diện thô bạo."
-      }
-    ]
+      "HT-3",
+      "PC-3",
+      "PC-6",
+      "SI-8"
+    ],
+    "guideline_codes": [],
+    "guideline_vi": "Chưa tìm thấy hướng dẫn riêng của Bộ Y tế cho bệnh này. Các huyệt dưới đây chờ bác sĩ xác nhận.",
+    "sources": [],
+    "technique_vi": ""
   },
   "itb_friction_tensor_fasciae": {
     "id": "itb_friction_tensor_fasciae",
@@ -970,67 +591,15 @@
       }
     ],
     "acupoints": [
-      {
-        "code": "GB-30",
-        "name_vi": "Hoàn Khiêu",
-        "name_han": "環跳",
-        "position_3d": {
-          "x": -1.17,
-          "y": 9,
-          "z": -0.8
-        },
-        "location_vi": "Chỗ lõm 1/3 ngoài đường nối mấu chuyển lớn xương đùi với mỏm gai đốt sống cùng 4.",
-        "depth_mm": "40 - 75 mm",
-        "direction_vi": "Châm thẳng kim dài (kim 3-4 thốn) hướng về khớp háng.",
-        "deqi_vi": "Cảm giác tức nặng sâu như dòng điện lan dọc mặt ngoài đùi xuống bàn chân.",
-        "safety_vi": "Cần kim dài xuyên qua lớp cơ mông dày, vô trùng tuyệt đối tránh áp-xe vùng mông."
-      },
-      {
-        "code": "GB-31",
-        "name_vi": "Phong Thị",
-        "name_han": "風市",
-        "position_3d": {
-          "x": -1.25,
-          "y": 6.8,
-          "z": 0.05
-        },
-        "location_vi": "Mặt ngoài đùi, trên nếp khoeo 7 thốn, nơi đầu ngón tay giữa chạm vào khi đứng nghiêm.",
-        "depth_mm": "25 - 40 mm",
-        "direction_vi": "Châm thẳng hoặc nghiêng nhẹ theo thớ cơ dải chậu chày.",
-        "deqi_vi": "Tê tức nặng dọc dải chậu chày lan xuống gối.",
-        "safety_vi": "Huyệt đặc hiệu thư cân giải cơ mặt ngoài đùi."
-      },
-      {
-        "code": "GB-34",
-        "name_vi": "Dương Lăng Tuyền",
-        "name_han": "陽陵泉",
-        "position_3d": {
-          "x": -1.12,
-          "y": 4.4,
-          "z": -0.2
-        },
-        "location_vi": "Chỗ lõm phía trước và dưới chỏm xương mác ngoài.",
-        "depth_mm": "25 - 40 mm",
-        "direction_vi": "Châm thẳng hoặc xiên xuống dưới.",
-        "deqi_vi": "Căng tức buốt mạnh vùng gối ngoài lan xuống ngón chân 4.",
-        "safety_vi": "Tránh châm quá sâu ra sau làm tổn thương dây thần kinh mác chung tại cổ xương mác."
-      },
-      {
-        "code": "GB-39",
-        "name_vi": "Huyền Chung (Tuyệt Cốt)",
-        "name_han": "懸鐘",
-        "position_3d": {
-          "x": -1.05,
-          "y": 1.85,
-          "z": -0.15
-        },
-        "location_vi": "Trên đỉnh mắt cá ngoài 3 thốn, ngay bờ sau xương mác.",
-        "depth_mm": "20 - 30 mm",
-        "direction_vi": "Châm thẳng.",
-        "deqi_vi": "Tê tức lan xuống bàn chân ngoài.",
-        "safety_vi": "Hội huyệt của Tủy, giải trừ co rút cân cơ chi dưới."
-      }
-    ]
+      "GB-30",
+      "GB-31",
+      "GB-34",
+      "GB-39"
+    ],
+    "guideline_codes": [],
+    "guideline_vi": "Chưa tìm thấy hướng dẫn riêng của Bộ Y tế cho bệnh này. Các huyệt dưới đây chờ bác sĩ xác nhận.",
+    "sources": [],
+    "technique_vi": ""
   },
   "pes_anserine_medial_knee": {
     "id": "pes_anserine_medial_knee",
@@ -1067,67 +636,30 @@
       }
     ],
     "acupoints": [
+      "SP-9",
+      "SP-10",
+      "LR-8",
+      "ST-36"
+    ],
+    "guideline_codes": [
+      "ST-35",
+      "GB-34",
+      "ST-34",
+      "EX-LE4",
+      "SP-9",
+      "SP-10",
+      "BL-40",
+      "ST-40",
+      "ST-36"
+    ],
+    "guideline_vi": "Chưa tìm thấy hướng dẫn riêng cho viêm gân chân vịt. Với thoái hóa khớp gối: A thị huyệt, Độc Tỵ (ST-35), Tất Nhãn, Dương Lăng Tuyền (GB-34), Lương Khâu (ST-34), Âm Lăng Tuyền (SP-9), Huyết Hải (SP-10), Ủy Trung (BL-40), Phong Long (ST-40), Túc Tam Lý (ST-36).",
+    "sources": [
       {
-        "code": "SP-9",
-        "name_vi": "Âm Lăng Tuyền",
-        "name_han": "陰陵泉",
-        "position_3d": {
-          "x": -0.65,
-          "y": 4.7,
-          "z": -0.15
-        },
-        "location_vi": "Ở chỗ lõm dưới lồi cầu trong xương chày, ngay bờ sau trong xương chày.",
-        "depth_mm": "20 - 35 mm",
-        "direction_vi": "Châm thẳng hoặc hướng kim xuyên sang Dương Lăng Tuyền (GB-34).",
-        "deqi_vi": "Căng tức buốt toàn bộ mặt trong khớp gối lan xuống cẳng chân trong.",
-        "safety_vi": "Huyệt trừ thấp tiêu viêm khớp gối hàng đầu."
-      },
-      {
-        "code": "SP-10",
-        "name_vi": "Huyết Hải",
-        "name_han": "血海",
-        "position_3d": {
-          "x": -0.7,
-          "y": 5.6,
-          "z": 0.2
-        },
-        "location_vi": "Mặt trước trong đùi, từ góc trên trong xương bánh chè đo lên 2 thốn, trên cơ rộng trong.",
-        "depth_mm": "20 - 30 mm",
-        "direction_vi": "Châm thẳng hoặc chếch lên trên 45°.",
-        "deqi_vi": "Cảm giác tức nặng lan tỏa khắp bờ trên trong khớp gối.",
-        "safety_vi": "Huyệt hoạt huyết trừ ứ, giảm thoái hóa và đau nhức quanh bánh chè."
-      },
-      {
-        "code": "LR-8",
-        "name_vi": "Khúc Tuyền",
-        "name_han": "曲泉",
-        "position_3d": {
-          "x": -0.6,
-          "y": 4.9,
-          "z": -0.25
-        },
-        "location_vi": "Khi gập gối, huyệt nằm ở đầu trong nếp gấp khoeo chân, trên gân cơ bán mạc và bán gân.",
-        "depth_mm": "20 - 30 mm",
-        "direction_vi": "Châm thẳng.",
-        "deqi_vi": "Tức nặng sâu tại góc khoeo trong khớp gối.",
-        "safety_vi": "Hợp huyệt hành Thủy của kinh Can, chủ trị co cứng gân khớp gối."
-      },
-      {
-        "code": "ST-36",
-        "name_vi": "Túc Tam Lý",
-        "name_han": "足三里",
-        "position_3d": {
-          "x": -0.98,
-          "y": 3.95,
-          "z": 0.0
-        },
-        "location_vi": "Dưới mắt ngoài xương bánh chè 3 thốn, cách mào xương chày 1 khoát ngón tay, trên cơ chày trước.",
-        "depth_mm": "25 - 40 mm",
-        "direction_vi": "Châm thẳng.",
-        "deqi_vi": "Tê tức nặng sâu lan tỏa xuống cổ chân và bàn chân.",
-        "safety_vi": "Đại bổ khí huyết, tăng lực chống đỡ cho toàn bộ chi dưới."
+        "label": "Quyết định 5013/QĐ-BYT (2020), bài “Thoái hóa khớp gối”",
+        "url": "https://luatvietnam.vn/y-te/quyet-dinh-5013-qd-byt-huong-dan-chan-doan-va-dieu-tri-benh-theo-y-hoc-co-truyen-194863-d1.html"
       }
-    ]
+    ],
+    "technique_vi": ""
   },
   "gastrocnemius_achilles_strain": {
     "id": "gastrocnemius_achilles_strain",
@@ -1163,66 +695,32 @@
       }
     ],
     "acupoints": [
+      "BL-40",
+      "BL-57",
+      "BL-60",
+      "KI-3"
+    ],
+    "guideline_codes": [
+      "BL-60",
+      "BL-61",
+      "BL-62",
+      "BL-63",
+      "KI-2",
+      "KI-3",
+      "KI-4",
+      "KI-5",
+      "KI-6",
+      "KI-7",
+      "GB-20",
+      "BL-12"
+    ],
+    "guideline_vi": "Viêm gân gót: Côn Lôn (BL-60), Bộc Tham (BL-61), Thân Mạch (BL-62), Kim Môn (BL-63), Nhiên Cốc (KI-2), Thái Khê (KI-3), Đại Chung (KI-4), Thủy Tuyền (KI-5), Chiếu Hải (KI-6), Phục Lưu (KI-7), Phong Trì (GB-20), Phong Môn (BL-12) và A thị huyệt.",
+    "sources": [
       {
-        "code": "BL-40",
-        "name_vi": "Ủy Trung",
-        "name_han": "委中",
-        "position_3d": {
-          "x": -0.72,
-          "y": 4.95,
-          "z": -0.77
-        },
-        "location_vi": "Chính giữa nếp gấp khoeo chân, giữa hai gân cơ nhị đầu đùi và bán mạc.",
-        "depth_mm": "20 - 35 mm",
-        "direction_vi": "Châm thẳng hoặc trích huyết hạ nhiệt trừ ứ.",
-        "deqi_vi": "Tức nặng sâu vùng khoeo lan xuống bắp chân.",
-        "safety_vi": "Thận trọng tránh đâm vào động mạch và tĩnh mạch khoeo sâu nằm ở trục giữa."
-      },
-      {
-        "code": "BL-57",
-        "name_vi": "Thừa Sơn",
-        "name_han": "承山",
-        "position_3d": {
-          "x": -0.72,
-          "y": 3.05,
-          "z": -1
-        },
-        "location_vi": "Tại đỉnh góc nhọn nơi hai bụng cơ sinh đôi (cơ bụng chân) tách ra ở mặt sau cẳng chân.",
-        "depth_mm": "25 - 40 mm",
-        "direction_vi": "Châm thẳng.",
-        "deqi_vi": "Căng tức cực mạnh toàn bộ bắp chuối bắp chân.",
-        "safety_vi": "Huyệt vàng giải phóng chuột rút bắp chân và co cứng gân gót."
-      },
-      {
-        "code": "BL-60",
-        "name_vi": "Côn Lôn",
-        "name_han": "崑崙",
-        "position_3d": {
-          "x": -1.11,
-          "y": 1.13,
-          "z": -0.54
-        },
-        "location_vi": "Chỗ lõm giữa đỉnh mắt cá ngoài và bờ ngoài gân gót Achilles.",
-        "depth_mm": "15 - 20 mm",
-        "direction_vi": "Châm thẳng hướng kim sang huyệt Thái Khê (KI-3).",
-        "deqi_vi": "Tê tức buốt quanh gân gót và gót chân.",
-        "safety_vi": "Phụ nữ mang thai không nên châm sâu hoặc vê kim mạnh."
-      },
-      {
-        "code": "KI-3",
-        "name_vi": "Thái Khê",
-        "name_han": "太谿",
-        "position_3d": {
-          "x": -0.45,
-          "y": 1.15,
-          "z": -0.55
-        },
-        "location_vi": "Chỗ lõm giữa đỉnh mắt cá trong và bờ trong gân gót Achilles.",
-        "depth_mm": "15 - 20 mm",
-        "direction_vi": "Châm thẳng hướng về phía mắt cá ngoài.",
-        "deqi_vi": "Tức nặng ấm áp lan tỏa khắp gót chân và gan bàn chân.",
-        "safety_vi": "Nguyên huyệt của Thận, dưỡng âm nhuận cân giải viêm thoái hóa gân gót."
+        "label": "Quyết định 2730/QĐ-BYT (2026), bài “Viêm gân gót (gân Achilles)”",
+        "url": "https://luatvietnam.vn/y-te/quyet-dinh-2730-qd-byt-2026-huong-dan-chan-doan-va-dieu-tri-benh-theo-y-hoc-co-truyen-445612-d1.html"
       }
-    ]
+    ],
+    "technique_vi": ""
   }
 }
