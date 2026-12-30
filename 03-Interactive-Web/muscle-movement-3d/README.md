@@ -101,4 +101,10 @@ Toàn bộ nội dung tri thức, phân vai vận động, chuỗi liên đới 
    - **Atlas Mô Học & Cơ Sinh Học Hệ Xương Khớp**: (`GOC-ATLAS_HeCoXuong_MoXuongKhop_Infographics.pdf`).
 
 4. **Tiêu Chuẩn Định Vị Huyệt Vị Y Khoa Quốc Tế**:
-   - **WHO Standard Acupuncture Point Locations in the Western Pacific Region**: Tổ chức Y tế Thế giới (WHO / WPRO). Chuẩn hóa mã định danh quốc tế (WHO Codes), mốc định vị giải phẫu sống, góc châm, độ sâu an toàn (mm) và các cảnh báo nguy cơ lâm sàng.
+   - **WHO Standard Acupuncture Point Locations in the Western Pacific Region**: Tổ chức Y tế Thế giới (WHO / WPRO). Dùng để đối chiếu mã huyệt và mốc định vị. Sách này KHÔNG nêu góc châm, độ sâu; các huyệt ngoài kinh (mã EX) chưa có nguồn chuẩn để đối chiếu. Cảnh báo an toàn do nhóm biên soạn từ giải phẫu, chờ bác sĩ duyệt.
+
+5. **Hướng Dẫn Của Bộ Y Tế (Đối Chiếu Mục Trị Liệu)**:
+   - [Quyết định 5013/QĐ-BYT ngày 01/12/2020](https://luatvietnam.vn/y-te/quyet-dinh-5013-qd-byt-huong-dan-chan-doan-va-dieu-tri-benh-theo-y-hoc-co-truyen-194863-d1.html): cổ vai cánh tay, đau thắt lưng, đau thần kinh tọa, thoái hóa khớp gối.
+   - [Quyết định 2730/QĐ-BYT ngày 26/08/2026](https://luatvietnam.vn/y-te/quyet-dinh-2730-qd-byt-2026-huong-dan-chan-doan-va-dieu-tri-benh-theo-y-hoc-co-truyen-445612-d1.html): ống cổ tay, quanh khớp vai, lồi cầu ngoài, gân gót.
+   - Chưa tìm thấy hướng dẫn riêng cho lồi cầu trong, dải chậu chày, gân chân vịt.
+   - Độ sâu và hướng kim đã gỡ khỏi ứng dụng từ v34 vì chưa có nguồn được bác sĩ duyệt.

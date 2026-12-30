@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Newsreader:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="assets/css/theme.css?v=32.6">
+  <link rel="stylesheet" href="assets/css/theme.css?v=34.0">
   <link rel="stylesheet" href="assets/css/layout-portrait.css?v=32.6">
   <link rel="icon" href="data:,">
 
@@ -83,7 +83,7 @@
           <button type="button" class="viewport-legend-item legend-item-therapy" data-therapy-role="pain" title="Vùng phát sinh co cứng và đau nguyên phát, chứa điểm kích hoạt (Trigger Point)"><span class="viewport-legend-dot dot-pain"></span>Cơ đau chính</button>
           <button type="button" class="viewport-legend-item legend-item-therapy" data-therapy-role="chain" title="Các cơ cùng chuỗi cân mạc (Kinh Cân) chịu tải trọng bù trừ"><span class="viewport-legend-dot dot-chain"></span>Cơ liên đới</button>
           <button type="button" class="viewport-legend-item legend-item-therapy" data-therapy-role="antagonist_tight" title="Cơ đối kháng co ngắn mạn tính làm mất cân bằng tư thế"><span class="viewport-legend-dot dot-antagonist-tight"></span>Cơ co rút đối ứng</button>
-          <button type="button" class="viewport-legend-item legend-item-therapy" data-therapy-role="acupoint" title="Huyệt vị theo mã WHO"><span class="viewport-legend-dot dot-acupoint-marker"></span>Huyệt đặc trị</button>
+          <button type="button" class="viewport-legend-item legend-item-therapy" data-therapy-role="acupoint" title="Huyệt vị theo mã WHO"><span class="viewport-legend-dot dot-acupoint-marker"></span>Huyệt tham khảo</button>
         </div>
       </div>
 
@@ -210,6 +210,8 @@
               <span>Đang hiện <strong id="lbl-active-acupoint-count">90</strong> huyệt trên mô hình</span>
             </div>
 
+            <p class="emergency-note">Đau ngực, khó thở, méo miệng, yếu liệt đột ngột, ngất, hôn mê: gọi 115 ngay, không tự xử trí bằng huyệt.</p>
+
             <!-- Interactive Acupoint List -->
             <div class="acupoints-scroll-list" id="acupoint-map-list">
               <!-- Populated dynamically by UIView.js -->
@@ -237,14 +239,21 @@
                 <p id="chain-biomechanics"></p>
               </div>
               <div class="chain-field">
-                <div class="chain-field-title">Phác đồ thủ pháp Đạo Dẫn</div>
+                <div class="chain-field-title">Đối chiếu hướng dẫn của Bộ Y tế</div>
+                <p id="chain-guideline"></p>
+                <p id="chain-overlap"></p>
+                <p id="chain-sources" class="chain-sources"></p>
+              </div>
+              <div class="chain-field" id="chain-technique-field">
+                <div class="chain-field-title">Kỹ thuật gợi ý (chờ bác sĩ xác nhận)</div>
                 <p id="chain-protocol"></p>
               </div>
             </div>
 
             <!-- Acupoints Interactive List -->
             <div id="chain-acupoint-section" class="acupoint-section" style="display:none;">
-              <h3 class="section-title">Huyệt vị đặc trị</h3>
+              <h3 class="section-title">Huyệt tham khảo</h3>
+              <p class="emergency-note">Đau ngực, khó thở, méo miệng, yếu liệt đột ngột, ngất, hôn mê: gọi 115 ngay, không tự xử trí bằng huyệt.</p>
               <div id="chain-acupoints-list" class="acupoint-interactive-list"></div>
             </div>
           </div>
@@ -362,7 +371,7 @@
               <p id="vtab-summary-text" class="vtab-body-text"></p>
               <div class="vtab-callout-box">
                 <strong>Ứng dụng tham khảo</strong>
-                <p id="vtab-clinical-note">Hiểu rõ cơ chế co cơ giúp tối ưu hóa góc châm, độ sâu và kỹ thuật đắc khí nhằm hóa giải vòng xoắn co cứng cơ mạn tính.</p>
+                <p id="vtab-clinical-note">Hiểu cơ chế co cơ giúp nhìn đúng nguyên nhân gây đau và co cứng cơ.</p>
               </div>
             </div>
           </div>
@@ -425,7 +434,7 @@
             </li>
             <li>
               <div class="help-key-badge">Xem chi tiết</div>
-              <div class="help-feature-text">Rê chuột hoặc <strong>chạm trực tiếp</strong> vào bắp cơ hoặc điểm huyệt trên 3D để xem hồ sơ giải phẫu và độ sâu châm kim.</div>
+              <div class="help-feature-text">Rê chuột hoặc <strong>chạm trực tiếp</strong> vào bắp cơ hoặc điểm huyệt trên 3D để xem hồ sơ giải phẫu, định vị và lưu ý an toàn.</div>
             </li>
           </ul>
         </article>
@@ -472,12 +481,13 @@
     <details>
       <summary>Lưu ý đầy đủ, nguồn</summary>
       <p>Ứng dụng 3D phục vụ mục đích <em>giáo dục, đào tạo &amp; tham khảo trực quan</em> về giải phẫu cơ sinh học, chuỗi kinh cân và định vị huyệt đạo WHO, chỉ mang tính chất tham khảo, <strong>không phải chỉ thị của bác sĩ hay chuyên gia</strong> và không thay thế cho chẩn đoán hay chỉ định y khoa chính thức. Mô hình 3D: <a href="https://z-anatomy.com" target="_blank" rel="noopener">Z-Anatomy</a> (CC BY-SA 4.0) • Dữ liệu: Giáo trình ĐHYHN, Netter, TA2 &amp; Yếu Lược Châm Cứu Hệ Đạo Dẫn.</p>
+      <p>Vị trí huyệt: diễn giải bằng lời của nhóm biên soạn, có đối chiếu với <em>WHO Standard Acupuncture Point Locations in the Western Pacific Region</em> (WHO, 2008); các huyệt ngoài kinh (mã EX) chưa có nguồn chuẩn để đối chiếu. Mục Trị liệu đối chiếu với <a href="https://luatvietnam.vn/y-te/quyet-dinh-5013-qd-byt-huong-dan-chan-doan-va-dieu-tri-benh-theo-y-hoc-co-truyen-194863-d1.html" target="_blank" rel="noopener">Quyết định 5013/QĐ-BYT (2020)</a> và <a href="https://luatvietnam.vn/y-te/quyet-dinh-2730-qd-byt-2026-huong-dan-chan-doan-va-dieu-tri-benh-theo-y-hoc-co-truyen-445612-d1.html" target="_blank" rel="noopener">Quyết định 2730/QĐ-BYT (2026)</a>. Nội dung đang chờ bác sĩ duyệt.</p>
     </details>
   </footer>
 
   </div><!-- /#app-container -->
 
   <!-- App Entry Point (v32.6) -->
-  <script type="module" src="app.js?v=33.2"></script>
+  <script type="module" src="app.js?v=34.0"></script>
 </body>
 </html>

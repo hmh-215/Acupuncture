@@ -407,3 +407,9 @@ mark { background: none; color: var(--red); font-weight: 700; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 2s !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* v34: nguồn đối chiếu và nhắc cấp cứu */
+.chain-field p:empty { display: none; }
+.chain-sources { font-size: 13px; color: var(--ink-soft); }
+.chain-sources a { color: var(--red); overflow-wrap: anywhere; }
+.emergency-note { margin: 8px 0 12px; padding: 9px 12px; border-radius: var(--r); background: var(--blush); font-size: 13px; }

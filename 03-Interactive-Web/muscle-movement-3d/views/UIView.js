@@ -107,6 +107,10 @@ export class UIView {
       chainMyofascial: document.getElementById('chain-myofascial'),
       chainMeridian: document.getElementById('chain-meridian'),
       chainBiomechanics: document.getElementById('chain-biomechanics'),
+      chainGuideline: document.getElementById('chain-guideline'),
+      chainOverlap: document.getElementById('chain-overlap'),
+      chainSources: document.getElementById('chain-sources'),
+      chainTechniqueField: document.getElementById('chain-technique-field'),
       chainProtocol: document.getElementById('chain-protocol'),
       chainAcupointSection: document.getElementById('chain-acupoint-section'),
       chainAcupointsList: document.getElementById('chain-acupoints-list'),
@@ -1395,15 +1399,11 @@ export class UIView {
               <span class="field-value">${pt.location_vi || 'Đang cập nhật'}</span>
             </div>
             <div class="acupoint-detail-field">
-              <span class="field-label">Độ sâu, hướng kim</span>
-              <span class="field-value">${pt.depth_mm || ''}${pt.direction_vi ? ` • Hướng kim: ${pt.direction_vi}` : ''}</span>
-            </div>
-            <div class="acupoint-detail-field">
               <span class="field-label">Cảm giác đắc khí</span>
               <span class="field-value">${pt.deqi_vi || 'Tê, tức, nặng, căng lan theo kinh lạc (Đắc khí).'}</span>
             </div>
             <div class="acupoint-detail-field">
-              <span class="field-label">Tác dụng, chỉ định</span>
+              <span class="field-label">Chủ trị (tham khảo)</span>
               <span class="field-value">${pt.indications_vi || 'Điều hòa khí huyết, thư cân hoạt lạc.'}</span>
             </div>
           </div>
@@ -1545,7 +1545,7 @@ export class UIView {
     if (this.els.chainMyofascial) this.els.chainMyofascial.textContent = chain.myofascial_chain_vi || '';
     if (this.els.chainMeridian) this.els.chainMeridian.textContent = chain.meridian_chain_vi || '';
     if (this.els.chainBiomechanics) this.els.chainBiomechanics.textContent = chain.biomechanics_vi || '';
-    if (this.els.chainProtocol) this.els.chainProtocol.textContent = chain.treatment_protocol_vi || '';
+    this._renderChainReference(chain);
 
     // Render danh sách huyệt vị tương tác dạng accordion mở rộng xuống dưới
     if (this.els.chainAcupointsList) {
@@ -1565,9 +1565,9 @@ export class UIView {
               <div class="acupoint-item-titles">
                 <div class="acupoint-item-title-row">
                   <span class="acupoint-item-name">${pt.name_vi}</span>
-                  ${pt.name_han ? `<span class="acupoint-item-han">(${pt.name_han})</span>` : ''}
+                  ${pt.name_han_viet ? `<span class="acupoint-item-han">(${pt.name_han_viet})</span>` : ''}
                 </div>
-                <div class="acupoint-item-meridian">${pt.depth_mm || ''}</div>
+                <div class="acupoint-item-meridian">${pt.meridian_vi || ''}</div>
               </div>
             </div>
             <div class="acupoint-item-meta">
@@ -1579,10 +1579,6 @@ export class UIView {
               <div class="acupoint-detail-field">
                 <span class="field-label">Định vị giải phẫu</span>
                 <span class="field-value">${pt.location_vi || 'Đang cập nhật'}</span>
-              </div>
-              <div class="acupoint-detail-field">
-                <span class="field-label">Độ sâu, hướng kim</span>
-                <span class="field-value">${pt.depth_mm || ''}${pt.direction_vi ? ` • Hướng kim: ${pt.direction_vi}` : ''}</span>
               </div>
               <div class="acupoint-detail-field">
                 <span class="field-label">Cảm giác đắc khí</span>
@@ -1648,6 +1644,40 @@ export class UIView {
         this.els.chainAcupointsList.appendChild(item);
       });
     }
+  }
+
+  /** Đối chiếu với hướng dẫn của Bộ Y tế và ghi nguồn cho từng hội chứng */
+  _renderChainReference(chain) {
+    const guidelineCodes = chain.guideline_codes || [];
+    if (this.els.chainGuideline) {
+      this.els.chainGuideline.textContent = chain.guideline_vi || 'Không có hướng dẫn của Bộ Y tế cho nội dung này.';
+    }
+    if (this.els.chainOverlap) {
+      const label = pt => `${pt.name_vi} (${pt.code})`;
+      const points = chain.acupoints || [];
+      const other = points.filter(pt => !guidelineCodes.includes(pt.code)).map(label);
+      this.els.chainOverlap.textContent = guidelineCodes.length && other.length
+        ? `Huyệt trong danh sách dưới đây chưa thấy ở hướng dẫn trên: ${other.join(', ')}.`
+        : '';
+    }
+    if (this.els.chainSources) {
+      this.els.chainSources.textContent = '';
+      (chain.sources || []).forEach((source, i) => {
+        this.els.chainSources.append(i === 0 ? 'Nguồn: ' : '; ');
+        if (source.url) {
+          const a = document.createElement('a');
+          a.href = source.url;
+          a.target = '_blank';
+          a.rel = 'noopener';
+          a.textContent = source.label;
+          this.els.chainSources.append(a);
+        } else {
+          this.els.chainSources.append(source.label);
+        }
+      });
+    }
+    if (this.els.chainProtocol) this.els.chainProtocol.textContent = chain.technique_vi || '';
+    if (this.els.chainTechniqueField) this.els.chainTechniqueField.style.display = chain.technique_vi ? '' : 'none';
   }
 
   _renderAcupointDetail(pt) {
@@ -2190,9 +2220,8 @@ export class UIView {
     if (this.els.portraitPopupContent) {
       this.els.portraitPopupContent.innerHTML = `
         <div class="acupoint-detail-field"><span class="field-label">Định vị giải phẫu</span> <span class="field-value">${pt.location_vi || 'Đang cập nhật'}</span></div>
-        <div class="acupoint-detail-field"><span class="field-label">Độ sâu, hướng kim</span> <span class="field-value">${pt.depth_mm || ''}${pt.direction_vi ? ` • ${pt.direction_vi}` : ''}</span></div>
         <div class="acupoint-detail-field"><span class="field-label">Cảm giác đắc khí</span> <span class="field-value">${pt.deqi_vi || 'Tê, tức, nặng, căng lan theo kinh lạc.'}</span></div>
-        ${pt.indications_vi ? `<div class="acupoint-detail-field"><span class="field-label">Chỉ định</span> <span class="field-value">${pt.indications_vi}</span></div>` : ''}
+        ${pt.indications_vi ? `<div class="acupoint-detail-field"><span class="field-label">Chủ trị (tham khảo)</span> <span class="field-value">${pt.indications_vi}</span></div>` : ''}
         ${pt.safety_vi ? `
           <div class="acupoint-safety-box">
             <div class="safety-label">Lưu ý an toàn</div>

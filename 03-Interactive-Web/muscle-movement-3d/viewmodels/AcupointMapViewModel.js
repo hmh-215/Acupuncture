@@ -52,6 +52,7 @@ export class AcupointMapViewModel extends Observable {
     if (!acupointData) return;
 
     let points = Array.isArray(acupointData) ? acupointData : Object.values(acupointData);
+    points = points.filter(p => !p.only_therapy); // Huyệt chỉ dùng ở mục Trị liệu
 
     const region = this.state.selectedRegion;
     if (region && region !== 'all') {
