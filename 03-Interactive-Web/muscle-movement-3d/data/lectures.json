@@ -10,7 +10,7 @@
           "id": "00A",
           "title": "Đau ở đây, gốc ở kia",
           "duration": "02:42",
-          "video_src": "./assets/videos/chuong-00/Chuong00A_3D.mp4",
+          "video_src": "./assets/videos/chuong-00/Chuong00A_3D_v2.mp4",
           "summary": "Vì sao nơi đau chưa chắc là nơi bắt đầu, qua tình huống cúi xem điện thoại rồi mỏi gáy. Video giới thiệu giằng giữ, Kinh Cân, bù trừ, Đạo và Dẫn."
         },
         {
@@ -18,7 +18,7 @@
           "title": "Với tay lên cao",
           "duration": "02:28",
           "video_src": "./assets/videos/chuong-00/Chuong00B_3D.mp4",
-          "summary": "Lắp ráp từng lớp cơ theo chuỗi nhân quả để giải nghĩa động tác với tay lên cao: từ khung xương tay, cơ nâng tay, bốn cơ chóp xoay, cơ răng trước & cơ thang, cơ tam đầu & duỗi ngón, cơ dựng sống, cơ bụng giằng giữ, hệ giá đỡ chân - khung chậu - tay đối bên, dòng tiếp lực toàn thân, rồi buông về cân bằng. Phần huyệt của động tác này nằm ở video 00C.",
+          "summary": "Lắp ráp từng lớp cơ theo chuỗi nhân quả để giải nghĩa động tác với tay lên cao: từ khung xương tay, cơ nâng tay, bốn cơ chóp xoay, cơ răng trước & cơ thang, cơ tam đầu & duỗi ngón, cơ dựng sống, cơ bụng giằng giữ, hệ giá đỡ chân - khung chậu - tay đối bên, dòng tiếp lực toàn thân, rồi buông về cân bằng.",
           "micro_shots": [
             {
               "time": "00:00 - 00:14",
@@ -63,13 +63,6 @@
               "start": 136
             }
           ]
-        },
-        {
-          "id": "00C",
-          "title": "Huyệt của động tác với tay lên cao",
-          "duration": "01:30",
-          "video_src": "./assets/videos/chuong-00/Chuong00C_3D.mp4",
-          "summary": "Nối tiếp video Với tay lên cao: các huyệt liên quan tới chuỗi động tác này, gồm Kiên Tỉnh (GB-21), Kiên Ngoại Du (SI-14), Vân Môn (LU-2), Trung Phủ (LU-1), Khúc Trì (LI-11) và Dương Lăng Tuyền (GB-34), kèm lưu ý về đỉnh phổi và màng phổi."
         }
       ]
     },
@@ -82,15 +75,15 @@
           "id": "01A",
           "title": "Định nghĩa bốn trạng thái của cơ",
           "duration": "03:43",
-          "video_src": "./assets/videos/chuong-01/Chuong01A_3D.mp4",
+          "video_src": "./assets/videos/chuong-01/Chuong01A_3D_v2.mp4",
           "summary": "Trương lực, bốn trạng thái của cơ (co phát lực, căng giằng giữ, giãn mà vẫn giữ, thư giãn hoàn toàn), vai trò chủ vận, đối vận, ổn định và điểm Cân Kết, trên mô hình cánh tay cầm quả cầu."
         },
         {
           "id": "01B",
           "title": "Cúi nhặt vật rồi đứng lên",
           "duration": "02:44",
-          "video_src": "./assets/videos/chuong-01/Chuong01B_3D.mp4",
-          "summary": "Bốn trạng thái của cơ trong một động tác thật: hãm thân khi cúi, giữ nền ở điểm thấp, cơ mông và cơ sau đùi co lại để đứng lên, rồi buông. Có nhắc hai huyệt Thừa Sơn (BL-57) và Dũng Tuyền (KI-1), kèm lưu ý về thần kinh chày."
+          "video_src": "./assets/videos/chuong-01/Chuong01B_3D_v2.mp4",
+          "summary": "Bốn trạng thái của cơ trong một động tác thật: hãm thân khi cúi, giữ nền ở điểm thấp, cơ mông và cơ sau đùi co lại để đứng lên, rồi buông. Kèm lưu ý về thần kinh chày ở bắp chân."
         },
         {
           "id": "01C",
@@ -118,15 +111,15 @@
           "id": "02A",
           "title": "Ngồi xổm rồi đứng dậy",
           "duration": "02:58",
-          "video_src": "./assets/videos/chuong-02/Chuong02A_3D.mp4",
-          "summary": "Bảy việc trong một lần ngồi xuống và đứng lên: đỡ, kéo, hãm, giữ đúng hướng, giữ thăng bằng, giữ thân, truyền lực. Có nhắc hai huyệt Huyết Hải (SP-10) và Lương Khâu (ST-34), kèm lưu ý về bao khớp gối."
+          "video_src": "./assets/videos/chuong-02/Chuong02A_3D_v2.mp4",
+          "summary": "Bảy việc trong một lần ngồi xuống và đứng lên: đỡ, kéo, hãm, giữ đúng hướng, giữ thăng bằng, giữ thân, truyền lực. Kèm lưu ý về bao khớp gối."
         },
         {
           "id": "02B",
           "title": "Nghiêng cổ sang trái, sang phải",
           "duration": "02:26",
-          "video_src": "./assets/videos/chuong-02/Chuong02B_3D.mp4",
-          "summary": "Hai bên cổ làm việc ngược nhau khi nghiêng đầu và đổi việc cho nhau khi đổi bên. Có nhắc hai huyệt Kiên Tỉnh (GB-21) và Phong Trì (GB-20), kèm lưu ý về đỉnh phổi và hành tủy."
+          "video_src": "./assets/videos/chuong-02/Chuong02B_3D_v2.mp4",
+          "summary": "Hai bên cổ làm việc ngược nhau khi nghiêng đầu và đổi việc cho nhau khi đổi bên. Có nhắc huyệt Kiên Tỉnh (GB-21), kèm lưu ý về đỉnh phổi."
         }
       ]
     },
@@ -147,14 +140,14 @@
           "id": "03A",
           "title": "Đưa tay ra sau lưng",
           "duration": "03:00",
-          "video_src": "./assets/videos/chuong-03/Chuong03A_3D.mp4",
-          "summary": "Lần lượt tìm khâu đang vướng khi tay chỉ tới ngang thắt lưng: từ quy động tác về thế cơ bản tới tiếp lực toàn thân. Có nhắc hai huyệt Trung Phủ (LU-1) và Vân Môn (LU-2)."
+          "video_src": "./assets/videos/chuong-03/Chuong03A_3D_v2.mp4",
+          "summary": "Lần lượt tìm khâu đang vướng khi tay chỉ tới ngang thắt lưng: từ quy động tác về thế cơ bản tới tiếp lực toàn thân. Kèm lưu ý về màng phổi."
         },
         {
           "id": "03B",
           "title": "Ngửa cổ, cúi cổ",
           "duration": "02:28",
-          "video_src": "./assets/videos/chuong-03/Chuong03B_3D.mp4",
+          "video_src": "./assets/videos/chuong-03/Chuong03B_3D_v2.mp4",
           "summary": "Cơ trước cổ và sau cổ thay nhau kéo và hãm khi ngửa đầu, cúi đầu."
         }
       ]
@@ -169,15 +162,15 @@
           "code": "04",
           "title": "Ba cách châm của hệ Đạo Dẫn",
           "duration": "04:18",
-          "video_src": "./assets/videos/chuong-04/Chuong04_MoDau_3D.mp4",
+          "video_src": "./assets/videos/chuong-04/Chuong04_MoDau_3D_v2.mp4",
           "summary": "Video mở đầu chương. Dựng tư thế, định hướng, rồi ba cách dùng kim: Động châm mở chuyển động, Tỏa châm khóa một vùng làm điểm neo, Lưu châm để cơ thể tự điều chỉnh. Phim chỉ minh họa ý tưởng."
         },
         {
           "id": "04A",
           "title": "Đứng một chân, vươn tay",
           "duration": "02:46",
-          "video_src": "./assets/videos/chuong-04/Chuong04A_3D.mp4",
-          "summary": "Ba cách châm của hệ Đạo Dẫn, giải thích qua động tác đứng một chân và vươn tay. Có nhắc hai huyệt Khúc Trì (LI-11) và Dương Lăng Tuyền (GB-34). Phim không hiện kim."
+          "video_src": "./assets/videos/chuong-04/Chuong04A_3D_v2.mp4",
+          "summary": "Ba cách châm của hệ Đạo Dẫn, giải thích qua động tác đứng một chân và vươn tay. Phim không hiện kim."
         }
       ]
     }
