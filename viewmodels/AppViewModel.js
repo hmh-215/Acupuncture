@@ -44,7 +44,7 @@ export class AppViewModel extends Observable {
       const [muscles, movements, acupoints, bones, chains, registry] = await Promise.all([
         fetch('./data/muscles.json?v=30.0').then(r => r.json()),
         fetch('./data/movements.json?v=30.0').then(r => r.json()),
-        fetch('./data/acupoints.json?v=30.0').then(r => r.json()),
+        fetch('./data/acupoints.json?v=33.1').then(r => r.json()),
         fetch('./data/bone-mapping.json?v=30.0').then(r => r.json()),
         fetch('./data/acupuncture-chains.json?v=30.0').then(r => r.json()),
         fetch('./data/mesh-joint-registry.json?v=30.0').then(r => r.json()).catch(() => ({}))
