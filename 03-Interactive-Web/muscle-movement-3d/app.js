@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { AppViewModel } from './viewmodels/AppViewModel.js?v=31.3';
+import { AppViewModel } from './viewmodels/AppViewModel.js?v=33.1';
 import { SceneView } from './views/SceneView.js?v=31.3';
 import { UIView } from './views/UIView.js?v=33';
 
