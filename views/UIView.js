@@ -1828,7 +1828,7 @@ export class UIView {
    */
   async _initLectures() {
     try {
-      const read = (name) => fetch(`./data/${name}.json?v=32.6`).then(r => r.json());
+      const read = (name) => fetch(`./data/${name}.json?v=33`).then(r => r.json());
       const [data, transcripts] = await Promise.all([
         read('lectures'),
         read('transcripts').catch(() => ({})) // Thiếu lời giảng thì vẫn xem được video
@@ -1895,7 +1895,7 @@ export class UIView {
         btn.classList.toggle('is-pending', !video.video_src);
         if (video.id === this.currentVideo?.id) btn.setAttribute('aria-current', 'true');
         btn.append(
-          this._el('span', 'video-item-code', video.id),
+          this._el('span', 'video-item-code', video.code || video.id),
           this._el('span', 'video-item-title', video.title),
           this._el('span', 'video-item-time', video.video_src ? video.duration : video.coming ? 'Sắp có' : 'Chưa có')
         );
