@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { AppViewModel } from './viewmodels/AppViewModel.js?v=34.0';
 import { SceneView } from './views/SceneView.js?v=34.0';
-import { UIView } from './views/UIView.js?v=35.0';
+import { UIView } from './views/UIView.js?v=37.0';
 
 window.THREE = THREE;
 

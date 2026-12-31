@@ -1858,7 +1858,7 @@ export class UIView {
    */
   async _initLectures() {
     try {
-      const read = (name) => fetch(`./data/${name}.json?v=35.0`).then(r => r.json());
+      const read = (name) => fetch(`./data/${name}.json?v=37.0`).then(r => r.json());
       const [data, transcripts] = await Promise.all([
         read('lectures'),
         read('transcripts').catch(() => ({})) // Thiếu lời giảng thì vẫn xem được video
